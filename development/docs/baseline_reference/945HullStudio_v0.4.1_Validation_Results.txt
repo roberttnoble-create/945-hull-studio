@@ -1,0 +1,20 @@
+PASS | syntax and v0.3 preserved byte hash | v0.4 syntax valid; v0.3 SHA-256 unchanged
+PASS | initial render (simulated DOM) | profile, plan, body, 3D, selected section and table rendered
+PASS | A01: every Selected Station field at transom and interior | 10 actual Apply handler edits, all values applied
+PASS | A01: bow and stem constraints, invalid edit atomic | linked point bow, finite bow, constrained chine and lock checked; invalid copy untouched
+PASS | A02: select away, undo/redo and JSON round trip | actual Apply, selection, history buttons and schema round-trip
+PASS | A03/A04: grid distribution, non-grid bow and maximum gap | 28 layouts, no duplicates, exact bow and maximum gap ≤ 8.000″
+PASS | A03: manual add/move snap via UI and preserve unique positions | 2.13→2.25; 2.61→2.50; duplicate rejected
+PASS | A10: exact v0.3 source migration and off-grid anchor approval | 1,505 exact curve comparisons; anchor migration requires approval
+PASS | A10: curve and profile regressions, no geometry change from support grid | profile anchor, curve continuity, support invariance and CSV retained
+PASS | A05/A08: default keel, slot floor and centered flat landing | 7 slots; 0.500″ landing, 0.125″ slot, center residual 0.250″; min face residual 0.2486″
+PASS | A06: add/move/delete updates matching physical slot | slot identity/center follows manual station
+PASS | A07: width/thickness/fit allowance recompute, hull unchanged | 0.400″ seat; 0.2125″ slot; unchanged section and saved settings
+PASS | A09: overlap, end breakout, steep/curved datum and narrow stem flagged | overlap, end breakout, narrow hull, missing stock and residual conflicts surfaced
+PASS | A08: frame blend remains above V and theoretical geometry independent | no inward notch or below-V frame blend; forward fairing residual warning present
+PASS | A12: keel UI, isolated views, settings update and undo | all three isolated drawings use updated dimensions and history
+PASS | A12: 3D physical faces use same frame geometry and visibility switches | 3D outlines equal selected center section, faces ±1/16″; both visibility handlers executed
+PASS | A09/A12: joint reference CSV blocks invalid geometry and identifies deferred joints | 9 station rows; structural conflict prevents joint export; theoretical CSV remains available
+PASS | A01: rejected UI edit retains values and shows specific error | no partial commit; invalid draft retained and error displayed
+PASS | A10: default geometry and independent dense width regression | 12″ sheer/10″ chine exact; independent 1,001 X ×128 arc samples max 2.7018″
+TOTAL | 19 passed, 0 failed

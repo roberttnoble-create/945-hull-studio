@@ -1,0 +1,2 @@
+# Current state
+v0.5.3 candidate implements six stages, drawing sheet, right editor, enlargement, compact diagnostics and body layers. Legacy engineering modules unchanged. Baseline remains accepted v0.5.2 until owner approval. Full coordinate oracle and complete device/interaction acceptance not completed; see validation. Next action: owner evaluation and close remaining workspace gates before v0.5.4. No deployment.

@@ -1,0 +1,2 @@
+# Decision register
+Owner-authorized decisions and assistant defaults are recorded in section 12 of v0.5.3 specification and section 3 of v0.5.2 restart handoff. Development Kit adopted by owner. Implementation defaults: retain legacy SVG drawing adapters; use session-only inspection state and CSS viewport grid; Chromium set_content because file URL blocked. No engineering algorithm change. Historical decisions retained in foundation archive.

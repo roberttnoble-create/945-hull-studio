@@ -1,0 +1,908 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>945 Hull Studio · v0.5.2</title>
+<style>
+:root{--ink:#203748;--muted:#667a8c;--line:#dae2e9;--paper:#fff;--back:#f3f6f8;--accent:#237c70;--chine:#aa762c;--sheer:#397cb2;--keel:#34495b;--danger:#a33b27}*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:13px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}header h1{font-size:18px;margin:0;letter-spacing:-.3px}header small{color:var(--muted)}.toolbar{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}button,select,input{font:inherit;color:inherit}button{border:1px solid #bac9d3;border-radius:6px;background:white;padding:9px 12px;cursor:pointer;min-height:38px}button:hover{background:#edf3f7}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.active{background:#e8f2f4;border-color:var(--accent);color:#096b75;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}main{display:grid;grid-template-columns:minmax(275px,315px) minmax(0,1fr);gap:16px;padding:16px;align-items:start;max-width:1650px;margin:auto}.panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}.panel h2{font-size:15px;margin:0 0 11px}.panel h3{font-size:13px;margin:15px 0 8px}.sidebar{display:flex;flex-direction:column;gap:12px}.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1;padding:8px}.fields{display:grid;grid-template-columns:minmax(0,1fr) 95px;gap:9px 7px;align-items:center}.fields input,.fields select,.wide{width:100%;border:1px solid #bfcdd6;background:white;border-radius:5px;padding:7px;min-height:34px;font-size:16px}.fields label{font-size:13px}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}.row>*{min-width:0}.row input[type=number]{width:90px}button.full{width:100%}.work{display:flex;flex-direction:column;gap:12px;min-width:0}.drawing{padding:10px 12px}.drawing-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0 8px}.drawing-head h2{margin:0}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.key{display:inline-flex;gap:5px;align-items:center}.swatch{width:14px;height:3px;border-radius:2px}.sv{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:5px;touch-action:pan-y;user-select:none}.sv.drag{touch-action:none}.gridline{stroke:#e9eef2;stroke-width:1}.frameLine{stroke:#c6d3de;stroke-width:1;stroke-dasharray:4 4}.frameLine.selected{stroke:#128d94;stroke-width:1.8;stroke-dasharray:5 3}.datum{stroke:#7f9ba4;stroke-width:1.5;stroke-dasharray:8 5}.axisText{fill:#6d8090;font-size:10px}.curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;cursor:pointer}.curve.sel{stroke-width:3.5}.knot{stroke:#fff;stroke-width:2;cursor:grab;touch-action:none}.knot.sel{stroke:#182e3d;stroke-width:2.2}.hit{fill:transparent;stroke:none;cursor:grab;touch-action:none}.status{padding:10px 13px;border:1px solid #b8d9d7;background:#edf8f6;border-radius:7px;line-height:1.45;font-size:13px}.status.warn{background:#fff3e5;border-color:#e6c196;color:#794a20}.status.error{background:#fcebe5;border-color:#e0ac99;color:#8e3928}.status ul{margin:6px 0 0;padding-left:18px;max-height:145px;overflow:auto}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px}.table-wrap{overflow-x:auto;max-height:310px;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:7px 8px;border-bottom:1px solid #e4ebf0;text-align:right}th{position:sticky;top:0;background:#f0f4f7;color:#506577;font-weight:600}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr.active{background:#e6f4f2}tbody tr:hover{background:#f0f6f6}.frameList{display:flex;flex-wrap:wrap;gap:4px;max-height:145px;overflow:auto}.frameList button{font-size:11px;padding:5px 9px;min-height:32px}.pointList{max-height:185px;overflow:auto}.pointList button{display:block;width:100%;text-align:left;margin:3px 0;font-size:12px;min-height:34px;padding:7px}.sep{border:0;border-top:1px solid var(--line);margin:13px 0}.tag{font-size:11px;color:#536b7a;border:1px solid var(--line);border-radius:4px;padding:3px 6px}.check{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}dialog{border:1px solid var(--line);border-radius:12px;max-width:min(520px,95vw);width:100%;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 15px 60px #1b293755}dialog::backdrop{background:#172b3b55}dialog h2{margin:0 0 14px;font-size:18px}footer{padding:6px 16px 24px;color:var(--muted);font-size:11px;text-align:center}#three{touch-action:none;cursor:grab}#notice{font-size:12px;color:var(--muted)}.warningText{color:var(--danger)}
+@media(max-width:950px){main{grid-template-columns:280px minmax(0,1fr);gap:9px;padding:9px}.panel{padding:10px}.bottom{grid-template-columns:1fr}header{padding:10px 12px}}@media(max-width:680px){main{display:flex;flex-direction:column}.work,.sidebar{width:100%}.sidebar{order:1}.work{order:0}.toolbar{margin-left:0;width:100%}header h1{font-size:16px}.panel{padding:9px}.fields{grid-template-columns:1fr 118px}.bottom{grid-template-columns:1fr}.legend{gap:6px}}
+.frameLine.pivot{stroke:#9d3e42;stroke-width:1.6;stroke-dasharray:6 3}.frameLine.support{stroke:#aab9c4}.frameLine.selected{stroke:#237c70;stroke-width:2.4}.profile-table input,.profile-table select{width:100%;min-width:0;border:1px solid #bfcdd6;border-radius:4px;padding:5px;font-size:14px}.profile-table td{padding:4px}.profile-table button{padding:4px 7px;min-height:32px}.profile-table{width:100%;table-layout:fixed}.member-key{display:flex;gap:10px;flex-wrap:wrap}.member-key span{font-size:12px}
+/* v0.5.2: drawing-first guided workspace, no geometry changes */
+[hidden]{display:none!important}body{background:#f1f5f7}header{position:sticky;top:0;z-index:4;padding:12px 20px}header h1{font-size:20px}header h1 small{display:block;font-size:11px;font-weight:500;letter-spacing:.05em;text-transform:uppercase;margin-top:2px}header #titleMeta{display:block;margin-top:4px;font-size:12px}.toolbar button{min-height:44px}.stagebar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;padding:12px 20px 4px;max-width:1650px;margin:auto}.stagebar button{text-align:left;display:flex;flex-direction:column;justify-content:center;gap:4px;min-height:61px;padding:9px 10px;font-size:13px;background:#fff}.stagebar button small{font-size:11px;color:#526879;font-weight:400}.stagebar button.active{background:#e2f0ee;border:2px solid #237c70;padding:8px 9px}.stagepicker{display:none}.workspace-heading{max-width:1650px;margin:auto;padding:12px 20px 0;display:flex;align-items:center;justify-content:space-between;gap:12px}.workspace-heading h2{margin:0;font-size:23px;letter-spacing:-.5px}.workspace-heading p{margin:4px 0 0}.step-actions{display:flex;gap:7px;flex-shrink:0}.step-actions button{min-height:44px}main{grid-template-columns:minmax(310px,350px) minmax(0,1fr);padding:12px 20px 16px;gap:14px}.sidebar{gap:12px}.work{gap:10px}.panel{border-radius:10px;padding:14px}.panel h2{font-size:16px;letter-spacing:-.15px}.panel h3{font-size:14px}.fields{grid-template-columns:minmax(0,1fr) 115px;gap:8px}.fields input,.fields select,.wide{min-height:44px}button{min-height:44px}.frameList button,.pointList button{min-height:44px}.check input{width:21px;height:21px;flex-shrink:0}.advanced{border-top:1px solid var(--line);margin:12px 0 8px;padding:0 0 6px}.advanced summary{padding:12px 0;font-weight:600;cursor:pointer;min-height:44px;color:#237c70}.advanced .fields{margin:0 0 10px}.canvas-tools{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px}.canvas-tools label{font-size:12px;font-weight:600;margin-right:6px}.canvas-tools select,.stagepicker select{border:1px solid #bfcdd6;border-radius:6px;background:white;padding:9px;min-height:44px;font-size:16px}.canvas-tools button{font-size:12px}.bottom{grid-template-columns:1fr}.drawing svg{max-height:560px}.drawing #profile,.drawing #plan{max-height:340px}.drawing #three,.drawing #bodyPlan{max-height:480px}.status ul{max-height:135px}.review-card{border:1px solid var(--line);border-radius:8px;padding:10px;margin:8px 0}.review-card h3{margin:0 0 5px}.review-card p{margin:4px 0}.review-card button{width:100%;margin-top:5px}.stage-actions{display:flex;flex-direction:column;gap:8px}.stage-actions button{text-align:left}.setup-facts{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin:12px 0}.setup-facts div{background:#f4f7f8;border-radius:6px;padding:10px}.setup-facts small{display:block;color:var(--muted);margin-bottom:4px}.setup-facts strong{font-size:17px}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #85c9c2;outline-offset:2px}.profile-table input,.profile-table select,.profile-table button{min-height:44px}.tabs button{font-size:12px}.tabs:empty{display:none}
+@media(max-width:1050px){.stagebar{padding:10px 12px 4px;gap:4px}.stagebar button{min-height:65px;font-size:12px;padding:7px}.stagebar button.active{padding:6px}.workspace-heading{padding:12px 12px 0}main{grid-template-columns:minmax(285px,320px) minmax(0,1fr);padding:10px 12px;gap:10px}}@media(max-width:780px){header{position:static;padding:10px 12px}.stagebar{display:none}.stagepicker{display:flex;align-items:center;gap:9px;padding:10px 12px 0}.stagepicker select{flex:1;min-width:0}.workspace-heading h2{font-size:19px}.workspace-heading p{display:none}.step-actions button{padding:8px 10px}main{display:flex;flex-direction:column}.work,.sidebar{width:100%;min-width:0}.work{order:0}.sidebar{order:1}.fields{grid-template-columns:minmax(0,1fr) 125px}.canvas-tools{justify-content:flex-start}.canvas-tools>div{width:100%}.canvas-tools select{width:auto;max-width:75%}.toolbar{margin-left:0;width:100%}.panel{padding:11px}.drawing svg{max-height:380px}}@media(pointer:coarse){.hit{r:16px}.knot{touch-action:none}.frameList button{min-width:44px}.table-wrap td{padding:11px 8px}}
+</style></head>
+<body><header><div><h1>945 Hull Studio <small>v0.5.2 · Guided workspace</small></h1><small id="titleMeta">48″ hull · model inches</small></div><div class="toolbar"><button id="new">New hull</button><button id="open">Open</button><button id="save" class="primary">Save JSON</button><button id="undo">Undo</button><button id="redo">Redo</button><button id="definitions">Definitions</button><input type="file" id="file" accept=".json,application/json" hidden></div></header>
+<nav class="stagebar" aria-label="Design stages"><button id="stage_setup" data-stage="setup"><span>1. Setup</span><small id="state_setup">—</small></button><button id="stage_envelope" data-stage="envelope"><span>2. Hull envelope</span><small id="state_envelope">—</small></button><button id="stage_shaping" data-stage="shaping"><span>3. Hull shaping</span><small id="state_shaping">—</small></button><button id="stage_frames" data-stage="frames"><span>4. Frame layout</span><small id="state_frames">—</small></button><button id="stage_structural" data-stage="structural"><span>5. Structural design</span><small id="state_structural">—</small></button><button id="stage_review" data-stage="review"><span>6. Design review</span><small id="state_review">—</small></button><button id="stage_plans" data-stage="plans"><span>7. Construction plans</span><small id="state_plans">—</small></button></nav>
+<div class="stagepicker"><label for="stagePick">Design stage</label><select id="stagePick"><option value="setup">1. Setup</option><option value="envelope">2. Hull envelope</option><option value="shaping">3. Hull shaping</option><option value="frames">4. Frame layout</option><option value="structural">5. Structural design</option><option value="review">6. Design review</option><option value="plans">7. Construction plans</option></select></div>
+<div class="workspace-heading"><div><h2 id="stageTitle">Setup</h2><p id="stageSummary" class="hint"></p></div><div class="step-actions"><button id="prevStage">Back</button><button id="nextStage" class="primary">Continue</button></div></div>
+<main><aside class="sidebar"><div class="panel"><div class="tabs" id="contextTabs"><button id="tab_hull" data-tab="hull">Proportions</button><button id="tab_curves" data-tab="curves">Curve controls</button><button id="tab_shaping" data-tab="shaping">Section dimensions</button><button id="tab_section" data-tab="section">Profile overrides</button><button id="tab_frames" data-tab="frames">Frame layout</button><button id="tab_keel" data-tab="keel">Keel & frame stock</button><button id="tab_structure" data-tab="structure">Stringer references</button></div><div id="draftNotice" class="hint" hidden></div><div class="row" id="draftActions" hidden><button id="restoreDraft">Restore draft values</button><button id="discardDraft">Discard draft</button></div><div id="editor"></div><div id="referenceExports" class="stage-actions" hidden><button id="exportSkeleton">Reference CSV</button><button id="exportJoints">Joint reference CSV</button></div></div><div class="panel" id="stationPanel" hidden><h2>Selected station</h2><div id="stationDraftNotice" class="hint" hidden></div><div id="stationDraftActions" class="row" hidden><button id="stationRestore">Restore draft</button><button id="stationDiscard">Discard draft</button></div><div id="stationEditor"></div></div></aside>
+<section class="work"><div class="panel canvas-tools"><div><label for="viewPick">Drawing view</label><select id="viewPick"><option value="long">Profile &amp; plan</option><option value="body">Body plan</option><option value="section">Selected section</option><option value="three">3D wireframe</option><option value="construction">Keel &amp; joint details</option><option value="stations">Station table</option><option value="all">All drawings</option></select></div><button id="jumpControls">Edit controls</button><button id="inspectStation">Edit selected station</button><button id="inspectStructure">Joint review</button></div><div id="status" class="status" role="status"></div><div id="workspaceAlert" class="status"></div><div id="definitionsPanel" class="panel" hidden><h2>Geometry definitions</h2><p>All dimensions are model inches; X starts at the transom; Z=0 is the design waterline; Y is half-breadth from centerline. A geometry pivot is a shape-defining control point/frame. Support frames fill gaps without changing the hull. Physical interior stations use a quarter-inch grid; free curve knots retain their exact locations. Pivot stringers run through transverse profile controls; additional stringers divide developed transverse spans for plank stock.</p><p>Skeleton reference, not finished exterior or cutting profile. Straight runs are exact; smooth runs are cubic splines. No strength, flotation or plank-development guarantee.</p></div><div id="view_long" class="panel drawing"><div class="drawing-head"><h2>Profile</h2><div class="legend"><span class="key"><i class="swatch" style="background:#34495b"></i>Keel / stem</span><span class="key"><i class="swatch" style="background:#aa762c"></i>Chine</span><span class="key"><i class="swatch" style="background:#397cb2"></i>Sheer</span><span class="key">DWL = 0</span></div></div><svg id="profile" class="sv" viewBox="0 0 860 250" aria-label="Profile hull view"></svg><div class="drawing-head" style="margin-top:12px"><h2>Plan</h2><span class="hint">Half-beam control points · full beam in table</span></div><svg id="plan" class="sv" viewBox="0 0 860 220" aria-label="Plan hull view"></svg><div class="hint">Tap a line or point to select. Drag unlocked points, or enter exact dimensions in Curves. Select a frame to make it a geometry pivot.</div></div><div class="bottom" id="view_bottom"><div id="view_body" class="panel drawing"><div class="drawing-head"><h2>Body plan</h2><span class="tag" id="bodyLabel"></span></div><svg id="bodyPlan" class="sv" viewBox="0 0 420 265" aria-label="Transverse sections"></svg></div><div id="view_three" class="panel drawing"><div class="drawing-head"><h2>3D wireframe</h2><button id="resetView">Reset view</button></div><svg id="three" class="sv" viewBox="0 0 420 265" aria-label="Rotatable wireframe"></svg><div class="row"><label class="check"><input type="checkbox" id="showTheory" checked> Theoretical hull</label><label class="check"><input type="checkbox" id="showConstruction" checked> Physical references</label></div><div class="hint">Drag to rotate. Brown keel and amber frame-face outlines are construction references; dashed red frames are unresolved joint references; no solid frame topology or bevels. Transom and stem joints are deferred.</div></div></div><div id="view_section" class="panel drawing"><div class="drawing-head"><h2>Selected section &amp; stringers</h2><span id="sectionLabel" class="tag"></span></div><svg id="sectionView" class="sv" viewBox="0 0 720 330" aria-label="Selected section and stringer locations"></svg><p id="memberSummary" class="hint"></p></div><div id="view_construction" class="panel drawing"><h2>Physical keel · longitudinal reference</h2><div id="constructionStatus" class="status"></div><svg id="keelView" class="sv" viewBox="0 0 860 175" aria-label="Slotted physical keel side elevation"></svg><h3>Selected frame &amp; landing</h3><svg id="jointView" class="sv" viewBox="0 0 720 310" aria-label="Frame and keel transverse reference"></svg><p id="jointSummary" class="hint"></p><div class="table-wrap"><table><thead><tr><th>Frame</th><th>X</th><th>Slot left</th><th>Slot right</th><th>Floor Z</th><th>Raw residual</th><th>Fair residual*</th><th>Status</th></tr></thead><tbody id="jointRows"></tbody></table></div><p class="hint">*Estimated local edge residual after fairing to theoretical V, sampled across slot. Not a strength criterion. Select any row for details.</p><h3>Selected slot · enlarged side detail</h3><svg id="slotView" class="sv" viewBox="0 0 720 205" aria-label="Slot and frame thickness detail"></svg></div><div id="view_stations" class="panel"><h2>Station dimensions (″)</h2><div class="table-wrap"><table><thead><tr><th>Frame</th><th>X</th><th>Keel Z</th><th>Chine Z</th><th>Chine beam</th><th>Sheer Z</th><th>Sheer beam</th><th>Deadrise</th></tr></thead><tbody id="stations"></tbody></table></div></div></section></main>
+<footer>Theoretical hull and physical keel/frame reference · no cut templates, skin offsets, bevels or physical validation</footer>
+<dialog id="generator"><h2>Generate initial hull</h2><p class="hint">Starting parameters create independent editable curves. Generating a new hull replaces the current design; save it first if needed.</p><div id="genfields"></div><div class="row"><button id="cancelGen">Cancel</button><button id="applyGen" class="primary">Generate hull</button></div></dialog>
+<script>'use strict';
+const require = (()=>{
+const modules={"./common.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+
+// Deterministic line geometry. All coordinates are skeleton-reference model inches.
+const COLORS={kz:'#34495b',cz:'#aa762c',sz:'#397cb2',cy:'#aa762c',sy:'#397cb2'};
+const NAMES={kz:'Keel / stem elevation',cz:'Chine elevation',sz:'Sheer elevation',cy:'Chine half-beam',sy:'Sheer half-beam'};
+const KEYS=Object.keys(NAMES);
+const DEFAULT={length:48,sheerBeam:12,sheerPeak:.43,sheerTransom:10,chineBeam:10,chinePeak:.35,chineTransom:9,keelAft:-1.6,keelRun:.70,keelRise:.75,aftSheer:3.4,bowSheer:6.7,chineAft:-.8,chineMid:-.1,chineEnd:1.8,chineEndX:.94,spacing:6,sideCurve:.65};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const finite=v=>Number.isFinite(v);
+const fmt=(v,n=2)=>finite(v)?v.toFixed(n):'—';
+const uid=()=>Math.random().toString(36).slice(2,11);
+const point=(f,v,seg='curve',extra={})=>({id:uid(),mode:'fraction',at:f,v,seg,locked:false,...extra});
+const EPS=1e-7;
+const defaultProfile=()=>({points:[{t:0,offset:0,seg:'curve'},{t:1,offset:0,seg:'curve'}]});
+
+module.exports = { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile };
+
+},
+"./construction.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+
+// Construction reference, not fabrication geometry. Straight stock datum is separate from the loft.
+function defaultKeel(){return {material:'Basswood',width:.5,height:1,slotDepth:.75,frameThickness:.125,fitAllowance:0,minResidual:.125,start:0,endMode:'auto',end:33.5,offset:0}}
+function validateKeel(k){
+ if(!k||typeof k!=='object'||typeof k.material!=='string'||!k.material.trim()||k.material.length>50||!['auto','manual'].includes(k.endMode))throw Error('Invalid keel material or end mode.');
+ for(let key of ['width','height','slotDepth','frameThickness','fitAllowance','minResidual','start','end','offset'])if(!finite(k[key]))throw Error('Keel '+key+' must be numeric.');
+ if(k.width<=0||k.width>6||k.height<=0||k.height>6||k.slotDepth<=0||k.slotDepth>=k.height||k.frameThickness<=0||k.frameThickness>2||k.fitAllowance<0||k.fitAllowance>1||k.minResidual<=0||k.minResidual>k.height||k.start<0||k.end<=0||Math.abs(k.offset)>6)throw Error('Invalid keel stock, slot, fit allowance or datum. Slot depth must be less than stock height.');
+ return k
+}
+function construction4(doc,m){
+ let k=doc.keel||defaultKeel(),errors=[],warnings=[],slots=[],rows=[],outline=[],stock=null;const fail=msg=>errors.push(msg);
+ try{validateKeel(k)}catch(e){return {k,errors:[e.message],warnings,slots,rows,outline,stock}}
+ let straight=m.c.kz.segs.filter((g,i,a)=>g.linear&&a.slice(0,i).every(p=>p.linear&&Math.abs(p.u-g.u)<EPS)).at(-1),a=k.start,b=k.endMode==='auto'?(straight?.q.x??doc.length*.7):k.end;
+ if(k.endMode==='auto'&&!straight)warnings.push('No straight aft keel run; provisional end at 70% hull length. Set manual end if needed.');
+ if(!(a>=0&&b>a&&b<=doc.length)){fail('Keel start/end must lie within hull and end must follow start.');return {k,errors,warnings,slots,rows,outline,stock}}
+ let z0=m.section(a).kz+k.offset,z1=m.section(b).kz+k.offset,slope=(z1-z0)/(b-a);
+ const bottom=x=>z0+slope*(x-a),top=x=>bottom(x)+k.height,hw=k.width/2,sw=k.frameThickness+k.fitAllowance;
+ stock={start:a,end:b,z0,z1,slope,bottom,top,slotWidth:sw,residual:k.height-k.slotDepth};
+ let gap=0,remove=0,topOver=0,narrow=0,stockEdges=Infinity;
+ // Assess a straight raw stock envelope against theoretical V. Raw corners may be faired; lack of stock cannot.
+ for(let i=0;i<=Math.max(30,Math.ceil((b-a)*8));i++){let count=Math.max(30,Math.ceil((b-a)*8)),x=a+(b-a)*i/count,q=m.section(x);
+  gap=Math.max(gap,bottom(x)-q.kz);topOver=Math.max(topOver,top(x)-q.sz);narrow=Math.max(narrow,hw-q.cy);
+  if(q.cy>EPS){let v=q.kz+(q.cz-q.kz)*hw/q.cy;remove=Math.max(remove,v-bottom(x));stockEdges=Math.min(stockEdges,top(x)-Math.max(bottom(x),v))}
+ }
+ if(gap>.002)fail('Straight stock underside is above theoretical centerline by up to '+fmt(gap,3)+'″; stock cannot be faired into missing material.');
+ if(topOver>EPS)fail('Keel stock extends above the sheer by up to '+fmt(topOver,3)+'″.');
+ if(narrow>EPS)fail('Keel extends into a section narrower than its width; shorten keel or change width.');
+ if(stockEdges<=EPS)fail('Fairing to the V would remove all stock at an edge.');
+ if(remove>EPS)warnings.push('Raw keel corner fairing demand up to '+fmt(remove,3)+'″ (sampled); no finished-skin allowance.');
+ if(stock.residual<k.minResidual-EPS)fail('Nominal residual stock '+fmt(stock.residual,3)+'″ is less than configured diagnostic minimum '+fmt(k.minResidual,3)+'″.');
+ let fs=sortedFrames(doc);
+ for(let f of fs){
+  let x=f.x,name=frameName(doc,f.id),q=m.section(x),r={id:f.id,x,name,q,eligible:x>a+EPS&&x<b-EPS,errors:[],warnings:[],half:[],full:[],slot:null};
+  rows.push(r);
+  if(!r.eligible){r.warnings.push('No slot: outside straight keel span; stem/endpoint connection is deferred.');continue}
+  let left=x-sw/2,right=x+sw/2,floor=top(x)-k.slotDepth;
+  let slot={id:f.id,x,left,right,floor,depth:k.slotDepth,rawResidual:Math.min(floor-bottom(left),floor-bottom(right)),fairResidual:Infinity,valid:true};r.slot=slot;slots.push(slot);
+  let bad=msg=>{r.errors.push(msg);slot.valid=false};
+  if(left<=a+EPS||right>=b-EPS)bad('Slot breaks out of keel end or leaves zero end ligament.');
+  if(floor>=Math.min(top(left),top(right))-EPS)bad('Horizontal slot floor intersects stock top at a face.');
+  if(slot.rawResidual<k.minResidual-EPS)bad('Insufficient raw residual at inclined slot face: '+fmt(slot.rawResidual,3)+'″.');
+  if(q.cy<=hw+EPS)bad('Section at landing is too narrow for keel width.');
+  // Check both actual frame faces plus slot-width samples, using the exact horizontal floor.
+  for(let i=0;i<=8;i++){let sx=left+(right-left)*i/8;if(sx<a||sx>b)continue;let v=m.section(sx);if(v.cy<=hw+EPS){bad('Section at a slot face is narrower than keel.');break}let z=v.kz+(v.cz-v.kz)*hw/v.cy;slot.fairResidual=Math.min(slot.fairResidual,floor-Math.max(z,bottom(sx)))}
+  if(slot.fairResidual<=EPS)bad('Fairing to the theoretical V would erase residual wood at a slot edge.');
+  else if(slot.fairResidual<k.minResidual-EPS)r.warnings.push('Estimated edge residual after fairing '+fmt(slot.fairResidual,3)+'″ is below diagnostic minimum; physical check required.');
+  if(q.cy>hw+EPS){
+   let s=(q.cz-q.kz)/q.cy,edge=q.kz+s*hw;
+   if(floor<edge-EPS)bad('Landing protrudes below intended V at keel edge.');
+   if(floor>q.cz+EPS)bad('Slot floor is above chine; no monotone bottom contour can meet it.');
+   if(q.sz<=floor+EPS)bad('Frame has no positive height above landing.');
+   if(!r.errors.length){
+    // One horizontal seat, no reciprocal notch. Blend to the V with a monotonic connector.
+    let join=Math.abs(floor-edge)<=EPS?hw:Math.min(q.cy,Math.max(hw+.25,s>EPS?(floor-q.kz)/s+.25:q.cy));
+    let jz=q.kz+s*join;
+    if(jz<floor-EPS)bad('Cannot connect landing to theoretical bottom without a downward/re-entrant step.');
+    else{
+     r.half=[[x,0,floor],[x,hw,floor]];
+     if(join>hw+EPS)r.half.push([x,join,jz]);if(join<q.cy-EPS)r.half.push([x,q.cy,q.cz]);
+     r.half.push(...m.ts.filter(t=>t>EPS).map(t=>m.side(q,t)));
+     r.full=[...r.half.slice(1).reverse().map(v=>[v[0],-v[1],v[2]]),...r.half];
+     r.joinY=join;r.gapAtEdge=Math.max(0,floor-edge);
+     if(r.gapAtEdge>.002)r.warnings.push('Landing-to-V blend is above theoretical bottom by '+fmt(r.gapAtEdge,3)+'″ at keel edge; backing/fitting required.');
+    }
+   }
+  }
+ }
+ for(let i=1;i<slots.length;i++){let p=slots[i-1],q=slots[i],web=q.left-p.right;if(web<=EPS){for(let s of [p,q]){s.valid=false;let r=rows.find(r=>r.id===s.id);r.errors.push('Adjacent slots overlap or touch.')}}else if(web<k.frameThickness)warnings.push('Small longitudinal web '+fmt(web,3)+'″ between '+frameName(doc,p.id)+' and '+frameName(doc,q.id)+'.')}
+ for(let r of rows){r.errors=[...new Set(r.errors)];if(r.errors.length){r.half=[];r.full=[];for(let e of r.errors)fail(r.name+': '+e)}}
+ if(m.errors.length)fail('Theoretical hull has geometry conflicts; construction references are not valid.');
+ let outside=rows.filter(r=>!r.eligible).length;if(outside)warnings.push(outside+' interior station(s) outside straight keel: bow/stem connection not modeled. Transom and bow endpoint joints excluded.');
+ else warnings.push('Transom and bow endpoint joints excluded.');
+ if(slots.length===0)fail('No eligible interior frame slots within the defined keel.');let thin=slots.filter(s=>finite(s.fairResidual)&&s.fairResidual<k.minResidual-EPS);if(thin.length)warnings.push(thin.length+' slot(s) below the diagnostic edge residual after fairing; minimum '+fmt(Math.min(...thin.map(s=>s.fairResidual)),3)+'″. Select station for detail.');let blend=rows.filter(r=>r.gapAtEdge>.002);if(blend.length)warnings.push(blend.length+' frame landing blend(s) sit above the V; max gap at keel edge '+fmt(Math.max(...blend.map(r=>r.gapAtEdge)),3)+'″. Backing/fitting not designed.');
+ if(slots.every(s=>s.valid)){outline=[[a,top(a)]];for(let s of slots)outline.push([s.left,top(s.left)],[s.left,s.floor],[s.right,s.floor],[s.right,top(s.right)]);outline.push([b,top(b)],[b,bottom(b)],[a,bottom(a)],[a,top(a)])}
+ return {k,errors,warnings,slots,rows,outline,stock}
+}
+
+module.exports = { defaultKeel, validateKeel, construction4 };
+
+},
+"./curves.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+
+function legacyCurve(d,k){
+ let a=d.lines[k].map(p=>({...p,x:resolveX(d,p)})).sort((a,b)=>a.x-b.x);
+ if(a.length<2||a.some(p=>!finite(p.x)||!finite(p.v)||p.x<0||p.x>d.length)||a.some((p,i)=>i&&p.x-a[i-1].x<1e-6))throw Error(NAMES[k]+': overlapping or invalid point locations.');
+ let h=[],s=[],m=[];for(let i=0;i<a.length-1;i++){h.push(a[i+1].x-a[i].x);s.push((a[i+1].v-a[i].v)/h[i])}
+ m[0]=s[0];m[a.length-1]=s[s.length-1];for(let i=1;i<a.length-1;i++){if(s[i-1]*s[i]<=0)m[i]=0;else{let w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/s[i-1]+w2/s[i])}}
+ // Match straight neighbor tangents when monotonic Hermite limit allows it; otherwise preserve straight segment and report tangent discontinuity.
+ for(let i=0;i<a.length-1;i++)if(a[i].seg==='straight'){m[i]=s[i];m[i+1]=s[i]}
+ const segs=a.slice(0,-1).map((p,i)=>{let q=a[i+1],slope=s[i],u=m[i],v=m[i+1];if(p.seg==='straight')u=v=slope;else if(Math.abs(slope)<1e-12)u=v=0;else {if(u/slope<0)u=0;if(v/slope<0)v=0;let sum=(u/slope)**2+(v/slope)**2;if(sum>9){let t=3/Math.sqrt(sum);u*=t;v*=t}}return {p,q,h:h[i],u,v,linear:p.seg==='straight'}});
+ function value(x){if(x<=a[0].x)return a[0].v;if(x>=a[a.length-1].x)return a[a.length-1].v;let g=segs.find(t=>x<=t.q.x)||segs.at(-1),t=(x-g.p.x)/g.h;if(g.linear)return g.p.v+(g.q.v-g.p.v)*t;return (2*t*t*t-3*t*t+1)*g.p.v+(t*t*t-2*t*t+t)*g.h*g.u+(-2*t*t*t+3*t*t)*g.q.v+(t*t*t-t*t)*g.h*g.v}
+ return {points:a,value,segs};
+}
+// C2 cubic spline on each contiguous curved run; clamp derivatives against exact straight neighbors.
+// Thomas solve of second-derivative equations, then Hermite coefficients.
+function spline(points){
+ const a=points.map(p=>({...p})), n=a.length, h=[],s=[];
+ if(n<2||a.some(p=>!finite(p.x)||!finite(p.v))||a.some((p,i)=>i&&p.x-a[i-1].x<EPS))throw Error('Coincident or invalid interpolation points.');
+ for(let i=0;i<n-1;i++){h[i]=a[i+1].x-a[i].x;s[i]=(a[i+1].v-a[i].v)/h[i]}
+ let segs=[];
+ function segment(i,u,v){segs[i]={p:a[i],q:a[i+1],h:h[i],u,v,linear:a[i].seg==='straight',coef:[a[i].v,u, (3*s[i]-2*u-v)/h[i],(u+v-2*s[i])/(h[i]*h[i])]}}
+ for(let i=0;i<n-1;){
+  if(a[i].seg==='straight'){segment(i,s[i],s[i]);i++;continue}
+  let j=i;while(j+1<n-1&&a[j+1].seg!=='straight'&&!finite(a[j+1].slope))j++;
+  let count=j-i+2,lo=Array(count).fill(0),di=lo.slice(),hi=lo.slice(),rhs=lo.slice();
+  if(i>0||finite(a[i].slope)){let tangent=finite(a[i].slope)?a[i].slope:s[i-1];if(i>0&&a[i-1].seg==='straight')tangent=s[i-1];di[0]=2*h[i];hi[0]=h[i];rhs[0]=6*(s[i]-tangent)}else di[0]=1;
+  for(let k=1;k<count-1;k++){let l=i+k-1,r=i+k;lo[k]=h[l];di[k]=2*(h[l]+h[r]);hi[k]=h[r];rhs[k]=6*(s[r]-s[l])}
+  let last=count-1;if(j+1<n-1||finite(a[j+1].slope)){let tangent=finite(a[j+1].slope)?a[j+1].slope:s[j+1];if(j+1<n-1&&a[j+1].seg==='straight')tangent=s[j+1];lo[last]=h[j];di[last]=2*h[j];rhs[last]=6*(tangent-s[j])}else di[last]=1;
+  for(let k=1;k<count;k++){let w=lo[k]/di[k-1];di[k]-=w*hi[k-1];rhs[k]-=w*rhs[k-1]}
+  let M=Array(count);M[last]=rhs[last]/di[last];for(let k=last-1;k>=0;k--)M[k]=(rhs[k]-hi[k]*M[k+1])/di[k];
+  for(let k=i;k<=j;k++){let m=k-i;segment(k,s[k]-h[k]*(2*M[m]+M[m+1])/6,s[k]+h[k]*(M[m]+2*M[m+1])/6)}
+  i=j+1;
+ }
+ return curveAccess(a,segs);
+}
+function curveAccess(a,segs){
+ for(const g of segs)if(!g.coef){let s=(g.q.v-g.p.v)/g.h;g.coef=[g.p.v,g.u,(3*s-2*g.u-g.v)/g.h,(g.u+g.v-2*s)/(g.h*g.h)]}
+ function find(x){return segs.find(g=>x<=g.q.x+1e-12)||segs.at(-1)}
+ function poly(x){let g=find(x),t=clamp(x-g.p.x,0,g.h),[a,b,c,d]=g.coef;return [a+t*(b+t*(c+t*d)),b+t*(2*c+3*d*t),c+3*d*t,d]}
+ function value(x){return x<=a[0].x?a[0].v:x>=a.at(-1).x?a.at(-1).v:poly(x)[0]}
+ return {points:a,segs,value,poly};
+}
+// Shape-preserving Hermite: sufficient monotonicity bound, exact straight segments.
+function boundedCurve(a){
+ let h=[],s=[],m=[],n=a.length;if(n<2||a.some((p,i)=>!finite(p.x)||!finite(p.v)||(i&&p.x-a[i-1].x<EPS)))throw Error('Invalid curve points.');
+ for(let i=0;i<n-1;i++){h[i]=a[i+1].x-a[i].x;s[i]=(a[i+1].v-a[i].v)/h[i]}
+ m[0]=s[0];m[n-1]=s[n-2];for(let i=1;i<n-1;i++){let w=2*h[i]+h[i-1],v=h[i]+2*h[i-1];m[i]=s[i-1]*s[i]<=0?0:(w+v)/(w/s[i-1]+v/s[i])}
+ for(let i=0;i<n-1;i++)if(a[i].seg==='straight')m[i]=m[i+1]=s[i];
+ a.forEach((p,i)=>{if(finite(p.slope))m[i]=p.slope});
+ let segs=a.slice(0,-1).map((p,i)=>{let t=s[i],u=m[i],v=m[i+1],linear=p.seg==='straight';if(linear)u=v=t;else if(p.seg==='free'){/* unrestricted Hermite */}else if(p.seg==='up'||p.seg==='down'){let sign=p.seg==='up'?1:-1;let delta=Math.abs(t)*.5||.1;u=t-sign*delta;v=t+sign*delta;}else if(Math.abs(t)<EPS)u=v=0;else{u=t*clamp(u/t,0,3);v=t*clamp(v/t,0,3);let r=Math.hypot(u/t,v/t);if(r>3){u*=3/r;v*=3/r}}return {p,q:a[i+1],h:h[i],u,v,linear}});return curveAccess(a,segs)
+}
+function smoothCurve(d,k){
+ let a=d.lines[k].map(p=>({...p,x:resolveX(d,p)})).sort((a,b)=>a.x-b.x);
+ if(a.some(p=>p.x<0||p.x>d.length))throw Error(NAMES[k]+': location outside hull.');
+ if(k.endsWith('y'))a.forEach(p=>{if(p.role==='peak')p.slope=0});return d.interpolation==='legacy'?(()=>{let g=legacyCurve(d,k);return curveAccess(g.points,g.segs)})():d.interpolation==='bounded'?boundedCurve(a):spline(a);
+}
+function roots(a,b,c){if(Math.abs(a)<1e-13)return Math.abs(b)<1e-13?[]:[-c/b];let disc=b*b-4*a*c;if(disc<0)return [];let q=-.5*(b+(b<0?-1:1)*Math.sqrt(disc));return q===0?[-b/(2*a)]:[q/a,c/q]}
+function polyValues(p,h){let [a,b,c,d]=p;return [0,h,...roots(3*d,2*c,b).filter(t=>t>0&&t<h)].map(t=>a+t*(b+t*(c+t*d)))}
+function curveExtrema(c){let pairs=[];for(let g of c.segs){let [a,b,q,r]=g.coef;for(let t of [0,g.h,...roots(3*r,2*q,b).filter(t=>t>0&&t<g.h)])pairs.push({x:g.p.x+t,v:a+t*(b+t*(q+t*r))})}return {min:pairs.reduce((a,b)=>a.v<b.v?a:b),max:pairs.reduce((a,b)=>a.v>b.v?a:b)}}
+function differenceMin(a,b,end){let breaks=[...new Set([0,end,...a.points.map(p=>p.x),...b.points.map(p=>p.x)].filter(x=>x>=0&&x<=end))].sort((a,b)=>a-b),min=Infinity;for(let i=0;i<breaks.length-1;i++){let x=breaks[i],h=breaks[i+1]-x,mid=x+h/2; // expand polynomial of correct interval around midpoint then shift to left boundary
+ let p=a.poly(mid).map((v,j)=>v-b.poly(mid)[j]),[A,B,C,D]=p,t=-h/2,shift=[A+t*(B+t*(C+t*D)),B+t*(2*C+3*D*t),C+3*D*t,D];min=Math.min(min,...polyValues(shift,h))}return min}
+
+module.exports = { legacyCurve, spline, curveAccess, boundedCurve, smoothCurve, roots, polyValues, curveExtrema, differenceMin };
+
+},
+"./dom.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opts=(a,v)=>a.map(([k,n])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');
+const num=(id,v,step='.125',extra='')=>'<input id="'+id+'" type="number" inputmode="decimal" step="'+step+'" value="'+esc(v)+'" '+extra+'>';
+const field=(title,html)=>'<label>'+title+'</label>'+html;
+
+module.exports = { $, esc, opts, num, field };
+
+},
+"./drawing.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { $, esc, opts, num, field } = require('./dom.cjs');
+
+function memberColor(p){return {keel:'#34495b',chine:'#aa762c',sheer:'#397cb2',pivot:'#9d3e42',support:'#237c70'}[p.kind]}
+const WOOD='#ad8254', FRAMEWOOD='#b88448';
+function rectPath(x0,y0,x1,y1){return [[x0,y0],[x1,y0],[x1,y1],[x0,y1],[x0,y0]]}
+function constructionStatus(c){
+ if(!c)return 'Construction cannot be evaluated.';
+ let r=c.rows.filter(r=>r.slot),valid=r.filter(r=>!r.errors.length&&r.slot.valid).length;
+ return '<strong>'+valid+'/'+r.length+' eligible joints have computable reference outlines</strong> · '+(c.errors.length?'Construction conflicts — not valid for cutting':'Evaluation geometry only — not cut-ready')+
+ '<ul>'+[...c.errors,...c.warnings].map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>'
+}
+function path(points,P){return points.map((v,i)=>{let [x,y]=P(v);return (i?'L':'M')+fmt(x,2)+' '+fmt(y,2)}).join(' ')}
+function line(x1,y1,x2,y2,cls){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+cls+'"/>'}
+function textAt(x,y,s,attrs=''){return '<text x="'+x+'" y="'+y+'" class="axisText" '+attrs+'>'+esc(s)+'</text>'}
+
+module.exports = { memberColor, WOOD, FRAMEWOOD, rectPath, constructionStatus, path, line, textAt };
+
+},
+"./exports.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+const { activeFrame, distribute, GRID, snapX, onGrid, nearGrid, physicalX, frameBound, protectedFrame, pivotFrame, migrationPlan, applyMigration, requiredFrames, distribute3, refreshFrames } = require('./layout.cjs');
+
+function skeletonCSV(d,m){if(m.errors.length)throw Error('Resolve geometry conflicts before exporting skeleton dimensions.');let lines=['station,x_in,classification,member,side,y_in,z_in'];for(let f of [{id:'T',x:0},...sortedFrames(d),{id:'B',x:d.length}]){let q=m.section(f.x),name=frameName(d,f.id),type=f.id==='T'?'transom':f.id==='B'?'bow':activeFrame(d,f.id)?'pivot':'support';for(let mem of m.members){let v=m.member(q,mem);for(let sign of mem.kind==='keel'?[1]:[-1,1])lines.push([name,fmt(f.x,6),type,mem.label,mem.kind==='keel'?'center':sign<0?'port':'starboard',fmt(sign*v[1],6),fmt(v[2],6)].join(','))}}return lines.join('\n')+'\n'}
+ function jointCSV(doc,m){let c=m.construction;if(!c?.stock||c.errors.length)throw Error('Construction conflicts prevent joint reference export. Resolve them first.');let lines=['station,x_in,slot_left_in,slot_right_in,floor_z_in,landing_width_in,raw_residual_in,estimated_faired_edge_residual_in,status'];for(let r of c.rows){let t=r.slot;lines.push([r.name,fmt(r.x,6),t?fmt(t.left,6):'',t?fmt(t.right,6):'',t?fmt(t.floor,6):'',t?fmt(c.k.width,6):'',t?fmt(t.rawResidual,6):'',t?fmt(t.fairResidual,6):'',r.eligible?'REFERENCE ONLY - NOT CUT READY':'STEM JOINT DEFERRED'].join(','))}return lines.join('\n')+'\n'}
+
+module.exports = { skeletonCSV, jointCSV };
+
+},
+"./history.cjs":function(module,exports,require){
+// Legacy snapshot policy, independent of DOM. Arrays are command-owned.
+const {clone}=require('./common.cjs');
+function pushSnapshot(history,doc){history.push(doc);if(history.length>40)history.shift()}
+function undoSnapshot(doc,history,redoStack){redoStack.push(clone(doc));return history.pop()}
+function redoSnapshot(doc,history,redoStack){history.push(clone(doc));return redoStack.pop()}
+module.exports={pushSnapshot,undoSnapshot,redoSnapshot};
+
+},
+"./hull.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+const { legacyCurve, spline, curveAccess, boundedCurve, smoothCurve, roots, polyValues, curveExtrema, differenceMin } = require('./curves.cjs');
+
+// Per-station profile offsets from the straight chine–sheer chord, indexed by normalized Z.
+function profileCurve(pr){return spline(pr.points.map(p=>({x:p.t,v:p.offset,seg:p.seg})))}
+function profileStations(d){return Object.entries(d.profiles).map(([id,p])=>({id,x:id==='T'?0:id==='B'?d.length:d.frames.find(f=>f.id===id)?.x,curve:profileCurve(p)})).filter(p=>finite(p.x)).sort((a,b)=>a.x-b.x)}
+function sectionProfile(d,q,anchors,t){
+ const legacy=x=>-d.sideCurve*t*(1-t)*(x.sy-x.cy);
+ const arr=[...anchors];if(!arr.length)return legacy(q);
+ // Virtual ends use inherited legacy shape unless explicitly edited. At a point bow the offset fades to zero.
+ const a=arr[0],b=arr.at(-1);
+ if(a.x>EPS)arr.unshift({x:0,virtual:true});
+ if(b.x<d.length-EPS)arr.push({x:d.length,virtual:true});
+ let i=arr.findIndex(a=>a.x>=q.x-EPS);
+ if(i===0)return arr[0].virtual?legacy(q):arr[0].curve.value(t);
+ if(i<0)i=arr.length-1;
+ let p=arr[i-1],r=arr[i],u=clamp((q.x-p.x)/(r.x-p.x),0,1),w=u*u*(3-2*u);
+ const val=k=>k.virtual?legacy(q):k.curve.value(t);
+ return (1-w)*val(p)+w*val(r);
+}
+function model3(d,preview=false){
+ const c=Object.fromEntries(KEYS.map(k=>[k,smoothCurve(d,k)])),errors=[],warns=[],end=c.cz.points.at(-1).x;if(KEYS.some(k=>c[k].points.some(p=>Math.abs(p.v)>100)))throw Error('Control dimensions outside ±100″ evaluation range.');
+ for(let k of KEYS){let p=c[k].points,role=k==='cz'||k==='cy'?'stem':'bow';if(p[0].role!=='aft'||p.at(-1).role!==role)throw Error(NAMES[k]+': point outside endpoints.')}
+ if(Math.abs(c.cy.points.at(-1).x-end)>EPS||Math.abs(c.kz.points.find(p=>p.role==='stem').x-end)>EPS)throw Error('Linked chine/stem positions disagree.');
+ if(Math.abs(c.cz.value(end)-c.kz.value(end))>EPS||Math.abs(c.cy.value(end))>EPS)errors.push('Chine must meet stem on centerline.');
+ const bowW=c.sy.value(d.length),depth=c.sz.value(d.length)-c.kz.value(d.length);
+ if(Math.abs(depth-d.bowDepth)>EPS||bowW<0||depth<0||(bowW<=EPS&&depth>EPS))errors.push('Bow width/depth closure inconsistent.');
+ if(bowW>EPS&&depth<EPS)warns.push('Nonzero bow width has a collapsed terminal section; add termination depth for a finite cap.');
+ for(let k of ['cy','sy']){let e=curveExtrema(c[k]);if(e.min.v<-EPS)errors.push(NAMES[k]+' goes negative by '+fmt(-e.min.v,3)+'″.');let peak=c[k].points.find(p=>p.role==='peak');if(peak&&e.max.v>peak.v+.001)warns.push(NAMES[k]+': actual spline maximum exceeds designated peak by '+fmt(2*(e.max.v-peak.v),3)+'″ full beam.')}
+ let v=differenceMin(c.cz,c.kz,end);if(v<-EPS)errors.push('Chine below keel by '+fmt(-v,4)+'″ (analytical cubic extrema).');
+ v=differenceMin(c.sz,c.cz,end);if(v<-EPS)errors.push('Chine above sheer by '+fmt(-v,4)+'″ (analytical cubic extrema).');
+ v=differenceMin(c.sz,c.kz,d.length);if(v<-EPS)errors.push('Sheer below keel by '+fmt(-v,4)+'″ (analytical cubic extrema).');
+ for(let k of KEYS)for(let i=1;i<c[k].segs.length;i++){let a=c[k].segs[i-1],b=c[k].segs[i];if(Math.abs(a.v-b.u)>.00001)warns.push(NAMES[k]+': tangent break at X '+fmt(b.p.x)+'″ (straight conflict or legacy limiter).')}
+ let anchors=profileStations(d);
+ function section(x){let kz=c.kz.value(x),cz=x>=end?kz:c.cz.value(x),sz=c.sz.value(x),cy=x>=end?0:c.cy.value(x),sy=c.sy.value(x);return {x,kz,cz,sz,cy,sy,ang:cy>EPS?Math.atan2(cz-kz,cy)*180/Math.PI:null}}
+ function side(q,t){return [q.x,q.cy+(q.sy-q.cy)*t+sectionProfile(d,q,anchors,t),q.cz+(q.sz-q.cz)*t]}
+ function bottom(q,t){return [q.x,q.cy*t,q.kz+(q.cz-q.kz)*t]}
+ let levels=[...new Set([0,1,...Object.values(d.profiles).flatMap(p=>p.points.map(p=>p.t))])].sort((a,b)=>a-b);
+ let ts=[...new Set([...Array.from({length:25},(_,i)=>i/24),...levels])].sort((a,b)=>a-b);
+ function half(x){let q=section(x);return [bottom(q,0),...ts.map(t=>side(q,t))]}
+ function full(x){let a=half(x);return [...a.slice(1).reverse().map(v=>[v[0],-v[1],v[2]]),...a]}
+ function cap(x){let a=full(x);return [...a,a[0].slice()]}
+ let xs=[...new Set([...Array.from({length:preview?101:801},(_,i)=>d.length*i/(preview?100:800)),...pivotXs(d),...d.frames.map(f=>f.x),end])].sort((a,b)=>a-b);
+ let worstY=0,collapse=false,profileTip=false;
+ // At each X profile is piecewise cubic in t. Check all extrema (across union of transverse knot intervals).
+ for(let x of xs){let q=section(x);if(x<d.length-EPS&&q.sz-q.cz<EPS&&q.sy>EPS)collapse=true;
+   const ys=levels.map(t=>side(q,t)[1]);
+   for(let j=0;j<levels.length-1;j++){
+    let a=levels[j],h=levels[j+1]-a,y0=ys[j],y1=side(q,a+h/3)[1],y2=side(q,a+2*h/3)[1],y3=ys[j+1];
+    // Cubic in normalized interval u, reconstructed from four exact evaluations.
+    let p=[y0,(-11*y0+18*y1-9*y2+2*y3)/2,(18*y0-45*y1+36*y2-9*y3)/2,(-9*y0+27*y1-27*y2+9*y3)/2];
+    worstY=Math.min(worstY,...polyValues(p,1));
+   }
+   if(x>=d.length-EPS&&bowW<=EPS&&ts.some(t=>Math.abs(side(q,t)[1])>EPS))profileTip=true;
+ }
+ if(worstY<-EPS)errors.push('Transverse profile crosses centerline by '+fmt(-worstY,4)+'″ (sampled X, analytic transverse cubic).');
+ if(collapse)errors.push('Degenerate topside height inside hull.');
+ if(profileTip)errors.push('Point bow profile must converge to centerline.');
+ let gaps=[0,...sortedFrames(d).map(f=>f.x),d.length].map((x,i,a)=>i?x-a[i-1]:0).slice(1);
+ if(gaps.some(g=>g>d.maxSpan+.0001))errors.push('Unsupported frame bay exceeds maximum span.');
+ if(gaps.some(g=>g<4-EPS))warns.push('Some pivot bays are under 4″; retained to preserve geometry rather than merge pivots.');
+ if(d.frameMode==='count'&&d.frames.length>d.targetCount)warns.push('Frame count increased to honor pivots and maximum unsupported span.');
+ // Sample actual arc lengths at dense X and include every section pivot. Derive global paths at constant t.
+ function arc(q,a,b){let length=0,prev=side(q,a);for(let i=1;i<=32;i++){let v=side(q,a+(b-a)*i/32);length+=Math.hypot(v[1]-prev[1],v[2]-prev[2]);prev=v}return length}
+ const stations=xs.map(section);let paths=[0],panelWidths=[],bottomMax=0;
+ for(let q of stations)bottomMax=Math.max(bottomMax,Math.hypot(q.cy,q.cz-q.kz));
+ // Recursively split normalized intervals until all sampled sections comply, allowing modest numerical reserve.
+ const limit=d.plankWidth*.999;
+ function split(a,b,depth=0){let w=Math.max(...stations.map(q=>arc(q,a,b)));if(w>limit&&depth<10){let mid=(a+b)/2;split(a,mid,depth+1);split(mid,b,depth+1)}else{paths.push(b);panelWidths.push(w);if(w>d.plankWidth+EPS)errors.push('Could not subdivide topside to plank width.')}}
+ // Avoid extreme pathological computation; invalid input is held, never silently corrected.
+ if(stations.some(q=>Math.max(Math.abs(q.sy),Math.abs(q.cy),Math.abs(q.sz),Math.abs(q.kz))>100)||levels.length>40)throw Error('Geometry exceeds supported evaluation range.');
+ for(let i=1;i<levels.length;i++)split(levels[i-1],levels[i]);
+ let bottomN=Math.max(2,Math.ceil(bottomMax/limit));if(bottomN>100)throw Error('Too many required bottom stringers.');
+ let members=[{kind:'keel',t:0,side:'bottom',label:'Keel'}];
+ for(let i=1;i<bottomN;i++)members.push({kind:'support',t:i/bottomN,side:'bottom',label:'Bottom stringer '+i});
+ for(let t of paths){let kind=t===0?'chine':t===1?'sheer':levels.includes(t)?'pivot':'support';members.push({kind,t,side:'top',label:kind==='chine'?'Chine':kind==='sheer'?'Sheer rail':(kind==='pivot'?'Pivot stringer ':'Topside stringer ')+fmt(t*100,1)+'%'})}
+ function member(q,m){return m.side==='bottom'?bottom(q,m.t):side(q,m.t)}
+ return {c,section,half,full,cap,side,bottom,end,errors,warns,gaps,anchors,levels,ts,members,member,panelWidths,bottomWidth:bottomMax/bottomN,extrema:k=>curveExtrema(c[k]),xs};
+}
+
+module.exports = { profileCurve, profileStations, sectionProfile, model3 };
+
+},
+"./layout.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+
+function activeFrame(d,id){return pivotFrame(d,id)}
+function distribute(d,mode,value){return distribute3(d,mode,value)}
+// Physical grid: measured from transom; free curve coordinates are not changed.
+const GRID=.25;
+function snapX(x){return Math.round(x/GRID)*GRID}
+function onGrid(x){return finite(x)&&Math.abs(x-snapX(x))<EPS}
+function nearGrid(d,x){const last=Math.ceil(d.length/GRID-EPS)-1;return clamp(Math.round(x/GRID),1,last)*GRID}
+function physicalX(d,raw,except=null){if(raw===''||!finite(Number(raw)))throw Error('Enter a numeric station position.');let v=Number(raw);if(v<=0||v>=d.length)throw Error('Station must be inside the hull.');let x=snapX(v);if(x<=0||x>=d.length||d.frames.some(f=>f.id!==except&&Math.abs(f.x-x)<EPS))throw Error('Snapped station '+fmt(x,2)+'″ is outside the hull or already occupied.');return x}
+function frameBound(d,id){return KEYS.some(k=>d.lines[k].some(p=>p.mode==='frame'&&p.at===id))}
+function protectedFrame(d,f){return frameBound(d,f.id)||!!d.profiles?.[f.id]||!!f.manual}
+function pivotFrame(d,id){let f=d.frames.find(f=>f.id===id);return !!f&&(frameBound(d,id)||!!d.profiles?.[id]||pivotXs(d).some(x=>Math.abs(x-f.x)<EPS))}
+function migrationPlan(d){let req=sortedFrames(d).filter(f=>protectedFrame(d,f)),plan=[];for(let f of req){let to=nearGrid(d,f.x);if(Math.abs(to-f.x)>EPS){if(KEYS.some(k=>d.lines[k].some(p=>p.mode==='frame'&&p.at===f.id&&(p.locked||(['stem','bow'].includes(p.role)&&KEYS.some(j=>d.lines[j].some(q=>q.role===p.role&&q.locked)))))))throw Error('A locked frame-bound control at '+fmt(f.x,3)+'″ is off grid. Unlock or reposition it in the previous release before migration.');plan.push({id:f.id,name:frameName(d,f.id),from:f.x,to})}}
+ let used=new Set();for(let f of req){let x=plan.find(p=>p.id===f.id)?.to??f.x;if(used.has(x))throw Error('Two anchored stations snap to '+fmt(x,2)+'″. Resolve their positions in v0.3 before migration.');used.add(x)}return plan}
+function applyMigration(d,plan){for(let p of plan)d.frames.find(f=>f.id===p.id).x=p.to;d.frames=d.frames.filter(f=>protectedFrame(d,f));}
+function requiredFrames(d){
+ let old=sortedFrames(d),r=[];function add(f){if(!r.some(q=>Math.abs(q.x-f.x)<EPS))r.push(f)}
+ for(let f of old)if(protectedFrame(d,f)){if(!onGrid(f.x)||f.x<=0||f.x>=d.length)throw Error('Required frame is off grid or outside hull: '+fmt(f.x,3)+'″.');if(r.some(q=>q.x===f.x))throw Error('Duplicate required station.');add(f)}
+ for(let x of pivotXs(d)){let sx=nearGrid(d,x);if(!r.some(f=>f.x===sx))add(old.find(f=>f.x===sx)||{id:uid(),x:sx})}
+ return r.sort((a,b)=>a.x-b.x)
+}
+function distribute3(d,mode,value){
+ if(!d.profiles)d.profiles={};let L=d.length,old=sortedFrames(d),required=requiredFrames(d),positions=[...required],max=mode==='auto'?clamp(Math.round(L/8*2)/2,4,8):mode==='spacing'?clamp(value,4,8):d.maxSpan||6;
+ if(!finite(max)||max<GRID)throw Error('Maximum bay spacing is infeasible.');
+ let bounds=[0,...required.map(f=>f.x),L],create=x=>old.find(f=>f.x===x)||{id:uid(),x};
+ for(let i=1;i<bounds.length;i++){let a=bounds[i-1],b=bounds[i];while(b-a>max+EPS){let n=Math.ceil((b-a-EPS)/max),x=Math.min(snapX(a+(b-a)/n),Math.floor((a+max+EPS)/GRID)*GRID);if(x<=a||x>=b)throw Error('Cannot distribute this bay on the quarter-inch grid.');positions.push(create(x));a=x}}
+ if(mode==='count'){let target=Math.round(value);if(!finite(target)||target<1||target>200)throw Error('Invalid minimum frame count.');while(positions.length<target){let a=[0,...positions.map(f=>f.x).sort((x,y)=>x-y),L],choices=[];for(let i=1;i<a.length;i++){let x=snapX((a[i]+a[i-1])/2);if(x>a[i-1]&&x<a[i])choices.push({x,w:a[i]-a[i-1]})}choices.sort((a,b)=>b.w-a.w);if(!choices.length)throw Error('Requested count exceeds available quarter-inch stations.');positions.push(create(choices[0].x))}d.targetCount=target}
+ if(positions.length>200)throw Error('More than 200 physical frames required.');d.maxSpan=max;d.spacing=max;d.frameMode=mode;d.frames=positions.sort((a,b)=>a.x-b.x);return d.frames
+}
+function refreshFrames(d){return distribute3(d,d.frameMode,d.frameMode==='count'?d.targetCount:d.maxSpan)}
+
+module.exports = { activeFrame, distribute, GRID, snapX, onGrid, nearGrid, physicalX, frameBound, protectedFrame, pivotFrame, migrationPlan, applyMigration, requiredFrames, distribute3, refreshFrames };
+
+},
+"./model.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { profileCurve, profileStations, sectionProfile, model3 } = require('./hull.cjs');
+const { defaultKeel, validateKeel, construction4 } = require('./construction.cjs');
+
+function model(d,preview=false){let m=model3(d,preview);m.construction=construction4(d,m);return m}
+
+module.exports = { model };
+
+},
+"./project.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+const { activeFrame, distribute, GRID, snapX, onGrid, nearGrid, physicalX, frameBound, protectedFrame, pivotFrame, migrationPlan, applyMigration, requiredFrames, distribute3, refreshFrames } = require('./layout.cjs');
+const { defaultKeel, validateKeel, construction4 } = require('./construction.cjs');
+const { model } = require('./model.cjs');
+
+function buildBase(p){
+ const L=p.length;
+ const m=Object.assign({},p);
+ let d={version:2,length:L,spacing:p.spacing,frameMode:'auto',targetCount:Math.max(1,Math.ceil(L/p.spacing)-1),sideCurve:p.sideCurve,params:m,frames:[],lines:{}};
+ let stem={role:'stem',mode:'fraction',at:p.chineEndX,v:p.chineEnd};
+ let bow={role:'bow',mode:'fraction',at:1,v:p.bowSheer};
+ d.lines.kz=[point(0,p.keelAft,'straight',{role:'aft'}),point(p.keelRun,p.keelAft-p.keelRise,'curve'),point(stem.at,stem.v,'curve',stem),point(1,bow.v,'curve',bow)];
+ d.lines.cz=[point(0,p.chineAft,'straight',{role:'aft'}),point(Math.min(.65,p.chineEndX-.08),p.chineMid,'curve'),point(stem.at,stem.v,'curve',stem)];
+ d.lines.sz=[point(0,p.aftSheer,'straight',{role:'aft'}),point(1,p.bowSheer,'curve',bow)];
+ d.lines.cy=[point(0,p.chineTransom/2,'curve',{role:'aft'}),...(p.chinePeak===0?[]:[point(p.chinePeak,p.chineBeam/2,'curve',{role:'peak'})]),point(stem.at,0,'curve',{...stem,v:0})];
+ d.lines.sy=[point(0,p.sheerTransom/2,'curve',{role:'aft'}),...(p.sheerPeak===0?[]:[point(p.sheerPeak,p.sheerBeam/2,'curve',{role:'peak'})]),point(1,0,'curve',{...bow,v:0})];
+ seed3(d);seed4(d);d.interpolation="bounded";distribute(d,'auto',p.spacing);return d;
+}
+function seed3(d,legacy=false){
+ d.version=3;d.hullType='monohull';d.interpolation=legacy?'legacy':'smooth';d.bowDepth=0;
+ d.maxSpan=clamp(d.spacing||6,4,8);d.plankWidth=4;d.profiles={};d.showMembers=true;
+ return d;
+}
+function seed4(d){d.version=4;d.keel=defaultKeel();d.showTheory=true;d.showConstruction=true;return d}
+function validateProfile(pr){if(!pr||!Array.isArray(pr.points)||pr.points.length<2||pr.points.length>14)throw Error('Use 2–14 profile points.');
+ const a=pr.points;
+ if(a[0].t!==0||a.at(-1).t!==1||a[0].offset!==0||a.at(-1).offset!==0||a.some((p,i)=>!finite(p.t)||!finite(p.offset)||Math.abs(p.offset)>12||p.t<0||p.t>1||!['straight','curve'].includes(p.seg)||(i&&p.t-a[i-1].t<.001)))throw Error('Profile points must be ordered, with fixed zero-offset endpoints and unique interior heights.');
+ return pr;
+}
+function profilePreset(q,type){
+ if(type==='straight')return {points:[{t:0,offset:0,seg:'straight'},{t:1,offset:0,seg:'straight'}]};
+ let sign=type==='tumblehome'?1:-1,amount=Math.min(.5,Math.max(0,Math.max(q.cy,q.sy)*.22));
+ return {points:[{t:0,offset:0,seg:'curve'},{t:.5,offset:sign*amount,seg:'curve'},{t:1,offset:0,seg:'curve'}]};
+}
+function checkDoc(obj,approveMigration=false){
+ if(![2,3,4].includes(obj.version))throw Error('Not a v0.2/v0.3/v0.4 project.');if(!finite(obj.length)||obj.length<30||obj.length>72||!Array.isArray(obj.frames)||obj.frames.length>200||!finite(obj.sideCurve)||obj.sideCurve<0||obj.sideCurve>1)throw Error('Invalid hull length, frame list or curvature.');
+ const idok=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,32}$/.test(x);
+ let fs=new Set();for(let f of obj.frames){if(!idok(f.id)||['T','B'].includes(f.id)||fs.has(f.id)||!finite(f.x)||f.x<=0||f.x>=obj.length)throw Error('Invalid frame.');fs.add(f.id)}
+ for(let k of KEYS){let a=obj.lines?.[k];if(!Array.isArray(a)||a.length<2||a.length>150)throw Error('Invalid curve '+k);let s=new Set();for(let p of a){if(!idok(p.id)||s.has(p.id)||!finite(p.v)||!['fraction','inches','frame'].includes(p.mode)||!['straight','curve','up','down','free'].includes(p.seg)||typeof p.locked!=='boolean'||(p.mode==='frame'?!fs.has(p.at):!finite(p.at)))throw Error('Invalid curve point '+k);s.add(p.id)}}
+ for(let [k,roles] of Object.entries({kz:['aft','stem','bow'],cz:['aft','stem'],sz:['aft','bow'],cy:['aft','stem'],sy:['aft','bow']}))for(let role of roles)if(obj.lines[k].filter(p=>p.role===role).length!==1)throw Error('Missing or duplicate endpoint '+k+' '+role);
+ if(obj.version===2)seed3(obj,true);
+ if(obj.hullType!=='monohull'||!['smooth','legacy','bounded'].includes(obj.interpolation)||!finite(obj.bowDepth)||obj.bowDepth<0||obj.bowDepth>20||!finite(obj.maxSpan)||obj.maxSpan<4||obj.maxSpan>8||!finite(obj.plankWidth)||obj.plankWidth<1||obj.plankWidth>4||!obj.profiles||typeof obj.profiles!=='object'||Array.isArray(obj.profiles)||!['auto','spacing','count'].includes(obj.frameMode)||!finite(obj.targetCount)||typeof obj.showMembers!=='boolean'||obj.targetCount<1||obj.targetCount>200)throw Error('Invalid v0.3 settings.');
+ for(let [id,pr] of Object.entries(obj.profiles)){if(!fs.has(id)&&!['T','B'].includes(id))throw Error('Missing section anchor.');validateProfile(pr);}
+ for(let i=1,a=sortedFrames(obj);i<a.length;i++)if(a[i].x-a[i-1].x<EPS)throw Error('Duplicate frame station.');
+ if(obj.version!==4){let plan=migrationPlan(obj);if(plan.length&&!approveMigration)throw Error('Migration needs approval: '+plan.map(p=>p.name+' '+fmt(p.from,3)+' → '+fmt(p.to,2)).join('; '));applyMigration(obj,plan);seed4(obj);refreshFrames(obj);let m=model(obj);if(m.errors.length)throw Error('Migrated geometry invalid: '+m.errors.join(' '));}else{if(!obj.keel)obj.keel=defaultKeel();if(obj.showTheory===undefined)obj.showTheory=true;if(obj.showConstruction===undefined)obj.showConstruction=true;if(typeof obj.showTheory!=='boolean'||typeof obj.showConstruction!=='boolean')throw Error('Invalid 3D visibility settings.');validateKeel(obj.keel);if(obj.frames.some(f=>!onGrid(f.x)))throw Error('v0.4 stations must lie on the ¼″ grid.');refreshFrames(obj)}
+ return obj;
+}
+
+module.exports = { buildBase, seed3, seed4, validateProfile, profilePreset, checkDoc };
+
+},
+"./projection.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+
+// One construction model drives plan/detail/3D; extrusions are outline references only.
+function physical3D(m){
+ let c=m.construction,a=[];if(!c?.stock)return a;
+ let s=c.stock,k=c.k,w=k.width/2,valid=c.outline.length>0&&!c.errors.length;
+ let p=valid?c.outline:[[s.start,s.top(s.start)],[s.end,s.top(s.end)],[s.end,s.bottom(s.end)],[s.start,s.bottom(s.start)],[s.start,s.top(s.start)]];
+ for(let sign of [-1,1])a.push({kind:'keel',points:p.map(([x,z])=>[x,sign*w,z]),closed:true,fill:valid,invalid:!valid});
+ for(let [x,z] of p)a.push({kind:'keel',points:[[x,-w,z],[x,w,z]],invalid:!valid});
+ // For conflict state, show proposed slot locations dashed instead of rendering an invalid cut body.
+ if(!valid)for(let t of c.slots)for(let sign of [-1,1])a.push({kind:'keel',id:t.id,points:[[t.left,sign*w,s.top(t.left)],[t.left,sign*w,t.floor],[t.right,sign*w,t.floor],[t.right,sign*w,s.top(t.right)]],invalid:true});
+ for(let r of c.rows){let f=k.frameThickness/2;if(!r.full.length||r.errors.length){let half=m.half(r.x),full=[...half.slice(1).reverse().map(v=>[v[0],-v[1],v[2]]),...half];a.push({kind:'frame',id:r.id,points:full,closed:false,invalid:true});continue;}
+  for(let sign of [-1,1])a.push({kind:'frame',id:r.id,points:r.full.map(v=>[v[0]+sign*f,v[1],v[2]]),closed:true,fill:false});
+  for(let v of [r.full[0],r.full.at(-1),r.half[1],[r.x,-r.half[1][1],r.half[1][2]]])a.push({kind:'frame',id:r.id,points:[[v[0]-f,v[1],v[2]],[v[0]+f,v[1],v[2]]]})
+ }
+ return a
+}
+
+module.exports = { physical3D };
+
+},
+"./references.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+
+function resolveX(d,p){return p.role==='aft'?0:p.role==='bow'?d.length:p.mode==='frame'?(d.frames.find(f=>f.id===p.at)?.x??NaN):p.mode==='inches'?p.at:p.at*d.length}
+function sortedFrames(d){return [...d.frames].sort((a,b)=>a.x-b.x)}
+function frameName(d,id){if(id==='T')return 'T';if(id==='B')return 'B';let i=sortedFrames(d).findIndex(f=>f.id===id);return i<0?'?':'F'+(i+1)}
+// Stable explicit frame anchors, plus physical frames at *all* geometric control locations.
+function pivotXs(d){return KEYS.flatMap(k=>d.lines[k].map(p=>resolveX(d,p))).filter(x=>finite(x)&&x>EPS&&x<d.length-EPS)}
+
+module.exports = { resolveX, sortedFrames, frameName, pivotXs };
+
+},
+"./station-edits.cjs":function(module,exports,require){
+// Extracted from frozen v0.4.1; engineering behavior retained.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+const { activeFrame, distribute, GRID, snapX, onGrid, nearGrid, physicalX, frameBound, protectedFrame, pivotFrame, migrationPlan, applyMigration, requiredFrames, distribute3, refreshFrames } = require('./layout.cjs');
+const { model } = require('./model.cjs');
+
+// The station transaction edits a cloned document and commits only after full geometry validation.
+function stationCoord(doc,id){if(id==='T')return 0;if(id==='B')return doc.length;let f=doc.frames.find(f=>f.id===id);if(!f)throw Error('Station no longer exists.');return f.x}
+function stationPoint(doc,k,x){return doc.lines[k].find(p=>Math.abs(resolveX(doc,p)-x)<EPS)}
+function lockedFor(doc,p){if(!p)return false;return p.locked||(['stem','bow'].includes(p.role)&&KEYS.some(k=>doc.lines[k].some(q=>q.role===p.role&&q.locked)))}
+function stationConstraint(doc,m,id,k){
+ let x=stationCoord(doc,id),p=stationPoint(doc,k,x);
+ if(id==='B'){if(k==='cz'||k==='cy')return 'Chine is terminated; follows stem';if(lockedFor(doc,doc.lines.kz.find(p=>p.role==='bow')))return 'Linked bow locked';return ''}
+ if(x>=m.end-EPS&&(k==='cz'||k==='cy'))return Math.abs(x-m.end)<EPS&&k==='cz'&&!lockedFor(doc,p)?'':'Chine terminated; follows stem';
+ if(lockedFor(doc,p))return 'Locked control';
+ if(!p&&x>0&&x<doc.length){let prev=m.c[k].points.filter(p=>p.x<x).at(-1);if(prev?.locked)return 'Locked outgoing segment'}
+ return ''
+}
+function applyStation4(doc,id,edits){
+ let m=model(doc),x=stationCoord(doc,id),q=m.section(x),f=clone(doc),newV={...q};
+ for(let [k,v] of Object.entries(edits)){if(!KEYS.includes(k)||!finite(v)||(k.endsWith('y')&&v<0))throw Error('Invalid '+NAMES[k]+' value.');let why=stationConstraint(doc,m,id,k);if(why)throw Error(NAMES[k]+': '+why);newV[k]=v}
+ let changed=k=>Object.hasOwn(edits,k);
+ function set(k,v){let p=stationPoint(f,k,x);if(p){if(lockedFor(f,p))throw Error(NAMES[k]+' is locked.');p.v=v;return}
+  if(id==='T'||id==='B')throw Error('Missing endpoint control.');let prev=m.c[k].points.filter(p=>p.x<x).at(-1);if(!prev||prev.locked)throw Error(NAMES[k]+': locked or unavailable segment.');f.lines[k].push(point(0,v,prev.seg,{mode:'frame',at:id}));}
+ if(id==='B'){
+  let kz=newV.kz,sz=newV.sz,sy=newV.sy;
+  if(sy<=EPS){if(changed('kz')&&!changed('sz'))sz=kz;else if(changed('sz')&&!changed('kz'))kz=sz;if(Math.abs(sz-kz)>EPS)throw Error('Point bow requires equal keel and sheer elevations. Set a positive bow width to separate them.')}
+  if(sz<kz-EPS||sz-kz>20+EPS)throw Error('Bow depth must be 0–20″.');if(changed('kz')||changed('sz')||changed('sy')){set('kz',kz);set('sz',sz);set('sy',sy);f.bowDepth=sz-kz}
+ }else if(Math.abs(x-m.end)<EPS){
+  if(changed('kz')&&changed('cz')&&Math.abs(newV.kz-newV.cz)>EPS)throw Error('Keel and chine must meet at the stem; enter the same Z for both.');
+  if(changed('kz')||changed('cz')){let z=changed('kz')?newV.kz:newV.cz;set('kz',z);set('cz',z)}
+  for(let k of ['sz','sy'])if(changed(k))set(k,newV[k])
+ }else for(let k of KEYS)if(changed(k))set(k,newV[k]);
+ refreshFrames(f);let result=model(f);if(result.errors.length)throw Error('Edit rejected: '+result.errors.join(' '));return f
+}
+
+module.exports = { stationCoord, stationPoint, lockedFor, stationConstraint, applyStation4 };
+
+},
+"./views.cjs":function(module,exports,require){
+// Drawing adapters; model and current UI context supplied by controller.
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+const { activeFrame, distribute, GRID, snapX, onGrid, nearGrid, physicalX, frameBound, protectedFrame, pivotFrame, migrationPlan, applyMigration, requiredFrames, distribute3, refreshFrames } = require('./layout.cjs');
+const { physical3D } = require('./projection.cjs');
+const { $, esc, opts, num, field } = require('./dom.cjs');
+const { memberColor, WOOD, FRAMEWOOD, rectPath, constructionStatus, path, line, textAt } = require('./drawing.cjs');
+
+function createViews(ctx){
+function drawSection(m){
+ const {d,drag,selectedFrame,selectedKey,selectedPoint,yaw,pitch,viewMaps,stationX,selectFrame}=ctx;
+
+ const q=m.section(stationX()),a=m.half(q.x),b=[...a.slice(1).reverse().map(v=>[v[0],-v[1],v[2]]),...a],W=720,H=330;
+ let maxY=Math.max(.25,...b.map(v=>Math.abs(v[1]))),minZ=Math.min(0,...b.map(v=>v[2])),maxZ=Math.max(0,...b.map(v=>v[2])),scale=Math.min((W-70)/(2*maxY),(H-65)/(maxZ-minZ||1)),P=([,y,z])=>[W/2+y*scale,H/2+((maxZ+minZ)/2-z)*scale];
+ let [cx,cy]=P([0,0,0]),out=line(cx,15,cx,H-15,'datum')+line(20,cy,W-20,cy,'datum')+textAt(24,cy-5,'DWL')+'<path d="'+path(b,P)+(selectedFrame==='T'||selectedFrame==='B'?' Z':'')+'" fill="none" stroke="#203748" stroke-width="2.2"/>';
+ if(q.sz-q.cz>EPS)for(let mem of m.members){let v=m.member(q,mem);for(let sign of mem.kind==='keel'?[1]:[-1,1]){let [x,y]=P([v[0],sign*v[1],v[2]]);out+='<circle cx="'+x+'" cy="'+y+'" r="'+(mem.kind==='pivot'?5:4)+'" fill="'+memberColor(mem)+'" stroke="#fff" stroke-width="1"><title>'+esc(mem.label)+' · Y '+fmt(v[1])+'″ · Z '+fmt(v[2])+'″</title></circle>'}}
+ let pr=d.profiles[selectedFrame];if(pr&&q.sz>q.cz)for(let p of pr.points.slice(1,-1)){let [x,y]=P(m.side(q,p.t));out+='<text x="'+(x+9)+'" y="'+(y-7)+'" class="axisText">'+fmt(p.t*100,0)+'%</text>'}
+ $('sectionView').innerHTML=out;$('sectionLabel').textContent=frameName(d,selectedFrame)+' · X '+fmt(q.x)+'″ · '+(selectedFrame==='T'?'closed transom':selectedFrame==='B'?'bow termination':activeFrame(d,selectedFrame)?'geometry pivot':'support');
+ $('memberSummary').textContent='Red: pivot stringers · green: intermediate stringers · blue: sheer · gold: chine · navy: keel. Maximum sampled strip width: bottom '+fmt(m.bottomWidth,3)+'″, topside '+fmt(Math.max(...m.panelWidths),3)+'″. '+(m.errors.length?'Geometry conflict: reference only.':'Section outline is not a cut template.');
+}
+
+function drawConstruction(m){
+ const {d,drag,selectedFrame,selectedKey,selectedPoint,yaw,pitch,viewMaps,stationX,selectFrame}=ctx;
+
+ let c=m?.construction;
+ $('constructionStatus').innerHTML=constructionStatus(c);$('constructionStatus').className='status '+(!c||c.errors.length?'error':'warn');
+ let blank=(id,why)=>$(id).innerHTML=textAt(20,32,why);
+ $('jointRows').innerHTML='';$('jointSummary').textContent='';if(!c?.stock){for(let id of ['keelView','jointView','slotView'])blank(id,'Keel construction unavailable.');return}
+ $('jointRows').innerHTML=c.rows.map(r=>{let t=r.slot,vals=[fmt(r.x,2),t?fmt(t.left,3):'—',t?fmt(t.right,3):'—',t?fmt(t.floor,3):'—',t?fmt(t.rawResidual,3):'—',t?fmt(t.fairResidual,3):'—',r.errors.length?'Invalid':!r.eligible?'Stem deferred':r.warnings.length?'Advisory':'Reference'];return '<tr data-frame="'+esc(r.id)+'" class="'+(r.id===selectedFrame?'active':'')+'"><td>'+esc(r.name)+'</td>'+vals.map(v=>'<td>'+esc(v)+'</td>').join('')+'</tr>'}).join('');$('jointRows').querySelectorAll('[data-frame]').forEach(r=>r.onclick=()=>selectFrame(r.dataset.frame));let s=c.stock,k=c.k,W=860,H=175,lo=Math.min(s.z0,s.z1),hi=Math.max(s.z0,s.z1)+k.height,scale=Math.min((W-80)/(s.end-s.start),(H-55)/(hi-lo)),X=x=>40+(x-s.start)*scale,Y=z=>H/2+(hi+lo)/2*scale-z*scale;
+ let P=([x,z])=>[X(x),Y(z)],raw=[[s.start,s.top(s.start)],[s.end,s.top(s.end)],[s.end,s.bottom(s.end)],[s.start,s.bottom(s.start)]],out='<path d="'+path(c.outline.length?c.outline:raw,P)+' Z" fill="#e6c89d" stroke="'+WOOD+'" stroke-width="1.4"/>';
+ for(let row of c.rows.filter(r=>r.slot)){let t=row.slot,Q=t.valid?WOOD:'#b54440';out+='<path d="'+path([[t.left,s.top(t.left)],[t.left,t.floor],[t.right,t.floor],[t.right,s.top(t.right)]],P)+'" fill="none" stroke="'+Q+'" stroke-width="1.3"/>';out+=line(X(row.x),14,X(row.x),H-23,row.id===selectedFrame?'frameLine selected':'frameLine');out+=textAt(X(row.x),12,row.name+' · '+fmt(row.x,2), 'text-anchor="middle"')}
+ let theory=Array.from({length:101},(_,i)=>{let x=s.start+(s.end-s.start)*i/100;return [x,m.section(x).kz]});out+='<path d="'+path(theory,P)+'" fill="none" stroke="#397cb2" stroke-width="1.2" stroke-dasharray="4 3"/>';out+=textAt(40,H-8,'X '+fmt(s.start,2)+'″ to '+fmt(s.end,3)+'″ · equal X/Z scale · blue dashed = theoretical keel');$('keelView').innerHTML=out;
+ let id=selectedFrame,r=c.rows.find(r=>r.id===id),x=stationX(),q=m.section(x),reference=m.full(x);
+ let maxY=Math.max(.5,...reference.map(v=>Math.abs(v[1])),k.width/2),minZ=Math.min(q.kz,r?.slot?s.bottom(x):q.kz),maxZ=Math.max(q.sz,r?.slot?s.top(x):q.sz),sc=Math.min(640/(2*maxY),235/(maxZ-minZ||1)),P2=([,y,z])=>[360+y*sc,140+((maxZ+minZ)/2-z)*sc];
+ out='<path d="'+path(reference,P2)+'" fill="none" stroke="#397cb2" stroke-width="1.5" stroke-dasharray="5 3"/>';
+ if(r?.slot){let t=r.slot,y=k.width/2,box=[[x,-y,s.bottom(x)],[x,y,s.bottom(x)],[x,y,t.floor],[x,-y,t.floor]];
+ out+='<path d="'+path(box,P2)+' Z" fill="#c99c65" stroke="'+WOOD+'"/>';
+ let rawBox=[[x,-y,s.bottom(x)],[x,y,s.bottom(x)],[x,y,s.top(x)],[x,-y,s.top(x)]];
+ out+='<path d="'+path(rawBox,P2)+' Z" fill="none" stroke="'+WOOD+'" stroke-dasharray="3 2"/>';
+ if(r.full.length){out+='<path d="'+path(r.full,P2)+' Z" fill="#e1b875" fill-opacity=".28" stroke="'+FRAMEWOOD+'" stroke-width="2"/>';let p0=P2([x,-y,t.floor]),p1=P2([x,y,t.floor]);out+='<path d="M'+p0.join(' ')+' L'+p1.join(' ')+'" stroke="#a33b27" stroke-width="3"/>';out+=textAt(360,P2([x,0,t.floor])[1]+14,'Landing '+fmt(k.width,3)+'″ · floor Z '+fmt(t.floor,3)+'″','text-anchor="middle"')}
+ out+=textAt(20,18,r.name+' @ X '+fmt(x,2)+'″ · '+(r.errors.length?'INVALID JOINT':'reference only'));out+=textAt(20,290,'Blue dashed: theoretical V · brown: raw keel/slot · amber: frame reference');
+ $('jointSummary').textContent=[...r.errors,...r.warnings].join(' ')||'Landing aligned to slot floor; construction reference only.';
+ // Magnified side detail of exact slot face and floor, with actual frame thickness within clearance.
+ let ex=Math.max(.12,s.slotWidth),pad=Math.max(.25,ex),l=t.left-pad,h=t.right+pad,bot=Math.min(s.bottom(l),s.bottom(h)),up=Math.max(s.top(l),s.top(h)),sc3=Math.min(580/(h-l),140/(up-bot)),P3=([x,z])=>[360+(x-r.x)*sc3,100+(up+bot)/2*sc3-z*sc3];
+ let poly=[[l,s.top(l)],[t.left,s.top(t.left)],[t.left,t.floor],[t.right,t.floor],[t.right,s.top(t.right)],[h,s.top(h)],[h,s.bottom(h)],[l,s.bottom(l)]];
+ let dx=k.frameThickness/2,fr=[[x-dx,t.floor],[x+dx,t.floor],[x+dx,Math.max(s.top(x-dx),s.top(x+dx))+.12],[x-dx,Math.max(s.top(x-dx),s.top(x+dx))+.12]];
+ $('slotView').innerHTML='<path d="'+path(poly,P3)+' Z" fill="#e6c89d" stroke="'+(t.valid?WOOD:'#b54440')+'"/><path d="'+path(fr,P3)+' Z" fill="#d5af76" fill-opacity=".65" stroke="#896138"/>'+textAt(16,15,'Slot '+fmt(s.slotWidth,3)+'″ · frame '+fmt(k.frameThickness,3)+'″ · center depth '+fmt(k.slotDepth,3)+'″')+textAt(16,193,'Min raw residual at slot faces '+fmt(t.rawResidual,3)+'″ · horizontal floor Z '+fmt(t.floor,3)+'″');
+ }else{out+=textAt(18,20,'No modeled keel slot at this station.');$('jointSummary').textContent=r?.warnings.join(' ')||'Transom/bow endpoint joint deferred. Select an interior station within the defined keel.';blank('slotView','Select an eligible interior station for slot detail.')}
+ $('jointView').innerHTML=out;
+}
+
+function drawLong(m,id){
+ const {d,drag,selectedFrame,selectedKey,selectedPoint,yaw,pitch,viewMaps,stationX,selectFrame}=ctx;
+
+ let svg=$(id),isPlan=id==='plan',ks=isPlan?['cy','sy']:['kz','cz','sz'],W=860,margin=45,sc=(W-2*margin)/d.length;
+ let sample=[...new Set([...Array.from({length:201},(_,i)=>d.length*i/200),...pivotXs(d),...d.frames.map(f=>f.x)])].sort((a,b)=>a-b).map(x=>m.section(x));let zmin=Math.min(0,...sample.map(q=>q.kz),...sample.map(q=>q.cz),...sample.map(q=>q.sz)),zmax=Math.max(0,...sample.map(q=>q.sz),...sample.map(q=>q.cz),...sample.map(q=>q.kz));
+ let bmax=Math.max(1,...sample.flatMap(q=>m.half(q.x).map(v=>Math.abs(v[1]))));let H=isPlan?Math.max(160,bmax*2*sc+65):Math.max(150,(zmax-zmin)*sc+72);let offset=isPlan?H/2:26+zmax*sc;if(drag?.id===id){H=drag.map.H;offset=drag.map.offset}let X=x=>margin+x*sc,Y=v=>offset-v*sc;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);viewMaps[id]={X,Y,sc,offset,margin,H};
+ let out='';let tick=d.length>60?10:5;for(let x=0;x<=d.length;x+=tick){out+=line(X(x),12,X(x),H-24,'gridline');out+=textAt(X(x),H-8,fmt(x,0),'text-anchor="middle"')}
+ let lo=isPlan?-bmax:zmin,hi=isPlan?bmax:zmax;for(let y=Math.floor(lo);y<=Math.ceil(hi);y++){let py=Y(y);if(py<10||py>H-25)continue;out+=line(margin,py,W-margin,py,'gridline');if(y!==0&&Math.abs(y)%2===0)out+=textAt(margin-5,py+3,String(y),'text-anchor="end"')}
+ for(let f of [{id:'T',x:0},...sortedFrames(d),{id:'B',x:d.length}]){let x=X(f.x),active=selectedFrame===f.id;out+=line(x,13,x,H-27,'frameLine'+(active?' selected':'')+(activeFrame(d,f.id)?' pivot':' support'));out+='<text data-frame="'+f.id+'" x="'+x+'" y="12" text-anchor="middle" class="axisText" style="cursor:pointer;fill:'+(active?'#137e87':'#667a8c')+'">'+frameName(d,f.id)+(activeFrame(d,f.id)?'•':'')+'</text>'}
+ out+=line(margin,Y(0),W-margin,Y(0),'datum');out+=textAt(margin+4,Y(0)-5,isPlan?'CL':'DWL = 0');
+ if(d.showMembers)for(let mem of m.members.filter(u=>u.kind==='support'||u.kind==='pivot'))for(let sign of isPlan?[1,-1]:[1])out+='<path fill="none" stroke="'+memberColor(mem)+'" stroke-opacity=".6" stroke-width="1.1" d="'+path(sample.map(q=>m.member(q,mem)),v=>[X(v[0]),Y(isPlan?sign*v[1]:v[2])])+'"/>';
+ const vals=k=>sample.filter(q=>(k==='cz'||k==='cy')?q.x<m.end:true).map(q=>[q.x,q[k]]).concat((k==='cz'||k==='cy')?[[m.end,m.c[k].value(m.end)]]:[]);
+ if(isPlan){let a=vals('sy'),b=[...a,...a.slice().reverse().map(v=>[v[0],-v[1]])];out+='<path d="'+path(b,([x,y])=>[X(x),Y(y)])+' Z" fill="#397cb2" fill-opacity=".045"/>'}else{
+  let a=vals('sz'),b=vals('kz').reverse();out+='<path d="'+path([...a,...b],([x,y])=>[X(x),Y(y)])+' Z" fill="#397cb2" fill-opacity=".035"/>'}
+ for(let k of ks){let a=vals(k);for(let sign of isPlan?[1,-1]:[1])out+='<path data-curve="'+k+'" class="curve '+(k===selectedKey?'sel':'')+'" d="'+path(a,([x,y])=>[X(x),Y(y*sign)])+'" stroke="'+COLORS[k]+'"/>';
+  for(let p of m.c[k].points){let px=X(p.x),py=Y(p.v),active=selectedKey===k&&selectedPoint===p.id,attr=' data-k="'+k+'" data-p="'+p.id+'"';out+='<circle class="knot '+(active?'sel':'')+'"'+attr+' cx="'+px+'" cy="'+py+'" r="'+(active?5.5:4)+'" fill="'+COLORS[k]+'"/><circle class="hit"'+attr+' cx="'+px+'" cy="'+py+'" r="12"/>';if(p.locked)out+='<rect x="'+(px-3)+'" y="'+(py-3)+'" width="6" height="6" fill="#fff" pointer-events="none"/>'}
+ }
+ svg.innerHTML=out;
+}
+function stationRows(m){
+ const {d,drag,selectedFrame,selectedKey,selectedPoint,yaw,pitch,viewMaps,stationX,selectFrame}=ctx;
+const fs=[{id:'T',x:0},...sortedFrames(d),{id:'B',x:d.length}];$('stations').innerHTML=fs.map(f=>{let q=m.section(f.x);return '<tr data-frame="'+f.id+'" class="'+(f.id===selectedFrame?'active':'')+'"><td>'+frameName(d,f.id)+(activeFrame(d,f.id)?' • pivot':f.id==='T'?' · transom':f.id==='B'?' · bow':' · support')+'</td>'+[q.x,q.kz,q.cz,q.cy*2,q.sz,q.sy*2,q.ang].map((v,i)=>'<td>'+fmt(v,i===6?1:2)+(i===6&&finite(v)?'°':'')+'</td>').join('')+'</tr>'}).join('');$('stations').querySelectorAll('[data-frame]').forEach(r=>r.onclick=()=>selectFrame(r.dataset.frame))}
+function drawBody(m){
+ const {d,drag,selectedFrame,selectedKey,selectedPoint,yaw,pitch,viewMaps,stationX,selectFrame}=ctx;
+
+ let W=420,H=265,fs=[0,...sortedFrames(d).map(f=>f.x),d.length],sections=fs.map(x=>m.section(x));let maxY=Math.max(1,...fs.flatMap(x=>m.half(x).map(v=>Math.abs(v[1])))),minZ=Math.min(0,...sections.map(q=>q.kz)),maxZ=Math.max(0,...sections.map(q=>q.sz));let s=Math.min((W-50)/(maxY*2),(H-45)/(maxZ-minZ)),base=H-22+minZ*s;
+ let P=([,y,z])=>[W/2+y*s,base-z*s],out=line(W/2,12,W/2,H-12,'datum')+line(12,base,W-12,base,'datum')+textAt(15,base-4,'DWL');
+ for(let x of fs){let a=m.half(x),b=[...a.slice(1).reverse().map(v=>[v[0],-v[1],v[2]]),...a],sel=Math.abs(x-stationX())<1e-7;out+='<path d="'+path(b,P)+'" fill="none" stroke="'+(sel?'#137e87':d.frames.some(f=>Math.abs(f.x-x)<EPS&&activeFrame(d,f.id))?'#9d3e42':'#9aabb6')+'" stroke-width="'+(sel?2.6:1.1)+'"/>'}
+ let q=m.section(stationX());$('bodyLabel').textContent=frameName(d,selectedFrame)+' · X '+fmt(q.x)+'″';$('bodyPlan').innerHTML=out
+}
+function drawThree(m){
+ const {d,drag,selectedFrame,selectedKey,selectedPoint,yaw,pitch,viewMaps,stationX,selectFrame}=ctx;
+
+ let W=420,H=265,rows=[...new Set([...Array.from({length:65},(_,i)=>d.length*i/64),...pivotXs(d),...d.frames.map(f=>f.x)])].map(x=>m.half(x)),all=rows.flatMap(a=>[...a,...a.map(v=>[v[0],-v[1],v[2]])]);
+ let physical=physical3D(m);if(d.showConstruction)all.push(...physical.flatMap(o=>o.points));let rotate=([x,y,z])=>{x-=d.length/2;let u=x*Math.cos(yaw)-y*Math.sin(yaw),v=x*Math.sin(yaw)+y*Math.cos(yaw);return [u,v*Math.sin(pitch)-z*Math.cos(pitch)]};let rp=all.map(rotate),x0=Math.min(...rp.map(p=>p[0])),x1=Math.max(...rp.map(p=>p[0])),y0=Math.min(...rp.map(p=>p[1])),y1=Math.max(...rp.map(p=>p[1]));let s=Math.min((W-30)/(x1-x0||1),(H-30)/(y1-y0||1)),P=v=>{let [x,y]=rotate(v);return[W/2+(x-(x0+x1)/2)*s,H/2+(y-(y0+y1)/2)*s]};
+ let out='';let xs=[...new Set([...Array.from({length:97},(_,i)=>d.length*i/96),...pivotXs(d)])].sort((a,b)=>a-b);
+ if(d.showTheory)for(let x of [0,d.length]){let b=m.cap(x);out+='<path d="'+path(b,P)+' Z" fill="#c2d9d3" fill-opacity=".4" stroke="#203748" stroke-width="1.6"/>'}
+ for(let mem of m.members){if(!d.showTheory)continue;if(!d.showMembers&&['pivot','support'].includes(mem.kind))continue;for(let sign of mem.kind==='keel'?[1]:[-1,1])out+='<path d="'+path(xs.map(x=>{let v=m.member(m.section(x),mem);return [v[0],sign*v[1],v[2]]}),P)+'" stroke="'+memberColor(mem)+'" stroke-width="'+(['pivot','support'].includes(mem.kind)?1:1.7)+'" fill="none"/>'}
+ if(d.showTheory)for(let f of [{id:'T',x:0},...sortedFrames(d),{id:'B',x:d.length}]){let x=f.x,a=m.half(x),b=[...a.slice(1).reverse().map(v=>[v[0],-v[1],v[2]]),...a],sel=f.id===selectedFrame;out+='<path d="'+path(b,P)+(f.id==='T'||f.id==='B'?' Z':'')+'" stroke="'+(sel?'#137e87':activeFrame(d,f.id)?'#9d3e42':'#8b9eab')+'" stroke-width="'+(sel?2.2:1)+'" fill="none"/>'}
+
+ if(d.showConstruction)for(let o of physical)out+='<path data-physical="'+o.kind+'" d="'+path(o.points,P)+(o.closed?' Z':'')+'" fill="'+(o.fill?'#e4bf89':'none')+'" fill-opacity=".19" stroke="'+(o.invalid?'#b54440':o.id===selectedFrame?'#237c70':o.kind==='keel'?'#936b3c':'#b88448')+'" stroke-width="'+(o.id===selectedFrame?2:1.2)+'"'+(o.invalid?' stroke-dasharray="4 3"':'')+'/>';
+ $('three').innerHTML=out
+}
+function renderViews(m){
+ const {d,drag,selectedFrame,selectedKey,selectedPoint,yaw,pitch,viewMaps,stationX,selectFrame}=ctx;
+
+ if(!m){drawConstruction(null);$('stations').innerHTML='';$('memberSummary').textContent='Geometry cannot be evaluated.';$('sectionLabel').textContent='';for(let id of ['profile','plan','bodyPlan','three','sectionView'])$(id).innerHTML='<text x="18" y="30" class="axisText">Resolve conflicting curve point positions.</text>';return}
+ drawLong(m,'profile');drawLong(m,'plan');drawBody(m);drawThree(m);stationRows(m);drawSection(m);drawConstruction(m)
+}
+
+return {drawSection,drawConstruction,drawLong,stationRows,drawBody,drawThree,renderViews};
+}
+module.exports={createViews};
+
+},
+"./workspace.cjs":function(module,exports,require){
+// Presentation-only navigation, disclosure and draft state. Never calls a geometry mutator.
+const STAGES=[
+ {id:'setup',label:'Setup',tabs:['setup'],view:'long'},
+ {id:'envelope',label:'Hull envelope',tabs:['hull','curves'],view:'long'},
+ {id:'shaping',label:'Hull shaping',tabs:['shaping','section'],view:'section'},
+ {id:'frames',label:'Frame layout',tabs:['frames'],view:'long'},
+ {id:'structural',label:'Structural design',tabs:['keel','structure'],view:'construction'},
+ {id:'review',label:'Design review',tabs:['review'],view:'three'},
+ {id:'plans',label:'Construction plans',tabs:['plans'],view:'three'}
+];
+const VIEWS=['long','body','section','three','construction','stations','all'];
+const stageFor=tab=>STAGES.find(s=>s.tabs.includes(tab))||STAGES[0];
+const byId=id=>STAGES.find(s=>s.id===id);
+function stageStatus(m){
+ const g=!m||m.errors.length?'Attention':m.warns.length?'Advisory':'Reference';
+ const c=!m?.construction||m.construction.errors.length?'Attention':m.construction.warnings.length?'Advisory':'Reference';
+ return {setup:'Starter',envelope:g,shaping:g,frames:g,structural:c,review:g==='Attention'||c==='Attention'?'Attention':g==='Advisory'||c==='Advisory'?'Advisory':'Reference',plans:'Deferred'};
+}
+const details=(id,title,html)=>'<details id="'+id+'" class="advanced"><summary>'+title+'</summary>'+html+'</details>';
+module.exports={STAGES,VIEWS,stageFor,byId,stageStatus,details};
+
+}};
+const cache=Object.create(null);
+function load(id){if(cache[id])return cache[id].exports;if(!Object.hasOwn(modules,id))throw Error("Unknown bundled module "+id);const module={exports:{}};cache[id]=module;modules[id](module,module.exports,load);return module.exports;}
+return load;
+})();
+const { COLORS, NAMES, KEYS, DEFAULT, clone, clamp, finite, fmt, uid, point, EPS, defaultProfile } = require('./common.cjs');
+const { resolveX, sortedFrames, frameName, pivotXs } = require('./references.cjs');
+const { legacyCurve, spline, curveAccess, boundedCurve, smoothCurve, roots, polyValues, curveExtrema, differenceMin } = require('./curves.cjs');
+const { activeFrame, distribute, GRID, snapX, onGrid, nearGrid, physicalX, frameBound, protectedFrame, pivotFrame, migrationPlan, applyMigration, requiredFrames, distribute3, refreshFrames } = require('./layout.cjs');
+const { profileCurve, profileStations, sectionProfile, model3 } = require('./hull.cjs');
+const { defaultKeel, validateKeel, construction4 } = require('./construction.cjs');
+const { model } = require('./model.cjs');
+const { buildBase, seed3, seed4, validateProfile, profilePreset, checkDoc } = require('./project.cjs');
+const { stationCoord, stationPoint, lockedFor, stationConstraint, applyStation4 } = require('./station-edits.cjs');
+const { skeletonCSV, jointCSV } = require('./exports.cjs');
+const { physical3D } = require('./projection.cjs');
+const { $, esc, opts, num, field } = require('./dom.cjs');
+const { memberColor, WOOD, FRAMEWOOD, rectPath, constructionStatus, path, line, textAt } = require('./drawing.cjs');
+const {createViews}=require('./views.cjs');
+const {pushSnapshot,undoSnapshot,redoSnapshot}=require('./history.cjs');
+const {STAGES,VIEWS,stageFor,byId,stageStatus,details}=require('./workspace.cjs');
+let d=buildBase(DEFAULT), tab='setup', selectedKey='cz',selectedPoint=null,selectedFrame='T', yaw=.62,pitch=.5,history=[],redoStack=[],drag=null,viewMaps={},gen=clone(DEFAULT);
+const {drawSection,drawConstruction,drawLong,stationRows,drawBody,drawThree,renderViews}=createViews({
+ get d(){return d},get drag(){return drag},get selectedFrame(){return selectedFrame},get selectedKey(){return selectedKey},get selectedPoint(){return selectedPoint},get yaw(){return yaw},get pitch(){return pitch},get viewMaps(){return viewMaps},stationX,selectFrame
+});
+// Workspace state is not serialized into the engineering document or history.
+const descriptions={setup:'Start with the working default hull, or generate/open another design.',envelope:'Set overall proportions, then refine individual longitudinal controls.',shaping:'Inspect station dimensions and refine transverse shape locally.',frames:'Set spacing or count, then manage individual physical stations.',structural:'Set keel stock and frame details; inspect reference joints.',review:'Review current mathematical and construction advisories before proceeding.',plans:'Production cutting templates are not available in this release.'};
+let activeStage='setup',viewMode='long',stageViews={},stageTabs={},lastModel=null;
+const drafts=new Map(),stationDrafts=new Map(),disclosure=new Map();
+let stationInitial={},stationRenderedKey='',stationRenderedDoc='';
+let renderedDraftKey='',renderedDocument='',initialFields={};
+function draftKey(){return tab==='curves'?tab+':'+selectedKey+':'+(selectedPoint||'none'):['frames','section'].includes(tab)?tab+':'+selectedFrame:tab}
+function inputs(){return Array.from($('editor').querySelectorAll('input[id],select[id],textarea[id]'))}
+function rawFields(){return Object.fromEntries(inputs().map(e=>[e.id,e.type==='checkbox'?e.checked:e.value]))}
+function rememberDisclosures(){for(const e of $('editor').querySelectorAll('details[id]'))disclosure.set(e.id,e.open)}
+function stationFields(){return Object.fromEntries(KEYS.map(k=>['s_'+k,$('s_'+k)]).filter(([,el])=>el&&!el.disabled).map(([id,el])=>[id,el.value]))}
+function saveStationDraft(){if(!stationRenderedKey)return;let changed=Object.fromEntries(Object.entries(stationFields()).filter(([k,v])=>v!==stationInitial[k]));if(Object.keys(changed).length)stationDrafts.set(stationRenderedKey,{fields:changed,doc:stationRenderedDoc});else if(stationDrafts.get(stationRenderedKey)?.doc===stationRenderedDoc)stationDrafts.delete(stationRenderedKey)}
+function finishStation(){stationRenderedKey=selectedFrame;stationRenderedDoc=JSON.stringify(d);stationInitial=stationFields();let stored=stationDrafts.get(selectedFrame);if(stored){let message=$('stationDraftNotice');message.hidden=false;if(stored.doc===stationRenderedDoc){restoreFields(stored.fields);message.textContent='Unapplied station draft restored.';$('stationDraftActions').hidden=true}else{message.textContent='Earlier station draft retained; inspect current dimensions before restoring.';$('stationDraftActions').hidden=false}}else{$('stationDraftNotice').hidden=true;$('stationDraftActions').hidden=true}}
+$('stationRestore').onclick=()=>{let v=stationDrafts.get(selectedFrame);if(v){restoreFields(v.fields);v.doc=stationRenderedDoc;$('stationDraftActions').hidden=true;$('stationDraftNotice').textContent='Draft values restored; inspect before applying.'}};
+$('stationDiscard').onclick=()=>{stationDrafts.delete(selectedFrame);render(true,false)};
+function saveDraft(){
+ rememberDisclosures();saveStationDraft();
+ if(!renderedDraftKey)return;
+ let fields=rawFields(),changed=Object.fromEntries(Object.entries(fields).filter(([k,v])=>v!==initialFields[k]));
+ if(Object.keys(changed).length)drafts.set(renderedDraftKey,{fields:changed,doc:renderedDocument});
+ else if(drafts.get(renderedDraftKey)?.doc===renderedDocument)drafts.delete(renderedDraftKey);
+}
+function restoreFields(saved){for(const id of ['pointMode','k_endMode'])if(Object.hasOwn(saved,id)&&$(id)&&!$(id).disabled){let e=$(id);e.value=saved[id];e.onchange?.({target:e})}for(const [id,v] of Object.entries(saved)){let e=$(id);if(!e||e.disabled)continue;if(e.type==='checkbox')e.checked=v;else e.value=v}}
+function finishEditor(){
+ for(const e of $('editor').querySelectorAll('details[id]'))e.open=disclosure.get(e.id)||false;
+ renderedDraftKey=draftKey();renderedDocument=JSON.stringify(d);initialFields=rawFields();
+ const draft=drafts.get(renderedDraftKey),notice=$('draftNotice'),actions=$('draftActions');notice.hidden=true;actions.hidden=true;
+ if(!draft)return;
+ if(draft.doc===renderedDocument){restoreFields(draft.fields);notice.hidden=false;notice.textContent='Unapplied draft restored. Apply to commit.'}
+ else{notice.hidden=false;actions.hidden=false;notice.textContent='A draft from an earlier design state is retained. Review before restoring its values.'}
+}
+function showView(mode){if(!VIEWS.includes(mode))return;viewMode=mode;stageViews[activeStage]=mode;$('viewPick').value=mode;for(const v of VIEWS.filter(v=>v!=='all'))$('view_'+v).hidden=mode!=='all'&&mode!==v;$('view_bottom').hidden=!['all','body','three'].includes(mode);
+}
+function syncWorkspace(m){
+ const stage=stageFor(tab);if(activeStage!==stage.id){activeStage=stage.id;viewMode=stageViews[activeStage]||stage.view}stageTabs[stage.id]=tab;
+ const statuses=stageStatus(m);for(const a of STAGES){let e=$('stage_'+a.id);e.classList.toggle('active',a.id===stage.id);e.setAttribute('aria-current',a.id===stage.id?'step':'false');$('state_'+a.id).textContent=statuses[a.id]}
+ $('stagePick').value=stage.id;$('stageTitle').textContent=stage.label;$('stageSummary').textContent=descriptions[stage.id];
+ const idx=STAGES.indexOf(stage);$('prevStage').disabled=idx===0;$('nextStage').disabled=idx===STAGES.length-1;$('nextStage').textContent=idx===STAGES.length-1?'Plans deferred':'Continue: '+STAGES[idx+1].label;
+ for(const t of ['hull','curves','shaping','section','frames','keel','structure'])$('tab_'+t).hidden=stage.tabs.length<2||!stage.tabs.includes(t);
+ $('contextTabs').hidden=stage.tabs.length<2;$('referenceExports').hidden=tab!=='review';
+ $('stationPanel').hidden=!['shaping','section','frames','keel','structure'].includes(tab);
+ // Shaping's primary editor contains the station inspector; the legacy inspector remains available in other contexts.
+ $('stationPanel').hidden=tab==='shaping'?false:$('stationPanel').hidden;
+ const c=m?.construction;let alertBox=$('workspaceAlert');alertBox.className='status '+(!c||c.errors.length?'error':c.warnings.length?'warn':'');
+ alertBox.innerHTML='<strong>Construction references · '+(!c?'unavailable':c.errors.length?c.errors.length+' conflict(s)':c.warnings.length?c.warnings.length+' advisories':'evaluated')+'</strong>'+(!c?'':c.errors.length||c.warnings.length?'<ul>'+[...c.errors,...c.warnings].map(x=>'<li>'+esc(x)+'</li>').join('')+'</ul>':'')+'<p class="hint">Not fabrication-ready. Joint review is available from any stage.</p>';
+ showView(viewMode);
+}
+function goTab(next){if(!STAGES.some(s=>s.tabs.includes(next)))return;saveDraft();tab=next;render(true,false)}
+function goStage(id){const s=byId(id);if(s)goTab(stageTabs[id]||s.tabs[0])}
+function resetWorkspaceDrafts(){drafts.clear();stationDrafts.clear();stationRenderedKey='';renderedDraftKey='';initialFields={}}
+$('restoreDraft').onclick=()=>{const v=drafts.get(renderedDraftKey);if(v){restoreFields(v.fields);$('draftActions').hidden=true;$('draftNotice').textContent='Draft values restored; inspect current references before applying.';drafts.set(renderedDraftKey,{fields:v.fields,doc:renderedDocument})}};
+$('discardDraft').onclick=()=>{drafts.delete(renderedDraftKey);render(true,false)};
+for(const s of STAGES)$('stage_'+s.id).onclick=()=>goStage(s.id);
+$('stagePick').onchange=e=>goStage(e.target.value);
+$('prevStage').onclick=()=>{let i=STAGES.indexOf(stageFor(tab));if(i>0)goStage(STAGES[i-1].id)};
+$('nextStage').onclick=()=>{let i=STAGES.indexOf(stageFor(tab));if(i<STAGES.length-1)goStage(STAGES[i+1].id)};
+$('viewPick').onchange=e=>showView(e.target.value);
+$('inspectStation').onclick=()=>{goTab('shaping');showView('section')};
+$('jumpControls').onclick=()=> $('editor').scrollIntoView?.({block:'start',behavior:'smooth'});
+$('inspectStructure').onclick=()=>{goTab('keel');showView('construction')};
+function remember(){drafts.delete(renderedDraftKey);pushSnapshot(history,clone(d));redoStack=[];$('undo').disabled=false;$('redo').disabled=true}
+function safe(fn){try{fn();render()}catch(e){alert(e.message);render()}}
+function change(fn){let before=clone(d),prior=redoStack.slice(),h=history.slice();try{fn();refreshFrames(d);drafts.delete(renderedDraftKey);pushSnapshot(history,before);redoStack=[];render()}catch(e){d=before;history=h;redoStack=prior;alert(e.message);render()}}
+function selected(){return d.lines[selectedKey].find(p=>p.id===selectedPoint)}
+function frame(id){return d.frames.find(f=>f.id===id)}
+function selectFrame(id){saveDraft();selectedFrame=id;render(true,false)}
+function selectPoint(k,id){saveDraft();selectedKey=k;selectedPoint=id;tab='curves';let p=selected();if(p?.mode==='frame')selectedFrame=p.at;render(true,false)}
+function group(p){if(p.role==='stem')return [['kz',d.lines.kz.find(q=>q.role==='stem')],['cz',d.lines.cz.find(q=>q.role==='stem')],['cy',d.lines.cy.find(q=>q.role==='stem')]];if(p.role==='bow')return [['kz',d.lines.kz.find(q=>q.role==='bow')],['sz',d.lines.sz.find(q=>q.role==='bow')],['sy',d.lines.sy.find(q=>q.role==='bow')]];return [[selectedKey,p]]}
+function isLocked(p){return group(p).some(([,q])=>q?.locked)}
+function syncPoint(k,p,mode,at,v){
+ if(isLocked(p))throw Error('This point or a linked endpoint is locked.');
+ if(k==='cy'&&p.role==='stem')v=0;if(k==='sy'&&p.role==='bow'&&v<=EPS&&d.bowDepth>EPS)throw Error('Set bow termination depth to zero before closing width.');
+ if(p.role==='aft'){mode='fraction';at=0}
+ if(p.role==='bow'){mode='fraction';at=1}
+ if(!finite(v)||(k.endsWith('y')&&v<0))throw Error('Enter a valid nonnegative half-beam or finite elevation.');
+ let x=mode==='frame'?frame(at)?.x:mode==='fraction'?at*d.length:at;
+ if(!finite(x)||x<0||x>d.length||(!['aft','bow'].includes(p.role)&&!(x>0&&x<d.length)))throw Error('Point must be at a valid location inside the hull.');
+ if(p.role==='stem'||p.role==='bow'){
+  for(let [key,q] of group(p)){if(!q)continue;q.mode=mode;q.at=at;if(p.role==='bow'){if(key==='sy'&&k==='sy')q.v=v;else if(key==='kz'&&k.endsWith('z'))q.v=k==='kz'?v:v-d.bowDepth;else if(key==='sz'&&k.endsWith('z'))q.v=k==='kz'?v+d.bowDepth:v}else{if(key.endsWith('z')&&k.endsWith('z'))q.v=v;if(key.endsWith('y'))q.v=0}}
+ }else{p.mode=mode;p.at=at;p.v=v}
+}
+function addPoint(k,x,mode='inches',at=x,value=null){
+ let m=model(d),end=(k==='cz'||k==='cy')?m.end:d.length;if(x<=0||x>=end)throw Error('A new point must be between this curve’s endpoints.');
+ let existing=d.lines[k].find(p=>Math.abs(resolveX(d,p)-x)<1e-5);
+ if(existing){if(mode==='frame'&&(!existing.role||existing.role==='peak')&&!existing.locked){existing.mode=mode;existing.at=at}selectedKey=k;selectedPoint=existing.id;return existing}
+ let sorted=m.c[k].points,prev=sorted.filter(p=>p.x<x).at(-1);
+ if(prev?.locked)throw Error('Unlock the outgoing segment before inserting a point inside it.');let p=point(0,value===null?m.c[k].value(x):value,prev?.seg||'curve',{mode,at});d.lines[k].push(p);selectedKey=k;selectedPoint=p.id;return p;
+}
+function resize(L){if(!finite(L)||L<30||L>72)throw Error('Hull length must be 30–72 inches.');let f=clone(d);f.length=L;for(let k of KEYS)for(let p of f.lines[k])if(p.mode==='inches'&&p.at>L)throw Error('An absolute-distance point would lie outside the new hull. Move it first.');refreshFrames(f);let m=model(f);if(m.errors.length)throw Error(m.errors.join(' '));d=f}
+const GEN_FIELDS=[['length','Hull length (″)',1],['sheerBeam','Maximum sheer beam (″)',.25],['sheerPeak','Sheer widest point (% length)',1],['sheerTransom','Transom sheer beam (″)',.25],['chineBeam','Maximum chine beam (″)',.25],['chinePeak','Chine widest point (% length)',1],['chineTransom','Transom chine beam (″)',.25],['keelAft','Aft keel Z (″)',.125],['keelRun','Straight keel ends (% length)',1],['keelRise','Transom rise (″)',.125],['aftSheer','Aft sheer Z (″)',.125],['bowSheer','Bow sheer Z (″)',.125],['chineAft','Aft chine Z (″)',.125],['chineMid','Chine Z at transition (″)',.125],['chineEnd','Chine meets stem at Z (″)',.125],['chineEndX','Chine meets stem at (% length)',1],['spacing','Frame spacing target (″)',.5]];
+const PERCENT=new Set(['sheerPeak','chinePeak','keelRun','chineEndX']);
+function genDialog(){gen=clone(d.params||DEFAULT);gen.length=d.length;gen.spacing=d.spacing;gen.sideCurve=d.sideCurve;
+ try{let m=model(d),p=m.c.sy.points.find(x=>x.role==='peak'),c=m.c.cy.points.find(x=>x.role==='peak');Object.assign(gen,{sheerBeam:p?2*p.v:gen.sheerBeam,sheerPeak:p?p.x/d.length:gen.sheerPeak,sheerTransom:2*m.section(0).sy,chineBeam:c?2*c.v:gen.chineBeam,chinePeak:c?c.x/d.length:gen.chinePeak,chineTransom:2*m.section(0).cy,chineEnd:m.section(m.end).kz,chineEndX:m.end/d.length,keelAft:m.section(0).kz,aftSheer:m.section(0).sz,bowSheer:m.section(d.length).sz,chineAft:m.section(0).cz})}catch{}
+ let basic=new Set(['length','sheerBeam','sheerTransom','chineBeam','chineTransom']);let genField=([k,n,s])=>field(n,num('g_'+k,PERCENT.has(k)?gen[k]*100:gen[k],s));$('genfields').innerHTML='<div class="fields">'+GEN_FIELDS.filter(f=>basic.has(f[0])).map(genField).join('')+'</div>'+details('genAdvanced','Advanced starting proportions', '<div class="fields">'+GEN_FIELDS.filter(f=>!basic.has(f[0])).map(genField).join('')+'</div>');$('generator').showModal()}
+$('new').onclick=genDialog;$('cancelGen').onclick=()=>$('generator').close();
+$('applyGen').onclick=()=>safe(()=>{for(let [k] of GEN_FIELDS){let v=Number($('g_'+k).value);if(!finite(v)||$('g_'+k).value==='')throw Error('All hull parameters need numeric values.');gen[k]=PERCENT.has(k)?v/100:v}
+ if(gen.chineTransom>gen.chineBeam)throw Error('Transom chine beam exceeds maximum chine beam.');if(gen.sheerTransom>gen.sheerBeam)throw Error('Transom sheer beam exceeds maximum sheer beam.');if(gen.chinePeak===0&&gen.chineTransom!==gen.chineBeam)throw Error('At 0% chine peak, transom and maximum chine beam must match.');if(gen.sheerPeak===0&&gen.sheerTransom!==gen.sheerBeam)throw Error('At 0% sheer peak, transom and maximum sheer beam must match.');
+ if(gen.length<30||gen.length>72||gen.sheerBeam<=0||gen.chineBeam<=0||gen.sheerTransom<0||gen.chineTransom<0||gen.sheerTransom>gen.sheerBeam||gen.chineTransom>gen.chineBeam||gen.spacing<4||gen.spacing>8||gen.sheerPeak<0||gen.sheerPeak>=1||gen.chinePeak<0||gen.chinePeak>=gen.chineEndX||gen.keelRun<=0||gen.keelRun>=gen.chineEndX||gen.chineEndX>=1||gen.chineEndX<.7||gen.keelRise<0)throw Error('Check widths, peak/transition locations and 4–8″ spacing. Peak must precede its forward endpoint; keel run must end before chine termination.');
+ let candidate=buildBase(gen);distribute(candidate,'spacing',gen.spacing);let result=model(candidate);if(result.errors.length)throw Error(result.errors.join(' '));if(!confirm('Replace the current design with this generated hull? Save a separate copy first if needed.'))return;remember();resetWorkspaceDrafts();d=candidate;selectedFrame='T';selectedPoint=null;tab='hull';$('generator').close()});
+function renderProfileEditor(m){
+ let x=stationX(),q=m?.section(x),pr=d.profiles[selectedFrame],ids=['T',...sortedFrames(d).map(f=>f.id),'B'];
+ $('editor').innerHTML='<h2>Transverse profile</h2><select class="wide" id="profileStation">'+opts(ids.map(id=>[id,frameName(d,id)+(d.profiles[id]?' · edited':'')]),selectedFrame)+'</select><p class="hint">Edit chine-to-sheer shape independently at this station. Height is % of vertical rise; offset is half-breadth in inches relative to the straight chine–sheer chord. Positive = outboard, negative = inboard. Endpoint beams and elevations stay controlled by the longitudinal curves.</p>';
+ $('profileStation').onchange=e=>selectFrame(e.target.value);
+ if(!q||m.errors.length&&(!finite(q.sz)||!finite(q.sy))){$('editor').innerHTML+='<p>Resolve invalid curve positions before editing.</p>';$('profileStation').onchange=e=>selectFrame(e.target.value);return}
+ if(selectedFrame==='B'&&q.sy<=EPS){$('editor').innerHTML+='<p class="hint">Point bow has no transverse surface to edit. Set a finite terminal width and depth in Hull first.</p>';$('profileStation').onchange=e=>selectFrame(e.target.value);return}
+ $('editor').innerHTML+='<div class="row"><button id="straightProfile">Straight</button><button id="flareProfile">Flare</button><button id="tumbleProfile">Tumblehome</button></div><p class="hint">Flare adds an inboard concavity; tumblehome adds an outboard bulge. Actual upper inclination also depends on chine and sheer beam. Presets are editable starting shapes.</p>';
+ for(let [id,type] of [['straightProfile','straight'],['flareProfile','flare'],['tumbleProfile','tumblehome']])$(id).onclick=()=>change(()=>d.profiles[selectedFrame]=profilePreset(q,type));
+ if(!pr){$('editor').innerHTML+='<p class="hint">Inherited shape · no independent profile at this station.</p><button id="customProfile" class="full">Create editable profile</button>'; // Rebind after innerHTML replacement
+  for(let [id,type] of [['straightProfile','straight'],['flareProfile','flare'],['tumbleProfile','tumblehome']])$(id).onclick=()=>change(()=>d.profiles[selectedFrame]=profilePreset(q,type));
+  $('profileStation').onchange=e=>selectFrame(e.target.value);
+  $('customProfile').onclick=()=>change(()=>{let t=.5,y=m.side(q,t)[1],offset=y-(q.cy+(q.sy-q.cy)*t);d.profiles[selectedFrame]={points:[{t:0,offset:0,seg:'curve'},{t,offset,seg:'curve'},{t:1,offset:0,seg:'curve'}]}});return;
+ }
+ let list=pr.points.map((p,i)=>'<tr><td>'+num('pt_'+i,fmt(p.t*100,3),1,i===0||i===pr.points.length-1?'disabled':'')+'</td><td>'+num('po_'+i,fmt(p.offset,4),.125,i===0||i===pr.points.length-1?'disabled':'')+'</td><td><select id="ps_'+i+'" '+(i===pr.points.length-1?'disabled':'')+'>'+opts([['straight','Line'],['curve','Curve']],p.seg)+'</select></td><td><button data-delete-profile="'+i+'" '+(i===0||i===pr.points.length-1?'disabled':'')+'>×</button></td></tr>').join('');
+ $('editor').innerHTML+='<table class="profile-table"><thead><tr><th>Z %</th><th>Offset</th><th>Next</th><th></th></tr></thead><tbody>'+list+'</tbody></table><div class="row"><button id="applyProfile" class="primary">Apply points</button><button id="addProfile">Add pivot</button><button id="resetProfile">Inherit</button></div><p class="hint">An edited interior station becomes a mandatory geometry frame. Every internal transverse pivot creates a longitudinal stringer; supports also divide the developed arc. Changes between edited sections blend smoothly.</p>';
+ $('profileStation').onchange=e=>selectFrame(e.target.value);
+ for(let [id,type] of [['straightProfile','straight'],['flareProfile','flare'],['tumbleProfile','tumblehome']])$(id).onclick=()=>change(()=>d.profiles[selectedFrame]=profilePreset(q,type));
+ $('applyProfile').onclick=()=>change(()=>{let points=pr.points.map((p,i)=>{let t=$('pt_'+i),off=$('po_'+i);if(t.value===''||off.value==='')throw Error('Enter numeric values.');return {t:t.value===fmt(p.t*100,3)?p.t:Number(t.value)/100,offset:off.value===fmt(p.offset,4)?p.offset:Number(off.value),seg:$('ps_'+i).value}});d.profiles[selectedFrame]=validateProfile({points})});
+ $('addProfile').onclick=()=>change(()=>{if(pr.points.length>=14)throw Error('Maximum 14 profile points.');let i=0;for(let j=1;j<pr.points.length-1;j++)if(pr.points[j+1].t-pr.points[j].t>pr.points[i+1].t-pr.points[i].t)i=j;let t=(pr.points[i].t+pr.points[i+1].t)/2,offset=profileCurve(pr).value(t);pr.points.splice(i+1,0,{t,offset,seg:pr.points[i].seg});validateProfile(pr)});
+ $('editor').querySelectorAll('[data-delete-profile]').forEach(b=>b.onclick=()=>change(()=>{let i=+b.dataset.deleteProfile;if(i>0&&i<pr.points.length-1)pr.points.splice(i,1)}));
+ $('resetProfile').onclick=()=>change(()=>delete d.profiles[selectedFrame]);
+}
+function renderStructure(m){
+ $('editor').innerHTML='<h2>Skeleton layout</h2><div class="fields">'+field('Maximum unsupported span (″)',num('sMax',d.maxSpan,.5,'min="4" max="8"'))+field('Maximum plank width (″)',num('sPlank',d.plankWidth,.25,'min="1" max="4"'))+'</div><div class="row"><button id="sApply" class="primary full">Update support layout</button></div><label class="check"><input type="checkbox" id="sShow" '+(d.showMembers?'checked':'')+'> Show stringers in longitudinal views</label><p class="hint">Frames: red = geometry pivots, gray = support; selected = sea green. Stringers: red = transverse pivot support, green = intermediate support. Keel/chine/sheer maintain independent references. Nominal 4″ maximum developed transverse width; no flat panel development or notch allowances.</p>';
+ $('sApply').onclick=()=>change(()=>{let span=Number($('sMax').value),w=Number($('sPlank').value);if(!finite(span)||span<4||span>8||!finite(w)||w<1||w>4)throw Error('Use span 4–8″ and plank width 1–4″.');d.maxSpan=span;d.spacing=span;d.plankWidth=w;d.frameMode='spacing';refreshFrames(d)});
+ $('sShow').onchange=e=>change(()=>d.showMembers=e.target.checked);
+ if(m){$('editor').innerHTML+='<h3>Longitudinal rows per side</h3><div class="hint">'+m.members.map(p=>'<div><span style="color:'+memberColor(p)+'">●</span> '+esc(p.label)+'</div>').join('')+'</div><p class="hint">Max bottom strip '+fmt(m.bottomWidth,3)+'″; max topside strip '+fmt(Math.max(...m.panelWidths),3)+'″ (sampled X and arc). Closed transom reference; no solid stock cut shapes yet.</p>';
+ $('sApply').onclick=()=>change(()=>{let span=Number($('sMax').value),w=Number($('sPlank').value);if(!finite(span)||span<4||span>8||!finite(w)||w<1||w>4)throw Error('Use span 4–8″ and plank width 1–4″.');d.maxSpan=span;d.spacing=span;d.plankWidth=w;d.frameMode='spacing';refreshFrames(d)});$('sShow').onchange=e=>change(()=>d.showMembers=e.target.checked)}
+}
+function renderKeelEditor(m){
+ let k=d.keel, fields=[['width','Stock width (″)'],['height','Stock height (″)'],['slotDepth','Center slot depth (″)'],['frameThickness','Plywood thickness (″)'],['fitAllowance','Total slot clearance (″)'],['minResidual','Min raw residual (diagnostic)'],['start','Keel start X (″)'],['end','Manual end X (″)'],['offset','Underside datum offset (″)']];
+ let basic=fields.slice(0,4),advanced=fields.slice(4),renderField=([key,label])=>field(label,num('k_'+key,k[key],.0625,key==='end'&&k.endMode==='auto'?'disabled':''));
+ $('editor').innerHTML='<h2>Physical keel &amp; frame stock</h2><div class="fields">'+field('Material','<input id="k_material" value="'+esc(k.material)+'">')+basic.map(renderField).join('')+'</div>'+details('keelAdvanced','Advanced placement &amp; fit','<div class="fields">'+field('Keel end','<select id="k_endMode">'+opts([['auto','Straight run'],['manual','Manual X']],k.endMode)+'</select>')+advanced.map(renderField).join('')+'</div>')+'<button id="applyKeel" class="primary full">Apply keel settings</button><p class="hint">Straight underside joins theoretical keel Z at start and end, plus the datum offset. Floor is horizontal through vertical slot faces; depth measured at center. Frame landing is stock width. No reciprocal notch. Raw wood may require fairing; no cut-ready outlines.</p><p id="keelMessage" role="status" class="hint">'+(m?.construction?.stock?'Actual end X '+fmt(m.construction.stock.end,3)+'″; slot width '+fmt(m.construction.stock.slotWidth,3)+'″; nominal residual '+fmt(m.construction.stock.residual,3)+'″.':'')+'</p>';
+ $('k_endMode').onchange=e=>$('k_end').disabled=e.target.value==='auto';
+ $('applyKeel').onclick=()=>{try{let next={...k,material:$('k_material').value.trim(),endMode:$('k_endMode').value};for(let [key] of fields){let raw=$('k_'+key).value;if(raw===''||!finite(Number(raw)))throw Error('Enter valid '+key+'.');next[key]=Number(raw)}validateKeel(next);remember();d.keel=next;render();$('keelMessage').textContent='Keel settings applied. Review construction advisories.'}catch(e){$('keelMessage').textContent=e.message;$('keelMessage').className='warningText'}}
+}
+function jumpPoint(k,role){let p=role==='run'?d.lines[k].find(p=>!p.role):d.lines[k].find(p=>p.role===role);if(p){selectPoint(k,p.id);showView('long')}else{saveDraft();selectedKey=k;selectedPoint=null;goTab('curves');showView('long')}}
+function renderSetup(m){
+ $('editor').innerHTML='<h2>Starting hull</h2><p class="hint">Single-chine monohull starter · model inches, X from transom, Z from DWL. Intended nominal scale 1:12 (reference only).</p><div class="setup-facts"><div><small>Length</small><strong>'+fmt(d.length,2)+'″</strong></div><div><small>Max sheer beam</small><strong>'+(m?fmt(m.extrema('sy').max.v*2,2)+'″':'—')+'</strong></div></div><div class="fields">'+field('Project name','<input id="projectName" maxlength="80" value="'+esc(typeof d.projectName==='string'?d.projectName:'Untitled hull')+'">')+'</div><button id="applyName" class="full">Set project name</button><div class="stage-actions" style="margin-top:12px"><button id="useStarter" class="primary">Continue with current hull</button><button id="setupNew">Generate a starting hull</button><button id="setupOpen">Open saved project</button><button id="duplicate">Save a separate copy</button></div>'+details('setupInfo','Project reference', '<p class="hint">Schema '+d.version+' · '+esc(d.interpolation)+' interpolation. Names are optional JSON metadata; geometry, units and existing save format are unchanged. Family inheritance and variable-scale tools are deferred.</p>');
+ $('applyName').onclick=()=>{let name=$('projectName').value.trim();if(!name)return;remember();d.projectName=name;render(true,false)};
+ $('useStarter').onclick=()=>goStage('envelope');$('setupNew').onclick=genDialog;$('setupOpen').onclick=()=>$('file').click();$('duplicate').onclick=()=>saveProject(true);
+}
+function renderShaping(m){
+ $('editor').innerHTML='<h2>Section shaping</h2><p class="hint">Choose a physical station below, then edit its five dimensions. Deadrise is derived, not an independent target.</p><div class="fields">'+field('Topside curvature (0–1)',num('shapeCurve',d.sideCurve,.05,'min="0" max="1"'))+'</div><button id="applyShapeCurve" class="full">Apply inherited curvature</button><p class="hint">Independent profile anchors already in the design retain their existing behavior.</p><button id="profileAdvanced" class="full">Local profile overrides</button><button id="bowAdvanced" class="full">Bow termination controls</button>';
+ $('applyShapeCurve').onclick=()=>change(()=>d.sideCurve=clamp(Number($('shapeCurve').value),0,1));$('profileAdvanced').onclick=()=>goTab('section');$('bowAdvanced').onclick=()=>goTab('hull');
+}
+function renderReview(m){
+ const c=m?.construction,g=m?m.errors.length+' errors · '+m.warns.length+' advisories':'Unavailable',j=c?c.errors.length+' conflicts · '+c.warnings.length+' advisories':'Unavailable';
+ $('editor').innerHTML='<h2>Reference design review</h2><div class="review-card"><h3>Hull geometry</h3><p>'+g+'</p><button id="reviewHull">Inspect envelope</button><button id="reviewShape">Inspect section shaping</button></div><div class="review-card"><h3>Physical frame layout</h3><p>'+d.frames.length+' interior stations'+(m?' · max bay '+fmt(Math.max(...m.gaps))+'″':'')+'</p><button id="reviewFrames">Inspect frame layout</button></div><div class="review-card"><h3>Keel &amp; reference joints</h3><p>'+j+'</p><button id="reviewKeel">Inspect joint references</button></div><h3>Reference outputs</h3><p class="hint">These files contain reference coordinates only. Existing conflict checks still gate exports. No cut outlines or build certification.</p><button id="reviewPlans" class="full">Construction plan availability</button>';
+ $('reviewHull').onclick=()=>goTab('hull');$('reviewShape').onclick=()=>goTab('shaping');$('reviewFrames').onclick=()=>goStage('frames');$('reviewKeel').onclick=()=>{goTab('keel');showView('construction')};$('reviewPlans').onclick=()=>goStage('plans');
+}
+function renderPlans(){
+ $('editor').innerHTML='<h2>Construction plans not available</h2><p>Production frame, keel and planking templates require corrected physical-reference geometry, explicit finished part outlines, fit validation and print calibration.</p><ul><li>Full-size cut patterns — deferred</li><li>Assembly drawings and material schedule — deferred</li><li>Physical fit and strength validation — not performed</li></ul><button id="plansReview" class="primary full">Back to reference exports</button>';
+ $('plansReview').onclick=()=>goStage('review');
+}
+function renderEditor(m){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ if(tab==='setup'){renderSetup(m)}else if(tab==='review'){renderReview(m)}else if(tab==='plans'){renderPlans()}else if(tab==='shaping'){renderShaping(m)}else if(tab==='hull'){
+  let max=k=>m?m.extrema(k).max:null;
+  let sy=max('sy'),cy=max('cy');
+  $('editor').innerHTML='<h2>Hull geometry</h2><div class="fields">'+field('Length (″)',num('lengthEdit',d.length,1))+field('Sheer max beam (″)',sy?'<span>'+fmt(sy.v*2)+'</span>':'—')+field('Sheer widest at X',sy?'<span>'+fmt(sy.x)+'″</span>':'—')+field('Chine max beam (″)',cy?'<span>'+fmt(cy.v*2)+'</span>':'—')+field('Chine widest at X',cy?'<span>'+fmt(cy.x)+'″</span>':'—')+field('Chine meets stem Z',m?'<span>'+fmt(m.section(m.end).kz)+'″</span>':'—')+'</div><div class="row"><button id="resize" class="full">Resize hull</button></div><h3>Adjust proportions</h3><div class="stage-actions"><button id="quickSheer">Maximum sheer control</button><button id="quickChine">Maximum chine control</button><button id="quickAft">Transom sheer beam</button><button id="quickAftChine">Transom chine beam</button><button id="quickTransomZ">Transom sheer elevation</button><button id="quickBow">Bow sheer elevation</button><button id="quickKeel">Keel rise / run · curve controls</button><button id="quickChineEnd">Chine termination</button></div>'+details('hullAdvanced','Advanced hull settings','<div class="fields">'+field('Curvature (0 straight, 1 curved)',num('sideCurve',d.sideCurve,.05,'min="0" max="1"'))+field('Longitudinal method','<select id="interp">'+opts([['bounded','Automatic bounded Hermite'],['smooth','Legacy smooth cubic'],['legacy','v0.2 shape-preserving']],d.interpolation)+'</select>')+field('Bow terminal full width (″)',num('bowWidth',m?fmt(2*m.section(d.length).sy,4):fmt(2*d.lines.sy.find(p=>p.role==='bow').v,4),.125))+field('Bow terminal depth (″)',num('bowDepth',d.bowDepth,.125))+'</div><div class="row"><button id="applyBow" class="full">Apply bow termination</button></div><p class="hint">Point bow: zero width and depth. Finite bow: width and depth produce a capped terminal section. Independent chine and sheer curves control the actual beam distribution. Edit their peak points in Curves, or generate a fresh hull from parameters.</p><button id="editParams" class="full">Generate from parameters</button>');
+  for(const [id,k,role] of [['quickSheer','sy','peak'],['quickChine','cy','peak'],['quickAft','sy','aft'],['quickAftChine','cy','aft'],['quickTransomZ','sz','aft'],['quickBow','sz','bow'],['quickKeel','kz','run'],['quickChineEnd','cz','stem']])$(id).onclick=()=>jumpPoint(k,role);
+  $('resize').onclick=()=>change(()=>resize(Number($('lengthEdit').value)));$('sideCurve').onchange=e=>change(()=>d.sideCurve=clamp(Number(e.target.value),0,1));$('editParams').onclick=genDialog;$('interp').onchange=e=>change(()=>d.interpolation=e.target.value);$('applyBow').onclick=()=>change(()=>{if($('bowWidth').value===''||$('bowDepth').value==='')throw Error('Enter numeric bow dimensions.');let oldW=2*d.lines.sy.find(p=>p.role==='bow').v;let w=$('bowWidth').value===fmt(oldW,4)?oldW:Number($('bowWidth').value),h=Number($('bowDepth').value);if(!finite(w)||!finite(h)||w<0||h<0||w>20||h>20||(w===0&&h!==0))throw Error('Use nonnegative width and depth; a point bow requires both zero.');let p=d.lines.sy.find(p=>p.role==='bow');if(isLocked(p))throw Error('Bow is locked.');d.bowDepth=h;p.v=w/2;d.lines.kz.find(p=>p.role==='bow').v=d.lines.sz.find(p=>p.role==='bow').v-h;});
+ }else if(tab==='keel'){renderKeelEditor(m)}else if(tab==='curves'){
+  let p=selected(),pts=[...d.lines[selectedKey]].sort((a,b)=>resolveX(d,a)-resolveX(d,b));
+  let list=pts.map(q=>'<button data-point="'+esc(q.id)+'" class="'+(q.id===selectedPoint?'active':'')+'">'+(q.locked?'🔒 ':'')+esc(q.role|| (q.mode==='frame'?frameName(d,q.at):'Point'))+' · X '+fmt(resolveX(d,q))+' · '+fmt(selectedKey.endsWith('y')?2*q.v:q.v)+'″ <span class="tag">'+esc(q.seg)+'</span></button>').join('');
+  $('editor').innerHTML='<h2>Longitudinal curves</h2><select id="key" class="wide">'+opts(KEYS.map(k=>[k,NAMES[k]]),selectedKey)+'</select><p class="hint">'+(selectedKey.endsWith('y')?'Numerical beam values are full width; plan handles lie on the half-beam.':'All Z measurements are from the design waterline.')+'</p><div class="pointList">'+list+'</div>'+details('curveAddAdvanced','Add or bind an independent control','<div class="row"><button id="newPoint">Add at X</button>'+num('addX',fmt(d.length*.5),.25)+'<button id="atFrame" '+(!frame(selectedFrame)?'disabled':'')+'>Pivot at '+frameName(d,selectedFrame)+'</button></div>');
+  if(p){
+   let end=p.role==='bow'||p.role==='aft',blocked=isLocked(p),mode=p.mode;
+   $('editor').innerHTML+='<hr class="sep"><h3>'+esc(p.role||'Control point')+'</h3><p class="hint">X '+fmt(resolveX(d,p),3)+'″ · '+esc(p.mode)+(blocked?' · Locked':' · Editable')+'</p>'+details('curveReferenceAdvanced','Position reference &amp; binding','<div class="fields">'+field('Reference', '<select id="pointMode" '+(end||blocked?'disabled':'')+'>'+opts([['fraction','% hull length'],['inches','Inches from T'],['frame','Frame pivot']],mode)+'</select>')+
+     field('Location',mode==='frame'?'<select id="pointAt" '+(end||blocked?'disabled':'')+'>'+opts(sortedFrames(d).map(f=>[f.id,frameName(d,f.id)+' · '+fmt(f.x)]),p.at)+'</select>':num('pointAt',mode==='fraction'?fmt(p.at*100,3):fmt(p.at,3),.125,end||blocked?'disabled':''))+'</div>')+'<div class="fields">'+
+     field(selectedKey.endsWith('y')?'Full beam (″)':'Elevation Z (″)',num('pointVal',fmt(selectedKey.endsWith('y')?p.v*2:p.v,4),.125,blocked||(selectedKey.endsWith('y')&&p.role==='stem')?'disabled':''))+
+     field('Segment to next point','<select id="segment" '+(blocked?'disabled':'')+'>'+opts([['straight','Straight'],['curve','Automatic curve'],['up','Concave upward'],['down','Concave downward'],['free','Free Hermite']],p.seg)+'</select>')+'</div><label class="check"><input type="checkbox" id="lockPoint" '+(p.locked?'checked':'')+'> Lock point and outgoing segment</label><div class="row"><button id="applyPoint" class="primary" '+(blocked?'disabled':'')+'>Apply point</button><button id="removePoint" '+(p.role||blocked?'disabled':'')+'>Remove</button></div><p class="hint">Straight segments are exact between adjacent points. Insert boundaries at either a frame, inches from transom, or percentage of hull length. A locked point takes precedence over automatic edits.</p>';
+   $('pointMode').onchange=e=>{let x=resolveX(d,p),mode=e.target.value,old=$('pointAt');if(mode==='frame'){let f=sortedFrames(d).reduce((a,b)=>!a||Math.abs(b.x-x)<Math.abs(a.x-x)?b:a,null);old.outerHTML='<select id="pointAt">'+opts(sortedFrames(d).map(f=>[f.id,frameName(d,f.id)+' · '+fmt(f.x)]),f?.id)+'</select>'}else old.outerHTML=num('pointAt',mode==='fraction'?fmt(x/d.length*100,3):fmt(x,3),.125)};
+   $('applyPoint').onclick=()=>change(()=>{if($('pointVal').value===''||$('pointAt').value==='')throw Error('Enter numeric point dimensions.');let mode=$('pointMode').value,raw=$('pointAt').value,at=mode===p.mode&&raw===(p.mode==='frame'?p.at:p.mode==='fraction'?fmt(p.at*100,3):fmt(p.at,3))?p.at:mode==='frame'?raw:mode==='fraction'?Number(raw)/100:Number(raw);let scale=selectedKey.endsWith('y')?2:1,rawVal=$('pointVal').value,v=rawVal===fmt(p.v*scale,4)?p.v:Number(rawVal)/scale;syncPoint(selectedKey,p,mode,at,v);p.seg=$('segment').value;if(['up','down','free'].includes(p.seg)&&d.interpolation!=='bounded')throw Error('Select Automatic bounded Hermite in Hull first.')});
+   $('lockPoint').onchange=e=>change(()=>p.locked=e.target.checked);
+   $('removePoint').onclick=()=>change(()=>{let prev=[...d.lines[selectedKey]].sort((a,b)=>resolveX(d,a)-resolveX(d,b)).filter(q=>resolveX(d,q)<resolveX(d,p)).at(-1);if(prev?.locked)throw Error('Unlock the preceding segment before removing its endpoint.');d.lines[selectedKey]=d.lines[selectedKey].filter(q=>q.id!==p.id);selectedPoint=null});
+  }
+  $('key').onchange=e=>{saveDraft();selectedKey=e.target.value;selectedPoint=null;render(true,false)};
+  $('editor').querySelectorAll('[data-point]').forEach(b=>b.onclick=()=>selectPoint(selectedKey,b.dataset.point));
+  $('newPoint').onclick=()=>change(()=>addPoint(selectedKey,Number($('addX').value)));
+  $('atFrame').onclick=()=>change(()=>{let f=frame(selectedFrame);if(f)addPoint(selectedKey,f.x,'frame',f.id)});
+ }else if(tab==='section'){renderProfileEditor(m)}else if(tab==='structure'){renderStructure(m)}else{
+  const fs=sortedFrames(d),f=frame(selectedFrame),n=fs.filter(f=>activeFrame(d,f.id)).length;
+  $('editor').innerHTML='<h2>Frame stations</h2><div class="fields">'+field('Distribution','<select id="distMode">'+opts([['auto','Automatic (4–8″)'],['spacing','Target spacing'],['count','Frame count']],d.frameMode)+'</select>')+field('Maximum unsupported span (″)',num('gap',d.maxSpan,.5,'min="4" max="8"'))+field('Interior count',num('count',d.targetCount||fs.length,1,'min="1" max="30"'))+'</div><div class="row"><button class="primary full" id="distribute">Distribute frames</button></div><p class="hint">'+fs.length+' interior frames · '+n+' geometry pivots. '+(m?'Bays '+fmt(Math.min(...m.gaps))+'–'+fmt(Math.max(...m.gaps))+'″.':'')+' Physical stations snap to ¼″ from transom. Frame-bound controls and section anchors are mandatory; free curve knots keep exact coordinates, with a nearby grid support. Count is a minimum. Manual frames remain during redistribution.</p><div class="frameList">'+['T',...fs.map(f=>f.id),'B'].map(id=>'<button data-frame="'+id+'" class="'+(selectedFrame===id?'active':'')+'">'+frameName(d,id)+(activeFrame(d,id)?' •':'')+'</button>').join('')+'</div>'+details('frameAddAdvanced','Add a manual frame','<div class="row">'+num('frameAdd',fmt(d.length*.5),.25)+'<button id="addFrame">Add frame</button></div>');
+  if(f){$('editor').innerHTML+=details('frameEditAdvanced','Selected frame controls','<h3>'+frameName(d,f.id)+(activeFrame(d,f.id)?' · Control pivot':' · Passive')+'</h3><div class="fields">'+field('Position X (″)',num('frameX',fmt(f.x,3),.25))+'</div><div class="row"><button id="moveFrame">Move</button><button id="deleteFrame" '+(activeFrame(d,f.id)?'disabled':'')+'>Remove</button></div><p class="hint">Active pivots cannot be removed while curve points reference them. Remove or detach those points first. Moving a pivot relocates its referenced points.</p>');
+   $('moveFrame').onclick=()=>change(()=>{let x=physicalX(d,$('frameX').value,f.id);if(KEYS.some(k=>d.lines[k].some(p=>p.mode==='frame'&&p.at===f.id&&isLocked(p))))throw Error('A locked curve point anchors this frame. Unlock it before moving.');if(pivotXs(d).some(q=>Math.abs(q-f.x)<EPS)&&KEYS.some(k=>d.lines[k].some(p=>p.mode!=='frame'&&Math.abs(resolveX(d,p)-f.x)<EPS)))throw Error('This frame follows an inch/percent curve control. Move that control in Curves, or bind it to this frame first.');f.manual=true;f.x=x;refreshFrames(d);let m=model(d);if(m.errors.length)throw Error(m.errors.join(' '))});
+   $('deleteFrame').onclick=()=>change(()=>{if(activeFrame(d,f.id))throw Error('Detach geometry controls before removing this frame.');d.frames=d.frames.filter(q=>q.id!==f.id);selectedFrame='T'});
+  }
+  $('editor').querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>selectFrame(b.dataset.frame));$('distribute').onclick=()=>change(()=>{let mode=$('distMode').value,v=mode==='count'?Number($('count').value):Number($('gap').value);if((mode!=='auto'&&(!finite(v)||v<=0))||(mode==='spacing'&&(v<4||v>8))||(mode==='count'&&(v<1||v>30)))throw Error('Use 4–8″ spacing or 1–30 interior frames.');distribute(d,mode,v);if(!frame(selectedFrame)&&selectedFrame!=='T'&&selectedFrame!=='B')selectedFrame='T'});
+  $('addFrame').onclick=()=>change(()=>{let x=physicalX(d,$('frameAdd').value);let f={id:uid(),x,manual:true};d.frames.push(f);selectedFrame=f.id});
+ }
+}
+function stationX(){return selectedFrame==='T'?0:selectedFrame==='B'?d.length:frame(selectedFrame)?.x??0}
+function renderStation(m){
+ let x=stationX(),q=m?.section(x);if(!q){$('stationEditor').textContent='Resolve invalid curve points first.';return}
+ let fields=[['kz','Keel Z'],['cz','Chine Z'],['sz','Sheer Z'],['cy','Chine beam (full)'],['sy','Sheer beam (full)']];
+ let constraints=Object.fromEntries(KEYS.map(k=>[k,stationConstraint(d,m,selectedFrame,k)])),initial={};
+ $('stationEditor').innerHTML='<div class="row"><select id="stationPick" class="wide">'+opts(['T',...sortedFrames(d).map(f=>f.id),'B'].map(id=>[id,frameName(d,id)+' · '+fmt(stationCoord(d,id),2)+'″']),selectedFrame)+'</select></div><div class="fields">'+fields.map(([k,n])=>{initial[k]=String(q[k]*(k.endsWith('y')?2:1));return field(n+(constraints[k]?' · '+constraints[k]:''),num('s_'+k,Number(initial[k]).toFixed(6),.125,constraints[k]?'disabled':''))}).join('')+field('Deadrise (derived)','<span>'+fmt(q.ang,1)+'°</span>')+'</div><div class="row"><button id="applyStation" class="primary full" '+(KEYS.every(k=>constraints[k])?'disabled':'')+'>Apply station dimensions</button></div><p id="stationMessage" role="status" class="hint">Only changed values are applied. Point bow elevations are linked; chine ends at stem. Invalid edits are rejected without changing your design.</p>';
+ $('stationPick').onchange=e=>selectFrame(e.target.value);
+ $('applyStation').onclick=()=>{try{let edits={};for(let k of KEYS){if(constraints[k])continue;let raw=$('s_'+k).value;if(raw===''||!finite(Number(raw)))throw Error('Enter a numeric '+NAMES[k]+'.');let v=Number(raw)/(k.endsWith('y')?2:1);if(Math.abs(v-q[k])>5.1e-7)edits[k]=v}
+ if(!Object.keys(edits).length){$('stationMessage').textContent='No changed dimensions.';return}
+ let next=applyStation4(d,selectedFrame,edits);saveDraft();let editorDraft=drafts.get(renderedDraftKey);remember();if(editorDraft)drafts.set(renderedDraftKey,editorDraft);stationDrafts.delete(selectedFrame);d=next;render();$('stationMessage').textContent='Station dimensions applied. All views updated.';
+ }catch(e){$('stationMessage').textContent=e.message;$('stationMessage').className='warningText'}}
+}
+
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>goTab(b.dataset.tab));
+$('undo').onclick=()=>{if(history.length){d=undoSnapshot(d,history,redoStack);selectedPoint=null;render()}};$('redo').onclick=()=>{if(redoStack.length){d=redoSnapshot(d,history,redoStack);selectedPoint=null;render()}};
+function currentModel(){try{return model(d)}catch{return null}}
+function render(full=true,refresh=true){
+ let m,problem=null;try{if(refresh)refreshFrames(d);if(!frame(selectedFrame)&&!['T','B'].includes(selectedFrame))selectedFrame='T';m=model(d,!full)}catch(e){problem=e.message}
+ let errors=problem?[problem]:m.errors,warns=m?.warns??[];
+ $('titleMeta').textContent=(typeof d.projectName==='string'&&d.projectName?d.projectName+' · ':'')+fmt(d.length,1)+'″ hull · '+sortedFrames(d).length+' interior frames · model inches';
+ $('status').className='status '+(errors.length?'error':warns.length?'warn':'');
+ $('status').innerHTML=errors.length?'<strong>Geometry conflict — values retained</strong><ul>'+errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>':warns.length?'<strong>Geometry advisories</strong><ul>'+warns.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>':'<strong>No sampled section inversions detected.</strong> Skeleton geometry only; not build-ready.';
+ if(!full)$('status').innerHTML+='<p class="hint">Drag preview; full checks run when released.</p>';if(full){rememberDisclosures();$('showTheory').checked=d.showTheory;$('showConstruction').checked=d.showConstruction;renderEditor(m);finishEditor();renderStation(m);finishStation();syncWorkspace(m);$('undo').disabled=!history.length;$('redo').disabled=!redoStack.length}
+ lastModel=m;renderViews(m)
+}
+function pointerPosition(svg,e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+for(let id of ['profile','plan']){
+ let svg=$(id);
+ svg.addEventListener('pointerdown',e=>{let p=e.target.dataset.p,k=e.target.dataset.k;if(!p){let f=e.target.dataset.frame,c=e.target.dataset.curve;if(f)selectFrame(f);else if(c){saveDraft();selectedKey=c;selectedPoint=null;tab='curves';stageViews.envelope='long';viewMode='long';render(true,false)}return}
+  e.preventDefault();saveDraft();selectedKey=k;selectedPoint=p;let q=selected();tab='curves';stageViews.envelope='long';viewMode='long';if(q.mode==='frame')selectedFrame=q.at;if(isLocked(q)){render();return}
+  remember();drag={id,k,p,map:clone({sc:viewMaps[id].sc,offset:viewMaps[id].offset,margin:viewMaps[id].margin,H:viewMaps[id].H}),before:clone(d)};svg.setPointerCapture(e.pointerId);svg.classList.add('drag');render()
+ });
+ svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==id)return;let pos=pointerPosition(svg,e),q=selected(),x=clamp((pos.x-drag.map.margin)/drag.map.sc,0,d.length),v=(drag.map.offset-pos.y)/drag.map.sc;
+  let mode=q.mode,at=q.at;if(!q.role||q.role==='peak'||q.role==='stem'){if(mode==='fraction')at=x/d.length;else if(mode==='inches')at=x}
+  if(q.role==='stem'&&drag.k.endsWith('y'))v=0;if(drag.k.endsWith('y'))v=Math.max(0,v);
+  try{syncPoint(drag.k,q,mode,at,v);render(false)}catch{}
+ });
+ function stop(e){if(drag&&drag.id===id){if(e.type==='pointercancel'){d=drag.before;history.pop()}drag=null;svg.classList.remove('drag');render();try{svg.releasePointerCapture(e.pointerId)}catch{}}}
+ svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+}
+$('showTheory').onchange=e=>change(()=>d.showTheory=e.target.checked);$('showConstruction').onchange=e=>change(()=>d.showConstruction=e.target.checked);let rot=null;$('three').addEventListener('pointerdown',e=>{rot=[e.clientX,e.clientY];$('three').setPointerCapture(e.pointerId)});$('three').addEventListener('pointermove',e=>{if(!rot)return;yaw+=(e.clientX-rot[0])*.012;pitch=clamp(pitch+(e.clientY-rot[1])*.012,-1.35,1.35);rot=[e.clientX,e.clientY];let m=currentModel();if(m)drawThree(m)});$('three').addEventListener('pointerup',()=>rot=null);$('three').addEventListener('pointercancel',()=>rot=null);$('resetView').onclick=()=>{yaw=.62;pitch=.5;let m=currentModel();if(m)drawThree(m)};
+function saveProject(copy=false){let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.href=url;a.download=copy?'945-hull-v04-copy.json':'945-hull-v04.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)}
+$('save').onclick=()=>saveProject();
+$('open').onclick=()=>$('file').click();
+$('file').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(history.length&&!confirm('Open this project and replace the current design? Save a separate copy first if needed.'))return;if(obj.version===1&&obj.parameters){if(!confirm('v0.1 uses different hull mathematics. Create an approximate v0.2 starting hull from its main dimensions? The old geometry will not be preserved exactly.'))return;let p=obj.parameters,gen={...DEFAULT,length:p.length,sheerBeam:p.beam,sheerTransom:Math.min(p.transom,p.beam),keelRise:p.rise,keelRun:Math.min(p.run,.90),aftSheer:p.depth-1.6,bowSheer:p.bowHeight-1.6,chineBeam:p.beam*.83,chineTransom:Math.min(p.transom,p.beam)*.9};if(Object.values(gen).some(v=>!finite(v)))throw Error('Unsupported v0.1 parameters.');obj=buildBase(gen)}const legacy=obj.version===2;let approved=false;if(obj.version===2||obj.version===3){let preview=clone(obj);if(preview.version===2)seed3(preview,true);let plan=migrationPlan(preview);let msg='Update to the ¼″ station grid? Free longitudinal knots retain their exact positions. Automatic support frames are regenerated. '+(plan.length?'These anchored/manual stations move (bound curves or section profiles may change):\n'+plan.map(p=>p.name+' '+fmt(p.from,3)+'″ → '+fmt(p.to,2)+'″').join('\n'):'No anchored stations move.');if(!confirm(msg))return;approved=true;}checkDoc(obj,approved);remember();resetWorkspaceDrafts();d=obj;if(legacy)alert('v0.2 legacy interpolation preserved.');selectedPoint=null;selectedFrame='T';render()}catch(err){alert(err.message)}finally{e.target.value=''}};
+ function exportSkeleton(){safe(()=>{let m=model(d),a=document.createElement('a'),url=URL.createObjectURL(new Blob([skeletonCSV(d,m)],{type:'text/csv'}));a.href=url;a.download='945-skeleton-v04.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)})}
+ function exportJoints(){safe(()=>{let m=model(d),a=document.createElement('a'),url=URL.createObjectURL(new Blob([jointCSV(d,m)],{type:'text/csv'}));a.href=url;a.download='945-joint-reference-v04.csv';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)})}
+ $('exportSkeleton').onclick=exportSkeleton;$('exportJoints').onclick=exportJoints;
+ $('definitions').onclick=()=>{$('definitionsPanel').hidden=!$('definitionsPanel').hidden};
+render();
+</script>
+</body></html>

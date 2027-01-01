@@ -1,0 +1,3618 @@
+{
+  "J48": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "SMOOTH": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "smooth",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "LEGACY": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "legacy",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "EXAMPLE": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "ihum0uvm0",
+        "x": 5.5
+      },
+      {
+        "id": "puuxg2oll",
+        "x": 11.25
+      },
+      {
+        "id": "ygro8aedh",
+        "x": 16.75
+      },
+      {
+        "id": "vbp143lp1",
+        "x": 20.75
+      },
+      {
+        "id": "07avwyp2v",
+        "x": 26
+      },
+      {
+        "id": "jznu09xoa",
+        "x": 31.25
+      },
+      {
+        "id": "fbvhy6i16",
+        "x": 33.5
+      },
+      {
+        "id": "cru5jj08w",
+        "x": 39.25
+      },
+      {
+        "id": "nx5adg7u0",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "gfv8xm760",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "yv5hvmjaf",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "uanbhvs1x",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "wj467jhw2",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "w32lkfhru",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "zx6ao0xb7",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "slzebgomk",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "efh1zsbpd",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "71lvmp8og",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "nb7waru8f",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "stgyrt4fd",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "zp06n7rs2",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "kebi3mpuh",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "xf9nr3edf",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "sizb3xzoq",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "smooth",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {
+      "T": {
+        "points": [
+          {
+            "t": 0,
+            "offset": 0,
+            "seg": "curve"
+          },
+          {
+            "t": 0.5,
+            "offset": 0.5,
+            "seg": "curve"
+          },
+          {
+            "t": 1,
+            "offset": 0,
+            "seg": "curve"
+          }
+        ]
+      },
+      "07avwyp2v": {
+        "points": [
+          {
+            "t": 0,
+            "offset": 0,
+            "seg": "straight"
+          },
+          {
+            "t": 1,
+            "offset": 0,
+            "seg": "straight"
+          }
+        ]
+      },
+      "cru5jj08w": {
+        "points": [
+          {
+            "t": 0,
+            "offset": 0,
+            "seg": "curve"
+          },
+          {
+            "t": 0.5,
+            "offset": -0.5,
+            "seg": "curve"
+          },
+          {
+            "t": 1,
+            "offset": 0,
+            "seg": "curve"
+          }
+        ]
+      }
+    },
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "TUMBLE": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {
+      "9fwd4i4iv": {
+        "points": [
+          {
+            "t": 0,
+            "offset": 0,
+            "seg": "curve"
+          },
+          {
+            "t": 0.5,
+            "offset": 1,
+            "seg": "curve"
+          },
+          {
+            "t": 1,
+            "offset": 0,
+            "seg": "curve"
+          }
+        ]
+      }
+    },
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "PINCH": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "15oc430rl",
+        "x": 6
+      },
+      {
+        "id": "wa333tdzt",
+        "x": 12
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "pinch_cy",
+          "mode": "inches",
+          "at": 12,
+          "v": 0,
+          "seg": "curve",
+          "locked": false
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        },
+        {
+          "id": "pinch_sy",
+          "mode": "inches",
+          "at": 12,
+          "v": 0,
+          "seg": "curve",
+          "locked": false
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "NO_STOCK": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 40,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "FALLBACK": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "free",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "FRM": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "a640nxqes",
+        "x": 5
+      },
+      {
+        "id": "qfe1v35s0",
+        "x": 10
+      },
+      {
+        "id": "raqz5e7mq",
+        "x": 15
+      },
+      {
+        "id": "09ydpl67o",
+        "x": 15.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "free_0",
+          "mode": "inches",
+          "at": 15.11,
+          "v": -0.4609935897435898,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "free_1",
+          "mode": "inches",
+          "at": 15.14,
+          "v": -0.46032051282051284,
+          "seg": "curve",
+          "locked": false
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "LOCK": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": true,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "STOCK": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.4,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.1875,
+      "fitAllowance": 0.025,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "INVALID_JOINT": {
+    "version": 4,
+    "length": 48,
+    "spacing": 6,
+    "frameMode": "auto",
+    "targetCount": 7,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 48,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "dr3jtz367",
+        "x": 5.5
+      },
+      {
+        "id": "x9v5cw18h",
+        "x": 11.25
+      },
+      {
+        "id": "9fwd4i4iv",
+        "x": 16.75
+      },
+      {
+        "id": "j9cqx8uy7",
+        "x": 20.75
+      },
+      {
+        "id": "p1j2fvgb8",
+        "x": 26
+      },
+      {
+        "id": "wnd842a5k",
+        "x": 31.25
+      },
+      {
+        "id": "35aifhysq",
+        "x": 33.5
+      },
+      {
+        "id": "30enir477",
+        "x": 39.25
+      },
+      {
+        "id": "s3ogb99i2",
+        "x": 45
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "duevg9qko",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ty9cigihd",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "7342lyhac",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "46fladz20",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "psev7g4hv",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2qumfr3nd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "u063ei924",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "v0uncqm2v",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "cam6ux6kb",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "cfqg8cgnw",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2e8ovv0k4",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "agtlewh3p",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "jk3tdhgjf",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f8vygk3ze",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "d9ketfzs1",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 6,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.99,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "L36.125": {
+    "version": 4,
+    "length": 36.125,
+    "spacing": 4.5,
+    "frameMode": "auto",
+    "targetCount": 6,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 36.125,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "gaio2tnvm",
+        "x": 4.25
+      },
+      {
+        "id": "272ytqs4e",
+        "x": 8.5
+      },
+      {
+        "id": "l43egy16q",
+        "x": 12.75
+      },
+      {
+        "id": "cj1z2e23j",
+        "x": 15.5
+      },
+      {
+        "id": "eiwmrnsc1",
+        "x": 19.5
+      },
+      {
+        "id": "gfue51ie8",
+        "x": 23.5
+      },
+      {
+        "id": "ke8ygll0w",
+        "x": 25.25
+      },
+      {
+        "id": "3u090omd3",
+        "x": 29.75
+      },
+      {
+        "id": "z87ukf59e",
+        "x": 34
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "n3sabac8m",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ieigqj4gn",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "sdarg5b41",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "h9qg8v127",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "sgoe3exhy",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "f3iamsna2",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "tzspntmlu",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "1loluxt0n",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "kj3a7o0gc",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "gin7e9nle",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "1djbsm3a8",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "89nxrddsb",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "odphhsnwu",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "wtjwepcjj",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "jebtbroho",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "bounded",
+    "bowDepth": 0,
+    "maxSpan": 4.5,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "L52.875": {
+    "version": 4,
+    "length": 52.875,
+    "spacing": 6.5,
+    "frameMode": "auto",
+    "targetCount": 8,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 52.875,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "jxewlv7cj",
+        "x": 6.25
+      },
+      {
+        "id": "nkfcd2fsb",
+        "x": 12.5
+      },
+      {
+        "id": "wvzolxsxv",
+        "x": 18.5
+      },
+      {
+        "id": "tm553pd4k",
+        "x": 22.75
+      },
+      {
+        "id": "4e0x8cq5g",
+        "x": 28.5
+      },
+      {
+        "id": "azabzhmj0",
+        "x": 34.25
+      },
+      {
+        "id": "okx3rlu8t",
+        "x": 37
+      },
+      {
+        "id": "o3gom0k0n",
+        "x": 43.5
+      },
+      {
+        "id": "1fgnhrkmv",
+        "x": 49.75
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "1u8zq6xpa",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "mwjlefi9r",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "r0e324u45",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "xdbu4mktw",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "fkysflj3o",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "oizhpyyq3",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "8fxc1yscs",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "oye98kxjv",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "bsbael47z",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "dfn9pgugb",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "z54onj5pu",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "wdbzj1sbd",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "s3ry3ztdc",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "2whrkz9rl",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "zi3uojxog",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "smooth",
+    "bowDepth": 0,
+    "maxSpan": 6.5,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  },
+  "L72": {
+    "version": 4,
+    "length": 72,
+    "spacing": 8,
+    "frameMode": "auto",
+    "targetCount": 11,
+    "sideCurve": 0.65,
+    "params": {
+      "length": 72,
+      "sheerBeam": 12,
+      "sheerPeak": 0.43,
+      "sheerTransom": 10,
+      "chineBeam": 10,
+      "chinePeak": 0.35,
+      "chineTransom": 9,
+      "keelAft": -1.6,
+      "keelRun": 0.7,
+      "keelRise": 0.75,
+      "aftSheer": 3.4,
+      "bowSheer": 6.7,
+      "chineAft": -0.8,
+      "chineMid": -0.1,
+      "chineEnd": 1.8,
+      "chineEndX": 0.94,
+      "spacing": 6,
+      "sideCurve": 0.65
+    },
+    "frames": [
+      {
+        "id": "hz1vj10n1",
+        "x": 6.25
+      },
+      {
+        "id": "e5l94fkrk",
+        "x": 12.5
+      },
+      {
+        "id": "91yxy9fgc",
+        "x": 19
+      },
+      {
+        "id": "rpglki9k0",
+        "x": 25.25
+      },
+      {
+        "id": "5qclpkrom",
+        "x": 31
+      },
+      {
+        "id": "noaqxsq4f",
+        "x": 39
+      },
+      {
+        "id": "ikttcrt8c",
+        "x": 46.75
+      },
+      {
+        "id": "jgsomlq3f",
+        "x": 50.5
+      },
+      {
+        "id": "tiko1frr6",
+        "x": 56.25
+      },
+      {
+        "id": "whhztcgeb",
+        "x": 62
+      },
+      {
+        "id": "ibdch1r0f",
+        "x": 67.75
+      }
+    ],
+    "lines": {
+      "kz": [
+        {
+          "id": "e4jox4jyi",
+          "mode": "fraction",
+          "at": 0,
+          "v": -1.6,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "qw01fx7cp",
+          "mode": "fraction",
+          "at": 0.7,
+          "v": -2.35,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "dh5dgk86i",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        },
+        {
+          "id": "sc5v8eo39",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cz": [
+        {
+          "id": "zoyvcxghm",
+          "mode": "fraction",
+          "at": 0,
+          "v": -0.8,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "7z3ev4ncd",
+          "mode": "fraction",
+          "at": 0.65,
+          "v": -0.1,
+          "seg": "curve",
+          "locked": false
+        },
+        {
+          "id": "3ccqaecvk",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 1.8,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sz": [
+        {
+          "id": "wsua0uspd",
+          "mode": "fraction",
+          "at": 0,
+          "v": 3.4,
+          "seg": "straight",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "01ja8rz4f",
+          "mode": "fraction",
+          "at": 1,
+          "v": 6.7,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ],
+      "cy": [
+        {
+          "id": "l7woxc93d",
+          "mode": "fraction",
+          "at": 0,
+          "v": 4.5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "4l4k41z9v",
+          "mode": "fraction",
+          "at": 0.35,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "42f2cv3pg",
+          "mode": "fraction",
+          "at": 0.94,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "stem"
+        }
+      ],
+      "sy": [
+        {
+          "id": "kltzp0zl2",
+          "mode": "fraction",
+          "at": 0,
+          "v": 5,
+          "seg": "curve",
+          "locked": false,
+          "role": "aft"
+        },
+        {
+          "id": "ipvbmgp00",
+          "mode": "fraction",
+          "at": 0.43,
+          "v": 6,
+          "seg": "curve",
+          "locked": false,
+          "role": "peak"
+        },
+        {
+          "id": "ako1wlx8e",
+          "mode": "fraction",
+          "at": 1,
+          "v": 0,
+          "seg": "curve",
+          "locked": false,
+          "role": "bow"
+        }
+      ]
+    },
+    "hullType": "monohull",
+    "interpolation": "legacy",
+    "bowDepth": 0,
+    "maxSpan": 8,
+    "plankWidth": 4,
+    "profiles": {},
+    "showMembers": true,
+    "keel": {
+      "material": "Basswood",
+      "width": 0.5,
+      "height": 1,
+      "slotDepth": 0.75,
+      "frameThickness": 0.125,
+      "fitAllowance": 0,
+      "minResidual": 0.125,
+      "start": 0,
+      "endMode": "auto",
+      "end": 33.5,
+      "offset": 0
+    },
+    "showTheory": true,
+    "showConstruction": true
+  }
+}

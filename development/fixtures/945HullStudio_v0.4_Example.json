@@ -1,0 +1,286 @@
+{
+  "version": 4,
+  "length": 48,
+  "spacing": 6,
+  "frameMode": "auto",
+  "targetCount": 7,
+  "sideCurve": 0.65,
+  "params": {
+    "length": 48,
+    "sheerBeam": 12,
+    "sheerPeak": 0.43,
+    "sheerTransom": 10,
+    "chineBeam": 10,
+    "chinePeak": 0.35,
+    "chineTransom": 9,
+    "keelAft": -1.6,
+    "keelRun": 0.7,
+    "keelRise": 0.75,
+    "aftSheer": 3.4,
+    "bowSheer": 6.7,
+    "chineAft": -0.8,
+    "chineMid": -0.1,
+    "chineEnd": 1.8,
+    "chineEndX": 0.94,
+    "spacing": 6,
+    "sideCurve": 0.65
+  },
+  "frames": [
+    {
+      "id": "ihum0uvm0",
+      "x": 5.5
+    },
+    {
+      "id": "puuxg2oll",
+      "x": 11.25
+    },
+    {
+      "id": "ygro8aedh",
+      "x": 16.75
+    },
+    {
+      "id": "vbp143lp1",
+      "x": 20.75
+    },
+    {
+      "id": "07avwyp2v",
+      "x": 26
+    },
+    {
+      "id": "jznu09xoa",
+      "x": 31.25
+    },
+    {
+      "id": "fbvhy6i16",
+      "x": 33.5
+    },
+    {
+      "id": "cru5jj08w",
+      "x": 39.25
+    },
+    {
+      "id": "nx5adg7u0",
+      "x": 45
+    }
+  ],
+  "lines": {
+    "kz": [
+      {
+        "id": "gfv8xm760",
+        "mode": "fraction",
+        "at": 0,
+        "v": -1.6,
+        "seg": "straight",
+        "locked": false,
+        "role": "aft"
+      },
+      {
+        "id": "yv5hvmjaf",
+        "mode": "fraction",
+        "at": 0.7,
+        "v": -2.35,
+        "seg": "curve",
+        "locked": false
+      },
+      {
+        "id": "uanbhvs1x",
+        "mode": "fraction",
+        "at": 0.94,
+        "v": 1.8,
+        "seg": "curve",
+        "locked": false,
+        "role": "stem"
+      },
+      {
+        "id": "wj467jhw2",
+        "mode": "fraction",
+        "at": 1,
+        "v": 6.7,
+        "seg": "curve",
+        "locked": false,
+        "role": "bow"
+      }
+    ],
+    "cz": [
+      {
+        "id": "w32lkfhru",
+        "mode": "fraction",
+        "at": 0,
+        "v": -0.8,
+        "seg": "straight",
+        "locked": false,
+        "role": "aft"
+      },
+      {
+        "id": "zx6ao0xb7",
+        "mode": "fraction",
+        "at": 0.65,
+        "v": -0.1,
+        "seg": "curve",
+        "locked": false
+      },
+      {
+        "id": "slzebgomk",
+        "mode": "fraction",
+        "at": 0.94,
+        "v": 1.8,
+        "seg": "curve",
+        "locked": false,
+        "role": "stem"
+      }
+    ],
+    "sz": [
+      {
+        "id": "efh1zsbpd",
+        "mode": "fraction",
+        "at": 0,
+        "v": 3.4,
+        "seg": "straight",
+        "locked": false,
+        "role": "aft"
+      },
+      {
+        "id": "71lvmp8og",
+        "mode": "fraction",
+        "at": 1,
+        "v": 6.7,
+        "seg": "curve",
+        "locked": false,
+        "role": "bow"
+      }
+    ],
+    "cy": [
+      {
+        "id": "nb7waru8f",
+        "mode": "fraction",
+        "at": 0,
+        "v": 4.5,
+        "seg": "curve",
+        "locked": false,
+        "role": "aft"
+      },
+      {
+        "id": "stgyrt4fd",
+        "mode": "fraction",
+        "at": 0.35,
+        "v": 5,
+        "seg": "curve",
+        "locked": false,
+        "role": "peak"
+      },
+      {
+        "id": "zp06n7rs2",
+        "mode": "fraction",
+        "at": 0.94,
+        "v": 0,
+        "seg": "curve",
+        "locked": false,
+        "role": "stem"
+      }
+    ],
+    "sy": [
+      {
+        "id": "kebi3mpuh",
+        "mode": "fraction",
+        "at": 0,
+        "v": 5,
+        "seg": "curve",
+        "locked": false,
+        "role": "aft"
+      },
+      {
+        "id": "xf9nr3edf",
+        "mode": "fraction",
+        "at": 0.43,
+        "v": 6,
+        "seg": "curve",
+        "locked": false,
+        "role": "peak"
+      },
+      {
+        "id": "sizb3xzoq",
+        "mode": "fraction",
+        "at": 1,
+        "v": 0,
+        "seg": "curve",
+        "locked": false,
+        "role": "bow"
+      }
+    ]
+  },
+  "hullType": "monohull",
+  "interpolation": "smooth",
+  "bowDepth": 0,
+  "maxSpan": 6,
+  "plankWidth": 4,
+  "profiles": {
+    "T": {
+      "points": [
+        {
+          "t": 0,
+          "offset": 0,
+          "seg": "curve"
+        },
+        {
+          "t": 0.5,
+          "offset": 0.5,
+          "seg": "curve"
+        },
+        {
+          "t": 1,
+          "offset": 0,
+          "seg": "curve"
+        }
+      ]
+    },
+    "07avwyp2v": {
+      "points": [
+        {
+          "t": 0,
+          "offset": 0,
+          "seg": "straight"
+        },
+        {
+          "t": 1,
+          "offset": 0,
+          "seg": "straight"
+        }
+      ]
+    },
+    "cru5jj08w": {
+      "points": [
+        {
+          "t": 0,
+          "offset": 0,
+          "seg": "curve"
+        },
+        {
+          "t": 0.5,
+          "offset": -0.5,
+          "seg": "curve"
+        },
+        {
+          "t": 1,
+          "offset": 0,
+          "seg": "curve"
+        }
+      ]
+    }
+  },
+  "showMembers": true,
+  "keel": {
+    "material": "Basswood",
+    "width": 0.5,
+    "height": 1,
+    "slotDepth": 0.75,
+    "frameThickness": 0.125,
+    "fitAllowance": 0,
+    "minResidual": 0.125,
+    "start": 0,
+    "endMode": "auto",
+    "end": 33.5,
+    "offset": 0
+  },
+  "showTheory": true,
+  "showConstruction": true
+}
