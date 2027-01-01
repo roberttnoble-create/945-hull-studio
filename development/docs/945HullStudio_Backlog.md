@@ -115,3 +115,8 @@ Next recommended increment 0.5.1 extraction (ARC-01/02, SYS-01/02 baseline); app
 
 ## v0.5.3 addendum
 All original IDs remain open unless previously closed. Shift longitudinal to 0.5.4, transverse to 0.5.5, physical references to 0.5.6, integration to 0.5.7. New workspace candidate: actual iPad, full coordinate oracle, file-dialog round trips, all viewport sizes, and diagnostic contextual links remain unverified or incomplete. No engineering defect retired.
+
+
+## Deferred — published hull benchmarks
+
+The reference-boat picker is deferred until the guided manual setup is accepted. Preserve the source-linked benchmark research for a later comparison workflow. See the [project plan](../PROJECT_PLAN.md).
