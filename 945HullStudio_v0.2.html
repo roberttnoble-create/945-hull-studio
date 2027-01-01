@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>945 Hull Studio · v0.2</title>
+<style>
+:root{--ink:#253645;--muted:#667a8c;--line:#dae2e9;--paper:#fff;--back:#f3f6f8;--accent:#137e87;--chine:#aa762c;--sheer:#397cb2;--keel:#34495b;--danger:#a33b27}*{box-sizing:border-box}body{margin:0;background:var(--back);color:var(--ink);font:14px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}header{background:#fff;border-bottom:1px solid var(--line);padding:13px 20px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}header h1{font-size:18px;margin:0;letter-spacing:-.3px}header small{color:var(--muted)}.toolbar{display:flex;gap:8px;margin-left:auto;flex-wrap:wrap}button,select,input{font:inherit;color:inherit}button{border:1px solid #bac9d3;border-radius:6px;background:white;padding:9px 12px;cursor:pointer;min-height:38px}button:hover{background:#edf3f7}button.primary{background:var(--accent);border-color:var(--accent);color:white}button.active{background:#e8f2f4;border-color:var(--accent);color:#096b75;font-weight:600}button:disabled{opacity:.45;cursor:not-allowed}main{display:grid;grid-template-columns:minmax(275px,315px) minmax(0,1fr);gap:16px;padding:16px;align-items:start;max-width:1650px;margin:auto}.panel{background:#fff;border:1px solid var(--line);border-radius:9px;padding:14px;min-width:0}.panel h2{font-size:15px;margin:0 0 11px}.panel h3{font-size:13px;margin:15px 0 8px}.sidebar{display:flex;flex-direction:column;gap:12px}.tabs{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:12px}.tabs button{flex:1;padding:8px}.fields{display:grid;grid-template-columns:minmax(0,1fr) 95px;gap:9px 7px;align-items:center}.fields input,.fields select,.wide{width:100%;border:1px solid #bfcdd6;background:white;border-radius:5px;padding:7px;min-height:34px;font-size:16px}.fields label{font-size:13px}.hint{color:var(--muted);font-size:12px;line-height:1.5;margin:8px 0}.row{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:8px 0}.row>*{min-width:0}.row input[type=number]{width:90px}button.full{width:100%}.work{display:flex;flex-direction:column;gap:12px;min-width:0}.drawing{padding:10px 12px}.drawing-head{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:3px 0 8px}.drawing-head h2{margin:0}.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:12px;color:var(--muted)}.key{display:inline-flex;gap:5px;align-items:center}.swatch{width:14px;height:3px;border-radius:2px}.sv{width:100%;display:block;background:#fff;border:1px solid var(--line);border-radius:5px;touch-action:pan-y;user-select:none}.sv.drag{touch-action:none}.gridline{stroke:#e9eef2;stroke-width:1}.frameLine{stroke:#c6d3de;stroke-width:1;stroke-dasharray:4 4}.frameLine.selected{stroke:#128d94;stroke-width:1.8;stroke-dasharray:5 3}.datum{stroke:#7f9ba4;stroke-width:1.5;stroke-dasharray:8 5}.axisText{fill:#6d8090;font-size:10px}.curve{fill:none;stroke-width:2.4;stroke-linejoin:round;stroke-linecap:round;cursor:pointer}.curve.sel{stroke-width:3.5}.knot{stroke:#fff;stroke-width:2;cursor:grab;touch-action:none}.knot.sel{stroke:#182e3d;stroke-width:2.2}.hit{fill:transparent;stroke:none;cursor:grab;touch-action:none}.status{padding:10px 13px;border:1px solid #b8d9d7;background:#edf8f6;border-radius:7px;line-height:1.45;font-size:13px}.status.warn{background:#fff3e5;border-color:#e6c196;color:#794a20}.status.error{background:#fcebe5;border-color:#e0ac99;color:#8e3928}.status ul{margin:6px 0 0;padding-left:18px;max-height:145px;overflow:auto}.bottom{display:grid;grid-template-columns:1fr 1fr;gap:12px}.table-wrap{overflow-x:auto;max-height:310px;overflow-y:auto}table{border-collapse:collapse;width:100%;font-size:12px;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{padding:7px 8px;border-bottom:1px solid #e4ebf0;text-align:right}th{position:sticky;top:0;background:#f0f4f7;color:#506577;font-weight:600}th:first-child,td:first-child{text-align:left}tbody tr{cursor:pointer}tbody tr.active{background:#e6f4f2}tbody tr:hover{background:#f0f6f6}.frameList{display:flex;flex-wrap:wrap;gap:4px;max-height:145px;overflow:auto}.frameList button{font-size:11px;padding:5px 9px;min-height:32px}.pointList{max-height:185px;overflow:auto}.pointList button{display:block;width:100%;text-align:left;margin:3px 0;font-size:12px;min-height:34px;padding:7px}.sep{border:0;border-top:1px solid var(--line);margin:13px 0}.tag{font-size:11px;color:#536b7a;border:1px solid var(--line);border-radius:4px;padding:3px 6px}.check{display:flex;align-items:center;gap:8px;margin:8px 0;font-size:13px}dialog{border:1px solid var(--line);border-radius:12px;max-width:min(520px,95vw);width:100%;padding:22px;max-height:90vh;overflow:auto;box-shadow:0 15px 60px #1b293755}dialog::backdrop{background:#172b3b55}dialog h2{margin:0 0 14px;font-size:18px}footer{padding:6px 16px 24px;color:var(--muted);font-size:11px;text-align:center}#three{touch-action:none;cursor:grab}#notice{font-size:12px;color:var(--muted)}.warningText{color:var(--danger)}
+@media(max-width:950px){main{grid-template-columns:280px minmax(0,1fr);gap:9px;padding:9px}.panel{padding:10px}.bottom{grid-template-columns:1fr}header{padding:10px 12px}}@media(max-width:680px){main{display:flex;flex-direction:column}.work,.sidebar{width:100%}.sidebar{order:1}.work{order:0}.toolbar{margin-left:0;width:100%}header h1{font-size:16px}.panel{padding:9px}.fields{grid-template-columns:1fr 118px}.bottom{grid-template-columns:1fr}.legend{gap:6px}}
+</style></head>
+<body><header><div><h1>945 Hull Studio <small>v0.2 · Evaluation</small></h1><small id="titleMeta">48″ hull · model inches</small></div><div class="toolbar"><button id="new">New hull</button><button id="open">Open</button><button id="save" class="primary">Save JSON</button><button id="undo">Undo</button><input type="file" id="file" accept=".json,application/json" hidden></div></header>
+<main><aside class="sidebar"><div class="panel"><div class="tabs"><button data-tab="hull">Hull</button><button data-tab="curves">Curves</button><button data-tab="frames">Frames</button></div><div id="editor"></div></div><div class="panel"><h2>Selected station</h2><div id="stationEditor"></div></div></aside>
+<section class="work"><div id="status" class="status"></div><div class="panel drawing"><div class="drawing-head"><h2>Profile</h2><div class="legend"><span class="key"><i class="swatch" style="background:#34495b"></i>Keel / stem</span><span class="key"><i class="swatch" style="background:#aa762c"></i>Chine</span><span class="key"><i class="swatch" style="background:#397cb2"></i>Sheer</span><span class="key">DWL = 0</span></div></div><svg id="profile" class="sv" viewBox="0 0 860 250" aria-label="Profile hull view"></svg><div class="drawing-head" style="margin-top:12px"><h2>Plan</h2><span class="hint">Half-beam control points · full beam in table</span></div><svg id="plan" class="sv" viewBox="0 0 860 220" aria-label="Plan hull view"></svg><div class="hint">Tap a line or point to select. Drag unlocked points, or enter exact dimensions in Curves. Select a frame to make it a geometry pivot.</div></div><div class="bottom"><div class="panel drawing"><div class="drawing-head"><h2>Body plan</h2><span class="tag" id="bodyLabel"></span></div><svg id="bodyPlan" class="sv" viewBox="0 0 420 265" aria-label="Transverse sections"></svg></div><div class="panel drawing"><div class="drawing-head"><h2>3D wireframe</h2><button id="resetView">Reset view</button></div><svg id="three" class="sv" viewBox="0 0 420 265" aria-label="Rotatable wireframe"></svg><div class="hint">Drag to rotate. Skeletal reference geometry only.</div></div></div><div class="panel"><h2>Station dimensions (″)</h2><div class="table-wrap"><table><thead><tr><th>Frame</th><th>X</th><th>Keel Z</th><th>Chine Z</th><th>Chine beam</th><th>Sheer Z</th><th>Sheer beam</th><th>Deadrise</th></tr></thead><tbody id="stations"></tbody></table></div></div></section></main>
+<footer>Parametric skeleton reference · not a construction plan · no hydrostatic or physical validation</footer>
+<dialog id="generator"><h2>Generate initial hull</h2><p class="hint">Starting parameters create independent editable curves. Generating a new hull replaces the current design; save it first if needed.</p><div id="genfields" class="fields"></div><div class="row"><button id="cancelGen">Cancel</button><button id="applyGen" class="primary">Generate hull</button></div></dialog>
+<script>
+'use strict';
+// Deterministic line geometry. All coordinates are skeleton-reference model inches.
+const COLORS={kz:'#34495b',cz:'#aa762c',sz:'#397cb2',cy:'#aa762c',sy:'#397cb2'};
+const NAMES={kz:'Keel / stem elevation',cz:'Chine elevation',sz:'Sheer elevation',cy:'Chine half-beam',sy:'Sheer half-beam'};
+const KEYS=Object.keys(NAMES);
+const DEFAULT={length:48,sheerBeam:12,sheerPeak:.43,sheerTransom:10,chineBeam:10,chinePeak:.35,chineTransom:9,keelAft:-1.6,keelRun:.70,keelRise:.75,aftSheer:3.4,bowSheer:6.7,chineAft:-.8,chineMid:-.1,chineEnd:1.8,chineEndX:.94,spacing:6,sideCurve:.65};
+const clone=o=>JSON.parse(JSON.stringify(o));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const finite=v=>Number.isFinite(v);
+const fmt=(v,n=2)=>finite(v)?v.toFixed(n):'—';
+const uid=()=>Math.random().toString(36).slice(2,11);
+const point=(f,v,seg='curve',extra={})=>({id:uid(),mode:'fraction',at:f,v,seg,locked:false,...extra});
+function buildBase(p){
+ const L=p.length;
+ const m=Object.assign({},p);
+ let d={version:2,length:L,spacing:p.spacing,frameMode:'auto',targetCount:Math.max(1,Math.ceil(L/p.spacing)-1),sideCurve:p.sideCurve,params:m,frames:[],lines:{}};
+ let stem={role:'stem',mode:'fraction',at:p.chineEndX,v:p.chineEnd};
+ let bow={role:'bow',mode:'fraction',at:1,v:p.bowSheer};
+ d.lines.kz=[point(0,p.keelAft,'straight',{role:'aft'}),point(p.keelRun,p.keelAft-p.keelRise,'curve'),point(stem.at,stem.v,'curve',stem),point(1,bow.v,'curve',bow)];
+ d.lines.cz=[point(0,p.chineAft,'straight',{role:'aft'}),point(Math.min(.65,p.chineEndX-.08),p.chineMid,'curve'),point(stem.at,stem.v,'curve',stem)];
+ d.lines.sz=[point(0,p.aftSheer,'straight',{role:'aft'}),point(1,p.bowSheer,'curve',bow)];
+ d.lines.cy=[point(0,p.chineTransom/2,'curve',{role:'aft'}),point(p.chinePeak,p.chineBeam/2,'curve',{role:'peak'}),point(stem.at,0,'curve',{...stem,v:0})];
+ d.lines.sy=[point(0,p.sheerTransom/2,'curve',{role:'aft'}),point(p.sheerPeak,p.sheerBeam/2,'curve',{role:'peak'}),point(1,0,'curve',{...bow,v:0})];
+ distribute(d,'auto',p.spacing);return d;
+}
+function resolveX(d,p){return p.role==='aft'?0:p.role==='bow'?d.length:p.mode==='frame'?(d.frames.find(f=>f.id===p.at)?.x??NaN):p.mode==='inches'?p.at:p.at*d.length}
+function activeFrame(d,id){return KEYS.some(k=>d.lines[k].some(p=>p.mode==='frame'&&p.at===id))}
+function sortedFrames(d){return [...d.frames].sort((a,b)=>a.x-b.x)}
+function distribute(d,mode,value){
+ const L=d.length, active=sortedFrames(d).filter(f=>activeFrame(d,f.id));let positions;
+ if(mode==='count'){
+  let n=Math.max(1,Math.round(value));if(n<active.length)throw Error('Count is below the number of protected pivots.');
+  if(!active.length)positions=Array.from({length:n},(_,i)=>L*(i+1)/(n+1));
+  else{positions=active.map(f=>f.x);while(positions.length<n){let a=[0,...positions.sort((x,y)=>x-y),L],best=0;for(let i=1;i<a.length-1;i++)if(a[i+1]-a[i]>a[best+1]-a[best])best=i;positions.push((a[best]+a[best+1])/2)}}
+  d.targetCount=n;d.frameMode='count';
+ }else{
+  let s=mode==='auto'?clamp(Math.round(L/8*2)/2,4,8):clamp(value,4,8),a=[0,...active.map(f=>f.x),L];positions=active.map(f=>f.x);
+  for(let i=0;i<a.length-1;i++){let n=Math.max(1,Math.ceil((a[i+1]-a[i])/s));for(let j=1;j<n;j++)positions.push(a[i]+(a[i+1]-a[i])*j/n)}
+  d.spacing=s;d.frameMode=mode;
+ }
+ d.frames=positions.sort((a,b)=>a-b).map(x=>active.find(f=>Math.abs(f.x-x)<1e-8)||{id:uid(),x});
+}
+function frameName(d,id){if(id==='T')return 'T';if(id==='B')return 'B';let i=sortedFrames(d).findIndex(f=>f.id===id);return i<0?'?':'F'+(i+1)}
+function curve(d,k){
+ let a=d.lines[k].map(p=>({...p,x:resolveX(d,p)})).sort((a,b)=>a.x-b.x);
+ if(a.length<2||a.some(p=>!finite(p.x)||!finite(p.v)||p.x<0||p.x>d.length)||a.some((p,i)=>i&&p.x-a[i-1].x<1e-6))throw Error(NAMES[k]+': overlapping or invalid point locations.');
+ let h=[],s=[],m=[];for(let i=0;i<a.length-1;i++){h.push(a[i+1].x-a[i].x);s.push((a[i+1].v-a[i].v)/h[i])}
+ m[0]=s[0];m[a.length-1]=s[s.length-1];for(let i=1;i<a.length-1;i++){if(s[i-1]*s[i]<=0)m[i]=0;else{let w1=2*h[i]+h[i-1],w2=h[i]+2*h[i-1];m[i]=(w1+w2)/(w1/s[i-1]+w2/s[i])}}
+ // Match straight neighbor tangents when monotonic Hermite limit allows it; otherwise preserve straight segment and report tangent discontinuity.
+ for(let i=0;i<a.length-1;i++)if(a[i].seg==='straight'){m[i]=s[i];m[i+1]=s[i]}
+ const segs=a.slice(0,-1).map((p,i)=>{let q=a[i+1],slope=s[i],u=m[i],v=m[i+1];if(p.seg==='straight')u=v=slope;else if(Math.abs(slope)<1e-12)u=v=0;else {if(u/slope<0)u=0;if(v/slope<0)v=0;let sum=(u/slope)**2+(v/slope)**2;if(sum>9){let t=3/Math.sqrt(sum);u*=t;v*=t}}return {p,q,h:h[i],u,v,linear:p.seg==='straight'}});
+ function value(x){if(x<=a[0].x)return a[0].v;if(x>=a[a.length-1].x)return a[a.length-1].v;let g=segs.find(t=>x<=t.q.x)||segs.at(-1),t=(x-g.p.x)/g.h;if(g.linear)return g.p.v+(g.q.v-g.p.v)*t;return (2*t*t*t-3*t*t+1)*g.p.v+(t*t*t-2*t*t+t)*g.h*g.u+(-2*t*t*t+3*t*t)*g.q.v+(t*t*t-t*t)*g.h*g.v}
+ return {points:a,value,segs};
+}
+function model(d){
+ const c=Object.fromEntries(KEYS.map(k=>[k,curve(d,k)]));
+ for(let k of KEYS){let p=c[k].points,role=(k==='cz'||k==='cy')?'stem':'bow';if(p[0].role!=='aft'||p.at(-1).role!==role)throw Error(NAMES[k]+': a control point lies outside its endpoints. Move it back inside.');}
+ const end=c.cz.points.at(-1).x;
+ if(Math.abs(c.cy.points.at(-1).x-end)>1e-7||Math.abs(c.kz.points.find(p=>p.role==='stem').x-end)>1e-7)throw Error('Linked chine and stem positions disagree.');
+ function section(x){let kz=c.kz.value(x),cz=x>=end?kz:c.cz.value(x),sz=c.sz.value(x),cy=x>=end?0:c.cy.value(x),sy=c.sy.value(x),ang=cy>1e-8?Math.atan2(cz-kz,cy)*180/Math.PI:null;return {x,kz,cz,sz,cy,sy,ang}}
+ function half(x){let q=section(x),a=[[x,0,q.kz],[x,q.cy,q.cz]];let n=8;for(let j=1;j<=n;j++){let t=j/n,r=(1-d.sideCurve)*t+d.sideCurve*t*t;a.push([x,q.cy+(q.sy-q.cy)*r,q.cz+(q.sz-q.cz)*t])}return a}
+ const errors=[],warns=[];let worst={keel:0,sheer:0,width:0};
+ const xs=new Set(Array.from({length:2001},(_,i)=>d.length*i/2000));for(let k of KEYS)for(let p of c[k].points)xs.add(p.x);
+ for(let x of xs){let q=section(x);if(q.kz-q.cz>worst.keel)worst.keel=q.kz-q.cz;if(q.cz-q.sz>worst.sheer)worst.sheer=q.cz-q.sz;if(Math.min(q.cy,q.sy)<worst.width)worst.width=Math.min(q.cy,q.sy)}
+ if(worst.keel>1e-7)errors.push('Chine is below keel by up to '+fmt(worst.keel,3)+'″. Adjust elevation or segment constraints.');
+ if(worst.sheer>1e-7)errors.push('Chine is above sheer by up to '+fmt(worst.sheer,3)+'″. Adjust elevation or segment constraints.');
+ for(let k of ['cy','sy']){let peak=c[k].points.find(p=>p.role==='peak');if(peak&&c[k].points.some(p=>p.v>peak.v+1e-7))warns.push(NAMES[k]+': another point is wider than the designated peak; explicit point values take precedence.');}
+ if(worst.width< -1e-7)errors.push('Negative beam. Correct the affected point.');
+ if(Math.abs(c.cz.value(end)-c.kz.value(end))>1e-7||Math.abs(c.cy.value(end))>1e-7)errors.push('Chine endpoint must meet the stem on centerline.');
+ for(let k of KEYS){let g=c[k].segs;for(let i=1;i<g.length;i++)if(Math.abs(g[i-1].v-g[i].u)>.025){warns.push(NAMES[k]+': tangent changes near X='+fmt(g[i].p.x)+'″; fair or keep intentionally.');break}}
+ let gaps=[0,...sortedFrames(d).map(f=>f.x),d.length].map((x,i,a)=>i?x-a[i-1]:0).slice(1);if(gaps.some(g=>g>8.001))warns.push('One or more frame bays exceed the preferred 8″ spacing.');
+ return {c,section,half,end,errors,warns,gaps};
+}
+let d=buildBase(DEFAULT), tab='curves', selectedKey='cz',selectedPoint=null,selectedFrame='T', yaw=.62,pitch=.5,history=[],drag=null,viewMaps={},gen=clone(DEFAULT);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const opts=(a,v)=>a.map(([k,n])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');
+const num=(id,v,step='.125',extra='')=>'<input id="'+id+'" type="number" inputmode="decimal" step="'+step+'" value="'+esc(v)+'" '+extra+'>';
+const field=(title,html)=>'<label>'+title+'</label>'+html;
+function remember(){history.push(clone(d));if(history.length>40)history.shift();$('undo').disabled=false}
+function safe(fn){try{fn();render()}catch(e){alert(e.message);render()}}
+function change(fn){let before=clone(d);remember();try{fn();render()}catch(e){d=before;history.pop();alert(e.message);render()}}
+function selected(){return d.lines[selectedKey].find(p=>p.id===selectedPoint)}
+function frame(id){return d.frames.find(f=>f.id===id)}
+function selectFrame(id){selectedFrame=id;render()}
+function selectPoint(k,id){selectedKey=k;selectedPoint=id;tab='curves';let p=selected();if(p?.mode==='frame')selectedFrame=p.at;render()}
+function group(p){if(p.role==='stem')return [['kz',d.lines.kz.find(q=>q.role==='stem')],['cz',d.lines.cz.find(q=>q.role==='stem')],['cy',d.lines.cy.find(q=>q.role==='stem')]];if(p.role==='bow')return [['kz',d.lines.kz.find(q=>q.role==='bow')],['sz',d.lines.sz.find(q=>q.role==='bow')],['sy',d.lines.sy.find(q=>q.role==='bow')]];return [[selectedKey,p]]}
+function isLocked(p){return group(p).some(([,q])=>q?.locked)}
+function syncPoint(k,p,mode,at,v){
+ if(isLocked(p))throw Error('This point or a linked endpoint is locked.');
+ if((k==='cy'||k==='sy')&&(p.role==='stem'||p.role==='bow'))v=0;
+ if(p.role==='aft'){mode='fraction';at=0}
+ if(p.role==='bow'){mode='fraction';at=1}
+ if(!finite(v)||(k.endsWith('y')&&v<0))throw Error('Enter a valid nonnegative half-beam or finite elevation.');
+ let x=mode==='frame'?frame(at)?.x:mode==='fraction'?at*d.length:at;
+ if(!finite(x)||x<0||x>d.length||(!['aft','bow'].includes(p.role)&&!(x>0&&x<d.length)))throw Error('Point must be at a valid location inside the hull.');
+ if(p.role==='stem'||p.role==='bow'){
+  for(let [key,q] of group(p)){if(!q)continue;q.mode=mode;q.at=at;if(key.endsWith('z')&&k.endsWith('z'))q.v=v;if(key.endsWith('y'))q.v=0}
+ }else{p.mode=mode;p.at=at;p.v=v}
+}
+function addPoint(k,x,mode='inches',at=x,value=null){
+ let m=model(d),end=(k==='cz'||k==='cy')?m.end:d.length;if(x<=0||x>=end)throw Error('A new point must be between this curve’s endpoints.');
+ let existing=d.lines[k].find(p=>Math.abs(resolveX(d,p)-x)<1e-5);
+ if(existing){if(mode==='frame'&&(!existing.role||existing.role==='peak')&&!existing.locked){existing.mode=mode;existing.at=at}selectedKey=k;selectedPoint=existing.id;return existing}
+ let sorted=m.c[k].points,prev=sorted.filter(p=>p.x<x).at(-1);
+ let p=point(0,value===null?m.c[k].value(x):value,prev?.seg||'curve',{mode,at});d.lines[k].push(p);selectedKey=k;selectedPoint=p.id;return p;
+}
+function resize(L){if(!finite(L)||L<30||L>72)throw Error('Hull length must be 30–72 inches.');let old=d.length,ratio=L/old;let f=clone(d);f.length=L;f.frames.forEach(p=>p.x*=ratio);for(let k of KEYS)for(let p of f.lines[k])if(p.mode==='inches'&&p.at>L)throw Error('An absolute-distance point would lie outside the new hull. Move it first.');model(f);d=f}
+const GEN_FIELDS=[['length','Hull length (″)',1],['sheerBeam','Maximum sheer beam (″)',.25],['sheerPeak','Sheer widest point (% length)',1],['sheerTransom','Transom sheer beam (″)',.25],['chineBeam','Maximum chine beam (″)',.25],['chinePeak','Chine widest point (% length)',1],['chineTransom','Transom chine beam (″)',.25],['keelAft','Aft keel Z (″)',.125],['keelRun','Straight keel ends (% length)',1],['keelRise','Transom rise (″)',.125],['aftSheer','Aft sheer Z (″)',.125],['bowSheer','Bow sheer Z (″)',.125],['chineAft','Aft chine Z (″)',.125],['chineMid','Chine Z at transition (″)',.125],['chineEnd','Chine meets stem at Z (″)',.125],['chineEndX','Chine meets stem at (% length)',1],['spacing','Frame spacing target (″)',.5]];
+const PERCENT=new Set(['sheerPeak','chinePeak','keelRun','chineEndX']);
+function genDialog(){gen=clone(d.params||DEFAULT);gen.length=d.length;gen.spacing=d.spacing;
+ try{let m=model(d),p=m.c.sy.points.find(x=>x.role==='peak'),c=m.c.cy.points.find(x=>x.role==='peak');Object.assign(gen,{sheerBeam:p?2*p.v:gen.sheerBeam,sheerPeak:p?p.x/d.length:gen.sheerPeak,sheerTransom:2*m.section(0).sy,chineBeam:c?2*c.v:gen.chineBeam,chinePeak:c?c.x/d.length:gen.chinePeak,chineTransom:2*m.section(0).cy,chineEnd:m.section(m.end).kz,chineEndX:m.end/d.length,keelAft:m.section(0).kz,aftSheer:m.section(0).sz,bowSheer:m.section(d.length).sz,chineAft:m.section(0).cz})}catch{}
+ $('genfields').innerHTML=GEN_FIELDS.map(([k,n,s])=>field(n,num('g_'+k,PERCENT.has(k)?gen[k]*100:gen[k],s))).join('');$('generator').showModal()}
+$('new').onclick=genDialog;$('cancelGen').onclick=()=>$('generator').close();
+$('applyGen').onclick=()=>safe(()=>{for(let [k] of GEN_FIELDS){let v=Number($('g_'+k).value);if(!finite(v)||$('g_'+k).value==='')throw Error('All hull parameters need numeric values.');gen[k]=PERCENT.has(k)?v/100:v}
+ if(gen.length<30||gen.length>72||gen.sheerBeam<=0||gen.chineBeam<=0||gen.sheerTransom<0||gen.chineTransom<0||gen.sheerTransom>gen.sheerBeam||gen.chineTransom>gen.chineBeam||gen.spacing<4||gen.spacing>8||gen.sheerPeak<=0||gen.sheerPeak>=1||gen.chinePeak<=0||gen.chinePeak>=gen.chineEndX||gen.keelRun<=0||gen.keelRun>=gen.chineEndX||gen.chineEndX>=1||gen.chineEndX<.7||gen.keelRise<0)throw Error('Check widths, peak/transition locations and 4–8″ spacing. Peak must precede its forward endpoint; keel run must end before chine termination.');
+ remember();d=buildBase(gen);distribute(d,'spacing',gen.spacing);selectedFrame='T';selectedPoint=null;tab='hull';$('generator').close()});
+function renderEditor(m){
+ document.querySelectorAll('[data-tab]').forEach(b=>b.classList.toggle('active',b.dataset.tab===tab));
+ if(tab==='hull'){
+  let max=k=>m?m.c[k].points.reduce((a,p)=>p.v>a.v?p:a):null;
+  let sy=max('sy'),cy=max('cy');
+  $('editor').innerHTML='<h2>Hull geometry</h2><div class="fields">'+field('Length (″)',num('lengthEdit',d.length,1))+field('Sheer max beam (″)',sy?'<span>'+fmt(sy.v*2)+'</span>':'—')+field('Sheer widest at X',sy?'<span>'+fmt(sy.x)+'″</span>':'—')+field('Chine max beam (″)',cy?'<span>'+fmt(cy.v*2)+'</span>':'—')+field('Chine widest at X',cy?'<span>'+fmt(cy.x)+'″</span>':'—')+field('Chine meets stem Z',m?'<span>'+fmt(m.section(m.end).kz)+'″</span>':'—')+'</div><div class="row"><button id="resize" class="full">Resize hull</button></div><hr class="sep"><h3>Topside cross-section curvature</h3><div class="fields">'+field('Curvature (0 straight, 1 curved)',num('sideCurve',d.sideCurve,.05,'min="0" max="1"'))+'</div><p class="hint">Independent chine and sheer curves control the actual beam distribution. Edit their peak points in Curves, or generate a fresh hull from parameters.</p><button id="editParams" class="full">Generate from parameters</button>';
+  $('resize').onclick=()=>change(()=>resize(Number($('lengthEdit').value)));$('sideCurve').onchange=e=>change(()=>d.sideCurve=clamp(Number(e.target.value),0,1));$('editParams').onclick=genDialog;
+ }else if(tab==='curves'){
+  let p=selected(),pts=[...d.lines[selectedKey]].sort((a,b)=>resolveX(d,a)-resolveX(d,b));
+  let list=pts.map(q=>'<button data-point="'+esc(q.id)+'" class="'+(q.id===selectedPoint?'active':'')+'">'+(q.locked?'🔒 ':'')+esc(q.role|| (q.mode==='frame'?frameName(d,q.at):'Point'))+' · X '+fmt(resolveX(d,q))+' · '+fmt(selectedKey.endsWith('y')?2*q.v:q.v)+'″ <span class="tag">'+esc(q.seg)+'</span></button>').join('');
+  $('editor').innerHTML='<h2>Longitudinal curves</h2><select id="key" class="wide">'+opts(KEYS.map(k=>[k,NAMES[k]]),selectedKey)+'</select><p class="hint">'+(selectedKey.endsWith('y')?'Numerical beam values are full width; plan handles lie on the half-beam.':'All Z measurements are from the design waterline.')+'</p><div class="pointList">'+list+'</div><div class="row"><button id="newPoint">Add at X</button>'+num('addX',fmt(d.length*.5),.25)+'<button id="atFrame" '+(!frame(selectedFrame)?'disabled':'')+'>Pivot at '+frameName(d,selectedFrame)+'</button></div>';
+  if(p){
+   let end=p.role==='bow'||p.role==='aft',blocked=isLocked(p),mode=p.mode;
+   $('editor').innerHTML+='<hr class="sep"><h3>'+esc(p.role||'Control point')+'</h3><div class="fields">'+field('Reference', '<select id="pointMode" '+(end||blocked?'disabled':'')+'>'+opts([['fraction','% hull length'],['inches','Inches from T'],['frame','Frame pivot']],mode)+'</select>')+
+     field('Location',mode==='frame'?'<select id="pointAt" '+(end||blocked?'disabled':'')+'>'+opts(sortedFrames(d).map(f=>[f.id,frameName(d,f.id)+' · '+fmt(f.x)]),p.at)+'</select>':num('pointAt',mode==='fraction'?fmt(p.at*100,3):fmt(p.at,3),.125,end||blocked?'disabled':''))+
+     field(selectedKey.endsWith('y')?'Full beam (″)':'Elevation Z (″)',num('pointVal',fmt(selectedKey.endsWith('y')?p.v*2:p.v,4),.125,blocked||(selectedKey.endsWith('y')&&(p.role==='bow'||p.role==='stem'))?'disabled':''))+
+     field('Segment to next point','<select id="segment" '+(blocked?'disabled':'')+'>'+opts([['straight','Straight'],['curve','Curve']],p.seg)+'</select>')+'</div><label class="check"><input type="checkbox" id="lockPoint" '+(p.locked?'checked':'')+'> Lock point and outgoing segment</label><div class="row"><button id="applyPoint" class="primary" '+(blocked?'disabled':'')+'>Apply point</button><button id="removePoint" '+(p.role||blocked?'disabled':'')+'>Remove</button></div><p class="hint">Straight segments are exact between adjacent points. Insert boundaries at either a frame, inches from transom, or percentage of hull length. A locked point takes precedence over automatic edits.</p>';
+   $('pointMode').onchange=e=>{let x=resolveX(d,p),mode=e.target.value,old=$('pointAt');if(mode==='frame'){let f=sortedFrames(d).reduce((a,b)=>!a||Math.abs(b.x-x)<Math.abs(a.x-x)?b:a,null);old.outerHTML='<select id="pointAt">'+opts(sortedFrames(d).map(f=>[f.id,frameName(d,f.id)+' · '+fmt(f.x)]),f?.id)+'</select>'}else old.outerHTML=num('pointAt',mode==='fraction'?fmt(x/d.length*100,3):fmt(x,3),.125)};
+   $('applyPoint').onclick=()=>change(()=>{let mode=$('pointMode').value,raw=$('pointAt').value,at=mode==='frame'?raw:mode==='fraction'?Number(raw)/100:Number(raw);syncPoint(selectedKey,p,mode,at,Number($('pointVal').value)/(selectedKey.endsWith('y')?2:1));p.seg=$('segment').value});
+   $('lockPoint').onchange=e=>change(()=>p.locked=e.target.checked);
+   $('removePoint').onclick=()=>change(()=>{d.lines[selectedKey]=d.lines[selectedKey].filter(q=>q.id!==p.id);selectedPoint=null});
+  }
+  $('key').onchange=e=>{selectedKey=e.target.value;selectedPoint=null;render()};
+  $('editor').querySelectorAll('[data-point]').forEach(b=>b.onclick=()=>selectPoint(selectedKey,b.dataset.point));
+  $('newPoint').onclick=()=>change(()=>addPoint(selectedKey,Number($('addX').value)));
+  $('atFrame').onclick=()=>change(()=>{let f=frame(selectedFrame);if(f)addPoint(selectedKey,f.x,'frame',f.id)});
+ }else{
+  const fs=sortedFrames(d),f=frame(selectedFrame),n=fs.filter(f=>activeFrame(d,f.id)).length;
+  $('editor').innerHTML='<h2>Frame stations</h2><div class="fields">'+field('Distribution','<select id="distMode">'+opts([['auto','Automatic (4–8″)'],['spacing','Target spacing'],['count','Frame count']],d.frameMode)+'</select>')+field('Target max gap (″)',num('gap',d.spacing,.5,'min="4" max="8"'))+field('Interior count',num('count',d.targetCount||fs.length,1,'min="1" max="30"'))+'</div><div class="row"><button class="primary full" id="distribute">Distribute frames</button></div><p class="hint">'+fs.length+' interior frames · '+n+' active pivots. '+(m?'Bays '+fmt(Math.min(...m.gaps))+'–'+fmt(Math.max(...m.gaps))+'″.':'')+' Automatic spacing uses hull length (4–8″ target). Select Target spacing to choose your own. Transom and bow are endpoints, not interior frames. Re-spacing preserves active pivots, and ordinary frames follow the hull.</p><div class="frameList">'+['T',...fs.map(f=>f.id),'B'].map(id=>'<button data-frame="'+id+'" class="'+(selectedFrame===id?'active':'')+'">'+frameName(d,id)+(activeFrame(d,id)?' •':'')+'</button>').join('')+'</div><div class="row">'+num('frameAdd',fmt(d.length*.5),.25)+'<button id="addFrame">Add frame</button></div>';
+  if(f){$('editor').innerHTML+='<hr class="sep"><h3>'+frameName(d,f.id)+(activeFrame(d,f.id)?' · Control pivot':' · Passive')+'</h3><div class="fields">'+field('Position X (″)',num('frameX',fmt(f.x,3),.125))+'</div><div class="row"><button id="moveFrame">Move</button><button id="deleteFrame" '+(activeFrame(d,f.id)?'disabled':'')+'>Remove</button></div><p class="hint">Active pivots cannot be removed while curve points reference them. Remove or detach those points first. Moving a pivot relocates its referenced points.</p>';
+   $('moveFrame').onclick=()=>change(()=>{let x=Number($('frameX').value);if(x<=0||x>=d.length||d.frames.some(q=>q.id!==f.id&&Math.abs(q.x-x)<.001))throw Error('Invalid or duplicate frame position.');if(KEYS.some(k=>d.lines[k].some(p=>p.mode==='frame'&&p.at===f.id&&isLocked(p))))throw Error('A locked curve point anchors this frame. Unlock it before moving.');f.x=x});
+   $('deleteFrame').onclick=()=>change(()=>{d.frames=d.frames.filter(q=>q.id!==f.id);selectedFrame='T'});
+  }
+  $('editor').querySelectorAll('[data-frame]').forEach(b=>b.onclick=()=>selectFrame(b.dataset.frame));$('distribute').onclick=()=>change(()=>{let mode=$('distMode').value,v=mode==='count'?Number($('count').value):Number($('gap').value);if((mode!=='auto'&&(!finite(v)||v<=0))||(mode==='spacing'&&(v<4||v>8))||(mode==='count'&&(v<1||v>30)))throw Error('Use 4–8″ spacing or 1–30 interior frames.');distribute(d,mode,v);if(!frame(selectedFrame)&&selectedFrame!=='T'&&selectedFrame!=='B')selectedFrame='T'});
+  $('addFrame').onclick=()=>change(()=>{let x=Number($('frameAdd').value);if(!(x>0&&x<d.length)||d.frames.some(q=>Math.abs(q.x-x)<.001))throw Error('Choose a unique interior position.');let f={id:uid(),x};d.frames.push(f);selectedFrame=f.id});
+ }
+}
+function stationX(){return selectedFrame==='T'?0:selectedFrame==='B'?d.length:frame(selectedFrame)?.x??0}
+function renderStation(m){
+ let x=stationX(),q=m?.section(x);if(!q){$('stationEditor').textContent='Resolve invalid curve points first.';return}
+ $('stationEditor').innerHTML='<div class="row"><select id="stationPick" class="wide">'+opts(['T',...sortedFrames(d).map(f=>f.id),'B'].map(id=>[id,frameName(d,id)+' · '+fmt(id==='T'?0:id==='B'?d.length:frame(id).x)+'″']),selectedFrame)+'</select></div><div class="fields">'+[['kz','Keel Z'],['cz','Chine Z'],['sz','Sheer Z'],['cy','Chine beam'],['sy','Sheer beam']].map(([k,n])=>field(n,num('s_'+k,fmt(q[k]*(k.endsWith('y')?2:1),4),.125))).join('')+field('Deadrise (derived)', '<span>'+fmt(q.ang,1)+'°</span>')+'</div><div class="row"><button id="applyStation" class="primary full" '+(!frame(selectedFrame)?'disabled':'')+'>Apply changed values as pivots</button></div><p class="hint">Only changed values become frame-bound curve points. Deadrise follows keel and chine; change either elevation or chine beam to adjust it. Endpoints can be edited in Curves.</p>';
+ $('stationPick').onchange=e=>selectFrame(e.target.value);
+ $('applyStation').onclick=()=>change(()=>{let edits=[];for(let k of KEYS){let v=Number($('s_'+k).value)/(k.endsWith('y')?2:1);if(Math.abs(v-q[k])>.00011){if(!finite(v)||(k.endsWith('y')&&v<0))throw Error('Invalid station value.');if((k==='cz'||k==='cy')&&x>=m.end)throw Error('Chine terminates before this frame.');let old=d.lines[k].find(p=>Math.abs(resolveX(d,p)-x)<1e-5);if(old&&isLocked(old))throw Error('A locked point prevents this edit.');edits.push([k,v])}}
+ for(let [k,v] of edits){let p=addPoint(k,x,'frame',selectedFrame,v);if(!p.role||p.role==='peak'){p.mode='frame';p.at=selectedFrame}syncPoint(k,p,p.mode,p.at,v)}});
+}
+document.querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
+$('undo').onclick=()=>{if(history.length){d=history.pop();selectedPoint=null;if(!frame(selectedFrame))selectedFrame='T';render()}};
+function path(points,P){return points.map((v,i)=>{let [x,y]=P(v);return (i?'L':'M')+fmt(x,2)+' '+fmt(y,2)}).join(' ')}
+function line(x1,y1,x2,y2,cls){return '<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" class="'+cls+'"/>'}
+function textAt(x,y,s,attrs=''){return '<text x="'+x+'" y="'+y+'" class="axisText" '+attrs+'>'+esc(s)+'</text>'}
+function drawLong(m,id){
+ let svg=$(id),isPlan=id==='plan',ks=isPlan?['cy','sy']:['kz','cz','sz'],W=860,margin=45,sc=(W-2*margin)/d.length;
+ let sample=Array.from({length:201},(_,i)=>m.section(d.length*i/200));let zmin=Math.min(0,...sample.map(q=>q.kz),...sample.map(q=>q.cz),...sample.map(q=>q.sz)),zmax=Math.max(0,...sample.map(q=>q.sz),...sample.map(q=>q.cz),...sample.map(q=>q.kz));
+ let bmax=Math.max(1,...sample.map(q=>Math.max(q.cy,q.sy)));let H=isPlan?Math.max(160,bmax*2*sc+65):Math.max(150,(zmax-zmin)*sc+72);let offset=isPlan?H/2:26+zmax*sc;if(drag?.id===id){H=drag.map.H;offset=drag.map.offset}let X=x=>margin+x*sc,Y=v=>offset-v*sc;
+ svg.setAttribute('viewBox','0 0 '+W+' '+H);viewMaps[id]={X,Y,sc,offset,margin,H};
+ let out='';let tick=d.length>60?10:5;for(let x=0;x<=d.length;x+=tick){out+=line(X(x),12,X(x),H-24,'gridline');out+=textAt(X(x),H-8,fmt(x,0),'text-anchor="middle"')}
+ let lo=isPlan?-bmax:zmin,hi=isPlan?bmax:zmax;for(let y=Math.floor(lo);y<=Math.ceil(hi);y++){let py=Y(y);if(py<10||py>H-25)continue;out+=line(margin,py,W-margin,py,'gridline');if(y!==0&&Math.abs(y)%2===0)out+=textAt(margin-5,py+3,String(y),'text-anchor="end"')}
+ for(let f of [{id:'T',x:0},...sortedFrames(d),{id:'B',x:d.length}]){let x=X(f.x),active=selectedFrame===f.id;out+=line(x,13,x,H-27,'frameLine'+(active?' selected':''));out+='<text data-frame="'+f.id+'" x="'+x+'" y="12" text-anchor="middle" class="axisText" style="cursor:pointer;fill:'+(active?'#137e87':'#667a8c')+'">'+frameName(d,f.id)+(activeFrame(d,f.id)?'•':'')+'</text>'}
+ out+=line(margin,Y(0),W-margin,Y(0),'datum');out+=textAt(margin+4,Y(0)-5,isPlan?'CL':'DWL = 0');
+ const vals=k=>sample.filter(q=>(k==='cz'||k==='cy')?q.x<m.end:true).map(q=>[q.x,q[k]]).concat((k==='cz'||k==='cy')?[[m.end,m.c[k].value(m.end)]]:[]);
+ if(isPlan){let a=vals('sy'),b=[...a,...a.slice().reverse().map(v=>[v[0],-v[1]])];out+='<path d="'+path(b,([x,y])=>[X(x),Y(y)])+' Z" fill="#397cb2" fill-opacity=".045"/>'}else{
+  let a=vals('sz'),b=vals('kz').reverse();out+='<path d="'+path([...a,...b],([x,y])=>[X(x),Y(y)])+' Z" fill="#397cb2" fill-opacity=".035"/>'}
+ for(let k of ks){let a=vals(k);for(let sign of isPlan?[1,-1]:[1])out+='<path data-curve="'+k+'" class="curve '+(k===selectedKey?'sel':'')+'" d="'+path(a,([x,y])=>[X(x),Y(y*sign)])+'" stroke="'+COLORS[k]+'"/>';
+  for(let p of m.c[k].points){let px=X(p.x),py=Y(p.v),active=selectedKey===k&&selectedPoint===p.id,attr=' data-k="'+k+'" data-p="'+p.id+'"';out+='<circle class="knot '+(active?'sel':'')+'"'+attr+' cx="'+px+'" cy="'+py+'" r="'+(active?5.5:4)+'" fill="'+COLORS[k]+'"/><circle class="hit"'+attr+' cx="'+px+'" cy="'+py+'" r="12"/>';if(p.locked)out+='<rect x="'+(px-3)+'" y="'+(py-3)+'" width="6" height="6" fill="#fff" pointer-events="none"/>'}
+ }
+ svg.innerHTML=out;
+}
+function stationRows(m){const fs=[{id:'T',x:0},...sortedFrames(d),{id:'B',x:d.length}];$('stations').innerHTML=fs.map(f=>{let q=m.section(f.x);return '<tr data-frame="'+f.id+'" class="'+(f.id===selectedFrame?'active':'')+'"><td>'+frameName(d,f.id)+(activeFrame(d,f.id)?' •':'')+'</td>'+[q.x,q.kz,q.cz,q.cy*2,q.sz,q.sy*2,q.ang].map((v,i)=>'<td>'+fmt(v,i===6?1:2)+(i===6&&finite(v)?'°':'')+'</td>').join('')+'</tr>'}).join('');$('stations').querySelectorAll('[data-frame]').forEach(r=>r.onclick=()=>selectFrame(r.dataset.frame))}
+function drawBody(m){
+ let W=420,H=265,fs=[0,...sortedFrames(d).map(f=>f.x),d.length],sections=fs.map(x=>m.section(x));let maxY=Math.max(1,...sections.map(q=>Math.max(q.sy,q.cy))),minZ=Math.min(0,...sections.map(q=>q.kz)),maxZ=Math.max(0,...sections.map(q=>q.sz));let s=Math.min((W-50)/(maxY*2),(H-45)/(maxZ-minZ)),base=H-22+minZ*s;
+ let P=([,y,z])=>[W/2+y*s,base-z*s],out=line(W/2,12,W/2,H-12,'datum')+line(12,base,W-12,base,'datum')+textAt(15,base-4,'DWL');
+ for(let x of fs){let a=m.half(x),b=[...a.slice(1).reverse().map(v=>[v[0],-v[1],v[2]]),...a],sel=Math.abs(x-stationX())<1e-7;out+='<path d="'+path(b,P)+'" fill="none" stroke="'+(sel?'#137e87':'#9aabb6')+'" stroke-width="'+(sel?2.6:1.1)+'"/>'}
+ let q=m.section(stationX());$('bodyLabel').textContent=frameName(d,selectedFrame)+' · X '+fmt(q.x)+'″';$('bodyPlan').innerHTML=out
+}
+function drawThree(m){
+ let W=420,H=265,rows=Array.from({length:49},(_,i)=>m.half(d.length*i/48)),all=rows.flatMap(a=>[...a,...a.map(v=>[v[0],-v[1],v[2]])]);
+ let rotate=([x,y,z])=>{x-=d.length/2;let u=x*Math.cos(yaw)-y*Math.sin(yaw),v=x*Math.sin(yaw)+y*Math.cos(yaw);return [u,v*Math.sin(pitch)-z*Math.cos(pitch)]};let rp=all.map(rotate),x0=Math.min(...rp.map(p=>p[0])),x1=Math.max(...rp.map(p=>p[0])),y0=Math.min(...rp.map(p=>p[1])),y1=Math.max(...rp.map(p=>p[1]));let s=Math.min((W-30)/(x1-x0||1),(H-30)/(y1-y0||1)),P=v=>{let [x,y]=rotate(v);return[W/2+(x-(x0+x1)/2)*s,H/2+(y-(y0+y1)/2)*s]};
+ let out='';for(let sign of [-1,1])for(let j of [0,1,3,5,7,9])out+='<path d="'+path(rows.map(a=>[a[j][0],sign*a[j][1],a[j][2]]),P)+'" stroke="'+(j===0?'#34495b':j===1?'#aa762c':j===9?'#397cb2':'#b6c1c9')+'" stroke-width="'+(j<2||j===9?1.5:.85)+'" fill="none"/>';
+ for(let x of [0,...sortedFrames(d).map(f=>f.x),d.length]){let a=m.half(x),b=[...a.slice(1).reverse().map(v=>[v[0],-v[1],v[2]]),...a];out+='<path d="'+path(b,P)+'" stroke="'+(Math.abs(x-stationX())<1e-7?'#137e87':'#8b9eab')+'" stroke-width="'+(Math.abs(x-stationX())<1e-7?2.1:1)+'" fill="none"/>'}
+ $('three').innerHTML=out
+}
+function currentModel(){try{return model(d)}catch{return null}}
+function renderViews(m){
+ if(!m){$('stations').innerHTML='';for(let id of ['profile','plan','bodyPlan','three'])$(id).innerHTML='<text x="18" y="30" class="axisText">Resolve conflicting curve point positions.</text>';return}
+ drawLong(m,'profile');drawLong(m,'plan');drawBody(m);drawThree(m);stationRows(m)
+}
+function render(full=true){
+ let m,problem=null;try{m=model(d)}catch(e){problem=e.message}
+ let errors=problem?[problem]:m.errors,warns=m?.warns??[];
+ $('titleMeta').textContent=fmt(d.length,1)+'″ hull · '+sortedFrames(d).length+' interior frames · model inches';
+ $('status').className='status '+(errors.length?'error':warns.length?'warn':'');
+ $('status').innerHTML=errors.length?'<strong>Geometry conflict — values retained</strong><ul>'+errors.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>':warns.length?'<strong>Geometry advisories</strong><ul>'+warns.map(e=>'<li>'+esc(e)+'</li>').join('')+'</ul>':'<strong>No sampled section inversions detected.</strong> Prototype geometry; not build-ready.';
+ if(full){renderEditor(m);renderStation(m);$('undo').disabled=!history.length}
+ renderViews(m)
+}
+function pointerPosition(svg,e){let p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(svg.getScreenCTM().inverse())}
+for(let id of ['profile','plan']){
+ let svg=$(id);
+ svg.addEventListener('pointerdown',e=>{let p=e.target.dataset.p,k=e.target.dataset.k;if(!p){let f=e.target.dataset.frame,c=e.target.dataset.curve;if(f)selectFrame(f);else if(c){selectedKey=c;selectedPoint=null;tab='curves';render()}return}
+  e.preventDefault();selectedKey=k;selectedPoint=p;let q=selected();tab='curves';if(q.mode==='frame')selectedFrame=q.at;if(isLocked(q)){render();return}
+  remember();drag={id,k,p,map:clone({sc:viewMaps[id].sc,offset:viewMaps[id].offset,margin:viewMaps[id].margin,H:viewMaps[id].H}),before:clone(d)};svg.setPointerCapture(e.pointerId);svg.classList.add('drag');render()
+ });
+ svg.addEventListener('pointermove',e=>{if(!drag||drag.id!==id)return;let pos=pointerPosition(svg,e),q=selected(),x=clamp((pos.x-drag.map.margin)/drag.map.sc,0,d.length),v=(drag.map.offset-pos.y)/drag.map.sc;
+  let mode=q.mode,at=q.at;if(!q.role||q.role==='peak'||q.role==='stem'){if(mode==='fraction')at=x/d.length;else if(mode==='inches')at=x}
+  if(q.role==='stem'&&drag.k.endsWith('y'))v=0;if(drag.k.endsWith('y'))v=Math.max(0,v);
+  try{syncPoint(drag.k,q,mode,at,v);render(false)}catch{}
+ });
+ function stop(e){if(drag&&drag.id===id){drag=null;svg.classList.remove('drag');render();try{svg.releasePointerCapture(e.pointerId)}catch{}}}
+ svg.addEventListener('pointerup',stop);svg.addEventListener('pointercancel',stop);
+}
+let rot=null;$('three').addEventListener('pointerdown',e=>{rot=[e.clientX,e.clientY];$('three').setPointerCapture(e.pointerId)});$('three').addEventListener('pointermove',e=>{if(!rot)return;yaw+=(e.clientX-rot[0])*.012;pitch=clamp(pitch+(e.clientY-rot[1])*.012,-1.35,1.35);rot=[e.clientX,e.clientY];let m=currentModel();if(m)drawThree(m)});$('three').addEventListener('pointerup',()=>rot=null);$('three').addEventListener('pointercancel',()=>rot=null);$('resetView').onclick=()=>{yaw=.62;pitch=.5;let m=currentModel();if(m)drawThree(m)};
+$('save').onclick=()=>{let a=document.createElement('a'),url=URL.createObjectURL(new Blob([JSON.stringify(d,null,2)],{type:'application/json'}));a.href=url;a.download='945-hull-v02.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$('open').onclick=()=>$('file').click();
+function checkDoc(obj){
+ if(obj.version!==2)throw Error('Not a v0.2 project.');if(!finite(obj.length)||obj.length<30||obj.length>72||!Array.isArray(obj.frames)||obj.frames.length>200||!finite(obj.sideCurve)||obj.sideCurve<0||obj.sideCurve>1)throw Error('Invalid hull length, frame list or curvature.');
+ const idok=x=>typeof x==='string'&&/^[a-zA-Z0-9_-]{1,32}$/.test(x);
+ let fs=new Set();for(let f of obj.frames){if(!idok(f.id)||fs.has(f.id)||!finite(f.x)||f.x<=0||f.x>=obj.length)throw Error('Invalid frame.');fs.add(f.id)}
+ for(let k of KEYS){let a=obj.lines?.[k];if(!Array.isArray(a)||a.length<2||a.length>150)throw Error('Invalid curve '+k);let s=new Set();for(let p of a){if(!idok(p.id)||s.has(p.id)||!finite(p.v)||!['fraction','inches','frame'].includes(p.mode)||!['straight','curve'].includes(p.seg)||typeof p.locked!=='boolean'||(p.mode==='frame'?!fs.has(p.at):!finite(p.at)))throw Error('Invalid curve point '+k);s.add(p.id)}}
+ for(let [k,roles] of Object.entries({kz:['aft','stem','bow'],cz:['aft','stem'],sz:['aft','bow'],cy:['aft','stem'],sy:['aft','bow']}))for(let role of roles)if(obj.lines[k].filter(p=>p.role===role).length!==1)throw Error('Missing or duplicate endpoint '+k+' '+role);
+ // A saved design can contain advisory invalid geometry; its values must remain inspectable.
+ return obj;
+}
+$('file').onchange=async e=>{try{let obj=JSON.parse(await e.target.files[0].text());if(obj.version===1&&obj.parameters){if(!confirm('v0.1 uses different hull mathematics. Create an approximate v0.2 starting hull from its main dimensions? The old geometry will not be preserved exactly.'))return;let p=obj.parameters,gen={...DEFAULT,length:p.length,sheerBeam:p.beam,sheerTransom:Math.min(p.transom,p.beam),keelRise:p.rise,keelRun:Math.min(p.run,.90),aftSheer:p.depth-1.6,bowSheer:p.bowHeight-1.6,chineBeam:p.beam*.83,chineTransom:Math.min(p.transom,p.beam)*.9};if(Object.values(gen).some(v=>!finite(v)))throw Error('Unsupported v0.1 parameters.');obj=buildBase(gen)}checkDoc(obj);remember();d=obj;selectedPoint=null;selectedFrame='T';render()}catch(err){alert(err.message)}finally{e.target.value=''}};
+render();
+</script></body></html>
