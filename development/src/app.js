@@ -5,6 +5,7 @@ const { activeFrame, distribute, GRID, snapX, onGrid, nearGrid, physicalX, frame
 const { profileCurve, profileStations, sectionProfile, model3 } = require('./hull.cjs');
 const { defaultKeel, validateKeel, construction4 } = require('./construction.cjs');
 const { model } = require('./model.cjs');
+const HULL_BENCHMARKS = require('./hull-benchmarks.cjs');
 const { buildBase, seed3, seed4, validateProfile, profilePreset, checkDoc } = require('./project.cjs');
 const { stationCoord, stationPoint, lockedFor, stationConstraint, applyStation4 } = require('./station-edits.cjs');
 const { skeletonCSV, jointCSV } = require('./exports.cjs');
@@ -121,15 +122,97 @@ function addPoint(k,x,mode='inches',at=x,value=null){
  if(prev?.locked)throw Error('Unlock the outgoing segment before inserting a point inside it.');let p=point(0,value===null?m.c[k].value(x):value,prev?.seg||'curve',{mode,at});d.lines[k].push(p);selectedKey=k;selectedPoint=p.id;return p;
 }
 function resize(L){if(!finite(L)||L<30||L>72)throw Error('Hull length must be 30–72 inches.');let f=clone(d);f.length=L;for(let k of KEYS)for(let p of f.lines[k])if(p.mode==='inches'&&p.at>L)throw Error('An absolute-distance point would lie outside the new hull. Move it first.');refreshFrames(f);let m=model(f);if(m.errors.length)throw Error(m.errors.join(' '));d=f}
-const GEN_FIELDS=[['length','Hull length (″)',1],['sheerBeam','Maximum sheer beam (″)',.25],['sheerPeak','Sheer widest point (% length)',1],['sheerTransom','Transom sheer beam (″)',.25],['chineBeam','Maximum chine beam (″)',.25],['chinePeak','Chine widest point (% length)',1],['chineTransom','Transom chine beam (″)',.25],['keelAft','Aft keel Z (″)',.125],['keelRun','Straight keel ends (% length)',1],['keelRise','Transom rise (″)',.125],['aftSheer','Aft sheer Z (″)',.125],['bowSheer','Bow sheer Z (″)',.125],['chineAft','Aft chine Z (″)',.125],['chineMid','Chine Z at transition (″)',.125],['chineEnd','Chine meets stem at Z (″)',.125],['chineEndX','Chine meets stem at (% length)',1],['spacing','Frame spacing target (″)',.5]];
+const GEN_FIELDS=[['length','Hull length (″)',1],['sheerBeam','Maximum sheer beam (″)',.25],['sheerPeak','Sheer widest point (% length)',1],['sheerTransom','Transom sheer beam (″)',.25],['chineBeam','Maximum chine beam (″)',.25],['chinePeak','Chine widest point (% length)',1],['chineTransom','Transom chine beam (″)',.25],['keelAft','Aft keel Z (″)',.125],['keelRun','Straight keel ends (% length)',1],['keelRise','Transom rise (″)',.125],['aftSheer','Aft sheer Z (″)',.125],['bowSheer','Bow sheer Z (″)',.125],['chineMid','Chine Z at transition (″)',.125],['chineEnd','Chine meets stem at Z (″)',.125],['chineEndX','Chine meets stem at (% length)',1],['spacing','Frame spacing target (″)',.5]];
 const PERCENT=new Set(['sheerPeak','chinePeak','keelRun','chineEndX']);
+const BENCHMARK_OPTIONS = [['', 'No reference boat'], ...HULL_BENCHMARKS.map((boat, index) => [index, boat.builder + ' ' + boat.model + (boat.source_year_or_model_year ? ' (' + boat.source_year_or_model_year + ')' : '')])];
+function selectedBenchmark() {
+ const index = $('genReference').value;
+ return index === '' ? null : HULL_BENCHMARKS[Number(index)];
+}
+
+function updateBenchmarkPreview() {
+ const boat = selectedBenchmark();
+ const scale = Number($('genScale').value);
+ $('genReferenceControls').hidden = !boat;
+ $('genUseReference').disabled = !(boat && scale > 0 && finite(scale));
+ $('genUseReferenceBeam').disabled = $('genUseReference').disabled;
+ if (!boat) return;
+ const length = boat.hull_length_in ?? boat.loa_in;
+ const lengthKind = boat.hull_length_in === null ? 'Overall length' : 'Hull length';
+ const originalLength = boat.hull_length_as_published ?? boat.loa_as_published;
+ const angle = boat.deadrise_deg;
+ const angleLabel = angle === null ? 'Deadrise unpublished'
+  : (boat.deadrise_location === 'transom' ? 'Transom deadrise ' : 'Published deadrise (location unspecified) ') + angle + '°';
+ const scaled = $('genUseReference').disabled ? 'Enter a positive scale denominator.'
+  : 'At 1:' + scale + ', model length ' + fmt(length / scale, 3) + '″ and published beam ' + fmt(boat.published_beam_in / scale, 3) + '″.';
+ $('genReferenceSummary').innerHTML = esc(lengthKind + ' ' + originalLength + ' · Published beam ' + boat.beam_as_published + ' · ' + angleLabel + '. ' + scaled)
+  + (boat.notes ? ' ' + esc(boat.notes) + '.' : '')
+  + ' <a href="' + esc(boat.source_url) + '" target="_blank" rel="noopener noreferrer">Source</a>';
+}
+
+function useReferenceDimensions() {
+ const boat = selectedBenchmark(), scale = Number($('genScale').value);
+ if (!boat || !(scale > 0 && finite(scale))) return;
+ const length = (boat.hull_length_in ?? boat.loa_in) / scale;
+ if (length < 30 || length > 72) {
+  alert('The scaled hull length must be 30–72 model inches. Change the reference scale.');
+  return;
+ }
+ $('g_length').value = String(length);
+ if (boat.deadrise_deg !== null) $('g_deadrise').value = String(boat.deadrise_deg);
+}
+
+function useReferenceBeam() {
+ const boat = selectedBenchmark(), scale = Number($('genScale').value);
+ if (!boat || !(scale > 0 && finite(scale))) return;
+ const beam = boat.published_beam_in / scale;
+ const priorSheer = Number($('g_sheerBeam').value);
+ const transom = Number($('g_sheerTransom').value);
+ if (priorSheer > 0 && finite(transom)) {
+  $('g_sheerTransom').value = String(beam * transom / priorSheer);
+ }
+ $('g_sheerBeam').value = String(beam);
+}
+
+function initializeGeneratorAngle() {
+ const halfChine = gen.chineTransom / 2;
+ const rise = gen.chineAft - gen.keelAft;
+ $('g_deadrise').value = halfChine > EPS ? String(Math.atan2(rise, halfChine) * 180 / Math.PI) : '';
+}
+
+function attachBenchmarkPicker() {
+ $('genReference').onchange = updateBenchmarkPreview;
+ $('genScale').oninput = updateBenchmarkPreview;
+ $('genUseReference').onclick = useReferenceDimensions;
+ $('genUseReferenceBeam').onclick = useReferenceBeam;
+ initializeGeneratorAngle();
+ updateBenchmarkPreview();
+}
+
 function genDialog(){gen=clone(d.params||DEFAULT);gen.length=d.length;gen.spacing=d.spacing;gen.sideCurve=d.sideCurve;
  try{let m=model(d),p=m.c.sy.points.find(x=>x.role==='peak'),c=m.c.cy.points.find(x=>x.role==='peak');Object.assign(gen,{sheerBeam:p?2*p.v:gen.sheerBeam,sheerPeak:p?p.x/d.length:gen.sheerPeak,sheerTransom:2*m.section(0).sy,chineBeam:c?2*c.v:gen.chineBeam,chinePeak:c?c.x/d.length:gen.chinePeak,chineTransom:2*m.section(0).cy,chineEnd:m.section(m.end).kz,chineEndX:m.end/d.length,keelAft:m.section(0).kz,aftSheer:m.section(0).sz,bowSheer:m.section(d.length).sz,chineAft:m.section(0).cz})}catch{}
- let basic=new Set(['length','sheerBeam','sheerTransom','chineBeam','chineTransom']);let genField=([k,n,s])=>field(n,num('g_'+k,PERCENT.has(k)?gen[k]*100:gen[k],s));$('genfields').innerHTML='<div class="fields">'+GEN_FIELDS.filter(f=>basic.has(f[0])).map(genField).join('')+'</div>'+details('genAdvanced','Advanced starting proportions', '<div class="fields">'+GEN_FIELDS.filter(f=>!basic.has(f[0])).map(genField).join('')+'</div>');$('generator').showModal()}
+ let basic=new Set(['length','sheerBeam','sheerTransom','chineBeam','chineTransom']);let genField=([k,n,s])=>field(n,num('g_'+k,PERCENT.has(k)?gen[k]*100:gen[k],s));$('genfields').innerHTML = '<label for="genReference">Reference boat</label><select id="genReference" class="wide">' + opts(BENCHMARK_OPTIONS, '') + '</select>'
+  + '<div id="genReferenceControls" hidden><div class="fields">' + field('Reference scale (1 : N)', num('genScale', 12, 'any', 'min="0"')) + '</div>'
+  + '<p class="hint" id="genReferenceSummary" aria-live="polite"></p>'
+  + '<div class="row"><button id="genUseReference">Use length &amp; angle</button><button id="genUseReferenceBeam">Use beam as sheer estimate</button></div>'
+  + '<p class="hint">Published beam is a proportion guide. Applying it scales the transom sheer width by the same ratio and leaves both chine widths unchanged.</p></div>'
+  + '<div class="fields">' + GEN_FIELDS.filter(f=>basic.has(f[0])).map(genField).join('')
+  + field('Transom deadrise (°)', num('g_deadrise', '', 'any')) + '</div>'
+  + details('genAdvanced', 'Advanced starting proportions', '<div class="fields">' + GEN_FIELDS.filter(f=>!basic.has(f[0])).map(genField).join('') + '</div>');
+ attachBenchmarkPicker();
+ $('generator').showModal();
+}
 $('new').onclick=genDialog;$('cancelGen').onclick=()=>$('generator').close();
 $('applyGen').onclick=()=>safe(()=>{for(let [k] of GEN_FIELDS){let v=Number($('g_'+k).value);if(!finite(v)||$('g_'+k).value==='')throw Error('All hull parameters need numeric values.');gen[k]=PERCENT.has(k)?v/100:v}
  if(gen.chineTransom>gen.chineBeam)throw Error('Transom chine beam exceeds maximum chine beam.');if(gen.sheerTransom>gen.sheerBeam)throw Error('Transom sheer beam exceeds maximum sheer beam.');if(gen.chinePeak===0&&gen.chineTransom!==gen.chineBeam)throw Error('At 0% chine peak, transom and maximum chine beam must match.');if(gen.sheerPeak===0&&gen.sheerTransom!==gen.sheerBeam)throw Error('At 0% sheer peak, transom and maximum sheer beam must match.');
  if(gen.length<30||gen.length>72||gen.sheerBeam<=0||gen.chineBeam<=0||gen.sheerTransom<0||gen.chineTransom<0||gen.sheerTransom>gen.sheerBeam||gen.chineTransom>gen.chineBeam||gen.spacing<4||gen.spacing>8||gen.sheerPeak<0||gen.sheerPeak>=1||gen.chinePeak<0||gen.chinePeak>=gen.chineEndX||gen.keelRun<=0||gen.keelRun>=gen.chineEndX||gen.chineEndX>=1||gen.chineEndX<.7||gen.keelRise<0)throw Error('Check widths, peak/transition locations and 4–8″ spacing. Peak must precede its forward endpoint; keel run must end before chine termination.');
+ const angleInput = $('g_deadrise').value;
+ if (angleInput !== '') {
+  const angle = Number(angleInput);
+  if (!finite(angle) || Math.abs(angle) >= 90) throw Error('Transom deadrise must be greater than −90° and less than 90°.');
+  if (gen.chineTransom <= 2 * EPS) throw Error('Enter a positive transom chine width to set transom deadrise.');
+  gen.chineAft = gen.keelAft + (gen.chineTransom / 2) * Math.tan(angle * Math.PI / 180);
+ }
  let candidate=buildBase(gen);distribute(candidate,'spacing',gen.spacing);let result=model(candidate);if(result.errors.length)throw Error(result.errors.join(' '));if(!confirm('Replace the current design with this generated hull? Save a separate copy first if needed.'))return;remember();resetWorkspaceDrafts();d=candidate;selectedFrame='T';selectedPoint=null;tab='hull';$('generator').close()});
 function renderProfileEditor(m){
  let x=stationX(),q=m?.section(x),pr=d.profiles[selectedFrame],ids=['T',...sortedFrames(d).map(f=>f.id),'B'];
@@ -169,7 +252,7 @@ function renderKeelEditor(m){
 }
 function jumpPoint(k,role){let p=role==='run'?d.lines[k].find(p=>!p.role):d.lines[k].find(p=>p.role===role);if(p){selectPoint(k,p.id);showView('long')}else{saveDraft();selectedKey=k;selectedPoint=null;goTab('curves');showView('long')}}
 function renderSetup(m){
- $('editor').innerHTML='<h2>Starting hull</h2><p class="hint">Single-chine monohull starter · model inches, X from transom, Z from DWL. Intended nominal scale 1:12 (reference only).</p><div class="setup-facts"><div><small>Length</small><strong>'+fmt(d.length,2)+'″</strong></div><div><small>Max sheer beam</small><strong>'+(m?fmt(m.extrema('sy').max.v*2,2)+'″':'—')+'</strong></div></div><div class="fields">'+field('Project name','<input id="projectName" maxlength="80" value="'+esc(typeof d.projectName==='string'?d.projectName:'Untitled hull')+'">')+'</div><button id="applyName" class="full">Set project name</button><div class="stage-actions" style="margin-top:12px"><button id="useStarter" class="primary">Continue with current hull</button><button id="setupNew">Generate a starting hull</button><button id="setupOpen">Open saved project</button><button id="duplicate">Save a separate copy</button></div>'+details('setupInfo','Project reference', '<p class="hint">Schema '+d.version+' · '+esc(d.interpolation)+' interpolation. Names are optional JSON metadata; geometry, units and existing save format are unchanged. Family inheritance and variable-scale tools are deferred.</p>');
+ $('editor').innerHTML='<h2>Starting hull</h2><p class="hint">Single-chine monohull starter · model inches, X from transom, Z from DWL. Use a published reference or enter your own model dimensions.</p><div class="setup-facts"><div><small>Length</small><strong>'+fmt(d.length,2)+'″</strong></div><div><small>Max sheer beam</small><strong>'+(m?fmt(m.extrema('sy').max.v*2,2)+'″':'—')+'</strong></div></div><div class="fields">'+field('Project name','<input id="projectName" maxlength="80" value="'+esc(typeof d.projectName==='string'?d.projectName:'Untitled hull')+'">')+'</div><button id="applyName" class="full">Set project name</button><div class="stage-actions" style="margin-top:12px"><button id="useStarter" class="primary">Continue with current hull</button><button id="setupNew">Generate hull / choose reference</button><button id="setupOpen">Open saved project</button><button id="duplicate">Save a separate copy</button></div>'+details('setupInfo','Project reference', '<p class="hint">Schema '+d.version+' · '+esc(d.interpolation)+' interpolation. Names are optional JSON metadata; geometry, units and existing save format are unchanged. Reference settings guide new hulls in the generator.</p>');
  $('applyName').onclick=()=>{let name=$('projectName').value.trim();if(!name)return;remember();d.projectName=name;render(true,false)};
  $('useStarter').onclick=()=>goTab('hull');$('setupNew').onclick=genDialog;$('setupOpen').onclick=()=>$('file').click();$('duplicate').onclick=()=>saveProject(true);
 }
